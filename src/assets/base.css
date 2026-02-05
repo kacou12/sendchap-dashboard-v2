@@ -1,0 +1,332 @@
+@import 'tailwindcss';
+
+@plugin 'tailwindcss-animate';
+
+/* ============================================
+   SHADCN/UI VARIABLES (Light Mode)
+   Définir AVANT @theme
+   ============================================ */
+
+@layer base {
+  :root {
+    --background: #ffffff;
+    --foreground: #030712;
+    --card: #ffffff;
+    --card-foreground: #030712;
+    --popover: #ffffff;
+    --popover-foreground: #030712;
+    --primary: #8459c5;
+    --primary-foreground: #f9fafb;
+    --secondary: #f3f4f6;
+    --secondary-foreground: #111827;
+    --muted: #f3f4f6;
+    --muted-foreground: #6b7280;
+    --accent: #f3f4f6;
+    --accent-foreground: #111827;
+    --destructive: #ef4444;
+    --destructive-foreground: #f9fafb;
+    --border: #e5e7eb;
+    --input: #e5e7eb;
+    --ring: #7c3aed;
+    --chart-1: #e76e50;
+    --chart-2: #2a9d90;
+    --chart-3: #274754;
+    --chart-4: #e8c468;
+    --chart-5: #f4a462;
+    --sidebar: #f9fafb;
+    --sidebar-foreground: #262626;
+    --sidebar-primary: #f59e0b;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #fffbeb;
+    --sidebar-accent-foreground: #92400e;
+    --sidebar-border: #e5e7eb;
+    --sidebar-ring: #f59e0b;
+    --radius: 0.375rem;
+  }
+
+  /* Dark Mode */
+  .dark {
+    --background: #0a0a0a;
+    --foreground: #fafafa;
+    --card: #0a0a0a;
+    --card-foreground: #fafafa;
+    --popover: #0a0a0a;
+    --popover-foreground: #fafafa;
+    --primary: #fafafa;
+    --primary-foreground: #171717;
+    --secondary: #262626;
+    --secondary-foreground: #fafafa;
+    --muted: #262626;
+    --muted-foreground: #a3a3a3;
+    --accent: #262626;
+    --accent-foreground: #fafafa;
+    --destructive: #7f1d1d;
+    --destructive-foreground: #fafafa;
+    --border: #262626;
+    --input: #262626;
+    --ring: #d4d4d4;
+    --chart-1: #2662d9;
+    --chart-2: #2eb88a;
+    --chart-3: #e88c30;
+    --chart-4: #af57db;
+    --chart-5: #e23670;
+    --sidebar: #0f0f0f;
+    --sidebar-foreground: #e5e5e5;
+    --sidebar-primary: #f59e0b;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #92400e;
+    --sidebar-accent-foreground: #fde68a;
+    --sidebar-border: #404040;
+    --sidebar-ring: #f59e0b;
+  }
+}
+
+/* ============================================
+   TAILWIND V4 - CONFIGURATION CSS-FIRST
+   ============================================ */
+
+@theme {
+  /* ==========================================
+     SHADCN/UI COLORS (utilisant les variables définies ci-dessus)
+     IMPORTANT: Utiliser * au lieu de --color-* pour les noms de variables
+     ========================================== */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Chart colors */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar colors */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Container Configuration */
+  --container-center: true;
+  --container-padding: 2rem;
+
+  /* Breakpoints personnalisés */
+  --breakpoint-xs: 425px;
+  --breakpoint-2lg: 1040px;
+  --breakpoint-2xl: 1400px;
+
+  /* Font Families */
+  --font-worksans: 'Work Sans', sans-serif;
+  --font-merriweather: 'Merriweather', serif;
+  --font-merriweathersans: 'Merriweather Sans', sans-serif;
+
+  /* Font Sizes avec clamp */
+  --font-size-clamp-sm: clamp(1.25rem, 3vw, 1.5rem);
+  --font-size-clamp-md: clamp(1.25rem, 4vw, 1.5rem);
+  --font-size-clamp-lg: clamp(1.25rem, 5vw, 1.5rem);
+  --font-size-clamp-sm--line-height: 1.5rem;
+  --font-size-clamp-md--line-height: 1.5rem;
+  --font-size-clamp-lg--line-height: 1.5rem;
+
+  /* Primary Colors */
+  --color-primary-10: #2e176e;
+  --color-primary-20: #442685;
+  --color-primary-30: #633da5;
+  --color-primary-40: #8559c5;
+  --color-primary-50: #ab7ae6;
+  --color-primary-60: #c59bf0;
+  --color-primary-70: #d7b1f7;
+  --color-primary-80: #f5e5fd;
+  --color-primary-90: #fbeffe;
+  --color-primary-100: #fefafe;
+
+  /* Neutral Colors */
+  --color-neutral-10: #1a1a1a;
+  --color-neutral-20: #666666;
+  --color-neutral-30: #808080;
+  --color-neutral-40: #999999;
+  --color-neutral-50: #b3b3b3;
+  --color-neutral-60: #cccccc;
+  --color-neutral-70: #eeeeee;
+  --color-neutral-80: #f5f5f5;
+  --color-neutral-90: #fafafa;
+  --color-neutral-100: #ffffff;
+
+  /* Teal Colors */
+  --color-teal-10: #004d40;
+  --color-teal-20: #06695c;
+  --color-teal-30: #00796b;
+  --color-teal-40: #00897b;
+  --color-teal-50: #009688;
+  --color-teal-60: #26a69a;
+  --color-teal-70: #4db6ac;
+  --color-teal-80: #80cbc4;
+  --color-teal-90: #b2dfdb;
+  --color-teal-100: #e0f2f1;
+
+  /* Amber Colors */
+  --color-amber-10: #bf360c;
+  --color-amber-20: #e65100;
+  --color-amber-30: #ff6f00;
+  --color-amber-40: #ff8f00;
+  --color-amber-50: #ffa000;
+  --color-amber-60: #ffb300;
+  --color-amber-70: #ffd54f;
+  --color-amber-80: #ffe082;
+  --color-amber-90: #ffecb3;
+  --color-amber-100: #fff8e1;
+
+  /* Indigo Colors */
+  --color-indigo-10: #0d153b;
+  --color-indigo-20: #1a237e;
+  --color-indigo-30: #283593;
+  --color-indigo-40: #303f9f;
+  --color-indigo-50: #3949ab;
+  --color-indigo-60: #3f51b5;
+  --color-indigo-70: #7986cb;
+  --color-indigo-80: #9fa8da;
+  --color-indigo-90: #c5cae9;
+  --color-indigo-100: #e8eaf6;
+
+  /* Coral Colors */
+  --color-coral-10: #bf360c;
+  --color-coral-20: #db4315;
+  --color-coral-30: #e64a19;
+  --color-coral-40: #f4511e;
+  --color-coral-50: #ff5722;
+  --color-coral-60: #ff7043;
+  --color-coral-70: #ffb399;
+  --color-coral-80: #ffccb3;
+  --color-coral-90: #ffe0cc;
+  --color-coral-100: #fff1e0;
+
+  /* Success Colors */
+  --color-success-500: #4caf50;
+  --color-success-dark: #388e3c;
+  --color-success-light-1: #81c784;
+  --color-success-light-2: #a5d6a7;
+  --color-success-light-3: #c8e6c9;
+
+  /* Warning Colors */
+  --color-warning-500: #ffc107;
+  --color-warning-dark: #ffa000;
+  --color-warning-light-1: #ffecb3;
+  --color-warning-light-2: #fff8e1;
+
+  /* Error Colors */
+  --color-error-500: #f44336;
+  --color-error-dark: #d32f2f;
+  --color-error-light-1: #e57373;
+  --color-error-light-2: #ef9a9a;
+  --color-error-light-3: #ffcdd2;
+
+  /* Info Colors */
+  --color-info-500: #2196f3;
+  --color-info-dark: #1976d2;
+  --color-info-light-1: #64b5f6;
+  --color-info-light-2: #90caf9;
+  --color-info-light-3: #bbdefb;
+
+  /* Border Radius */
+  --radius-sm: calc(var(--radius) - 0.125rem);
+  --radius-md: calc(var(--radius) - 0.0625rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.125rem);
+
+  /* Animations */
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-collapsible-down: collapsible-down 0.2s ease-in-out;
+  --animate-collapsible-up: collapsible-up 0.2s ease-in-out;
+  --animate-fade-left: fade-left 0.2s ease;
+}
+
+/* ============================================
+   KEYFRAMES
+   ============================================ */
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@keyframes collapsible-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-collapsible-content-height);
+  }
+}
+
+@keyframes collapsible-up {
+  from {
+    height: var(--radix-collapsible-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@keyframes fade-left {
+  0% {
+    opacity: 0;
+    transform: translateX(2rem);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  .customHead {
+    @apply bg-primary text-primary-foreground;
+  }
+}
