@@ -1,5 +1,5 @@
 <template>
-  <DropdownMenu>
+  <DropdownMenu :modal="false">
     <DropdownMenuTrigger as-child>
       <Button variant="ghost" class="w-8 h-8 p-0 text-neutral-30">
         <span class="sr-only">Open menu</span>
@@ -25,8 +25,6 @@ import {
   DropdownMenuTrigger,
 } from '@/shared/components/ui/dropdown-menu'
 import { MoreVerticalIcon } from 'lucide-vue-next'
-
-import { ref } from 'vue'
 
 function copy(id: string) {
   navigator.clipboard.writeText(id)

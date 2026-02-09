@@ -1,21 +1,29 @@
 <template>
-  <div class="flex pt-[75px] xl:pt-0">
-    <!-- DEBUT NAVBAR -->
+  <div class="flex pt-[75px] xl:pt-0 h-screen">
+    <!-- DEBUT NAVBAR  -->
     <NavBar></NavBar>
     <!-- FIN NAVBAR -->
 
     <!-- DEBUT BARRE DES MENUS -->
-    <AsideBar class="w-[290px]" :width-aside-bar="widthAsideBar"></AsideBar>
+    <AsideBar
+      class="hidden xl:block"
+      :class="[isSidebarExpanded ? 'w-[290px]' : 'w-[85px]', 'transition-width-animation']"
+    >
+    </AsideBar>
     <!-- FIN BARRE DES MENUS -->
 
     <!-- DEBUT DES PAGES DU ROUTER -->
-    <div class="p-[2px] lg:p-4 xl:ml-[290px] w-full">
-      <router-view></router-view>
+    <div class="xl:flex-1 w-full flex flex-col">
+      <section class="h-[73px] border-b-1 border-b-gray-300"></section>
+      <section class="p-[2px] lg:p-4 flex-1 overflow-y-scroll">
+        <router-view></router-view>
+        <!-- <div class="h-[1800px] w-[100px]"></div> -->
+      </section>
     </div>
     <!-- FIN DES PAGES DU ROUTER -->
 
     <!-- BOUTON SCROLL TO TOP -->
-    <Transition name="fade-scale">
+    <!-- <Transition name="fade-scale">
       <button
         v-if="showScrollTop"
         @click="scrollToTop"
@@ -24,17 +32,18 @@
       >
         <ChevronUp class="h-6 w-6 transition-transform group-hover:-translate-y-0.5" />
       </button>
-    </Transition>
+    </Transition> -->
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
-import { ChevronUp } from 'lucide-vue-next'
+import { useAuthStore } from '@/features/auth/stores/useAuthStore'
 import AsideBar from '@/shared/components/aside/asideBar.vue'
 import NavBar from '@/shared/components/aside/navBar.vue'
+import { ChevronUp } from 'lucide-vue-next'
 import { storeToRefs } from 'pinia'
-import { useAuthStore } from '@/features/auth/stores/useAuthStore'
+import { onMounted, onUnmounted, provide, ref } from 'vue'
+import { sidebarStateKey } from './provide-state-key'
 
 let widthAsideBar = 500
 const { user } = storeToRefs(useAuthStore())
@@ -61,9 +70,24 @@ onMounted(() => {
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
 })
+
+const isSidebarExpanded = ref(true)
+
+function toggleSidebarExpanded() {
+  isSidebarExpanded.value = !isSidebarExpanded.value
+}
+
+provide(sidebarStateKey, {
+  isSidebarExpanded,
+  toggleSidebarExpanded,
+})
 </script>
 
 <style scoped>
+.transition-width-animation {
+  transition: width 0.5s ease-in-out;
+}
+
 .fadeslide-enter-active,
 .fadeslide-leave-active {
   transition: all 0.5s ease-in-out;

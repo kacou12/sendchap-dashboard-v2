@@ -1,7 +1,24 @@
 <template>
-  <div class="px-4 w-full">
+  <div class="px-4 overflow-hidden">
     <!-- Titre du tableau de bord -->
-    <header class="mb-6">
+    <header class="mb-6 flex items-center gap-2">
+      <button class="hidden xl:block p-2 -ml-2 mr-2" @click="toggleSidebarExpanded">
+        <svg
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="h-6 w-6 transform"
+          :class="isSidebarExpanded ? 'rotate-180' : 'rotate-0'"
+        >
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <line x1="4" y1="6" x2="14" y2="6" />
+          <line x1="4" y1="18" x2="14" y2="18" />
+          <path d="M4 12h17l-3 -3m0 6l3 -3" />
+        </svg>
+      </button>
       <h1 class="text-xl font-bold font-merriweathersans">Tableau de bord</h1>
       <p class="text-sm text-[#808080]">Bienvenue, {{ fullName() }}</p>
     </header>
@@ -104,18 +121,6 @@
 
     <!-- Status de transactions -->
     <section class="flex flex-col lg:flex-row h-[455px] gap-4 my-5">
-      <!-- <div class="lg:w-[60%]">
-        <FadeSlideAnimation class="h-full" mode="out-in">
-          <div v-if="isLoadingData" class="rounded-xl shadow 0 font-worksans">
-            <div class="animate-pulse bg-gray-200 h-[455px] rounded-xl"></div>
-          </div>
-          <DashboardTransactionsChart
-            v-else
-            :data="dashboardData!.count_txns_group_by_provider_and_type"
-          >
-          </DashboardTransactionsChart>
-        </FadeSlideAnimation>
-      </div> -->
       <div class="lg:w-[40%]">
         <FadeSlideAnimation class="h-full" mode="out-in">
           <div v-if="isLoadingData" class="rounded-xl shadow 0 font-worksans">
@@ -150,9 +155,13 @@ import { CalendarDate } from '@internationalized/date'
 import moment from 'moment'
 import { storeToRefs } from 'pinia'
 import type { DateRange } from 'radix-vue'
-import { computed, ref, watch, type Ref } from 'vue'
+import { computed, inject, ref, watch, type Ref } from 'vue'
 import { generateColor } from '@/shared/helpers/common.helpers'
 import TestDialog from '@/shared/components/TestDialog.vue'
+import type { InjectionKey } from 'vue'
+import { sidebarStateKey } from '@/shared/layouts/provide-state-key'
+
+const { isSidebarExpanded, toggleSidebarExpanded } = inject(sidebarStateKey)!
 
 const { user, fullName } = useAuthStore()
 

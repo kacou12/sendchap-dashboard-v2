@@ -2,7 +2,12 @@
   <main class="h-full flex flex-col overflow-y-auto">
     <!-- Menu principal -->
     <section class="px-5 pb-4 pt-2">
-      <p class="text-xs font-medium text-neutral-30 mb-2.5">PRINCIPAL</p>
+      <p
+        class="text-xs font-medium text-neutral-30 mb-2.5 transition-all duration-300 ease-in-out"
+        :class="isSidebarExpanded ? 'opacity-100 delay-500' : 'opacity-0'"
+      >
+        PRINCIPAL
+      </p>
       <ul class="space-y-2 font-medium">
         <li
           class="items-center flex transition-all duration-300 ease-in-out"
@@ -20,11 +25,13 @@
                 >
                   <router-link
                     :to="{ name: routeRequestLine.name }"
-                    class="flex items-center p-2 w-full text-[#666666] rounded-lg hover:ml-1 relative hover:text-primary-50 overflow-hidden transition-all duration-500 group cursor-pointer"
+                    class="p-2 w-full rounded-lg relative overflow-hidden transition-all duration-500 cursor-pointer isolate"
                     :class="[
-                      $route.name === routeRequestLine.name
-                        ? 'bg-neutral-80  text-primary-50  '
+                      $route.name === routeLine.name
+                        ? 'bg-primary-80 text-neutral-10'
                         : 'text-neutral-20',
+                      isSidebarExpanded &&
+                        'flex items-center hover:text-primary-50 hover:ml-1 group',
                     ]"
                   >
                     <!-- <path v-if="routeRequestLine.icon2" :d="routeRequestLine.icon2" /> -->
@@ -33,7 +40,7 @@
                       :class="[
                         $route.name === routeRequestLine.name ? 'text-primary' : 'text-neutral-20',
                       ]"
-                      class="w-5 h-5 transition duration-300 group-hover:text-primary-50"
+                      class="w-5 h-5 transition duration-300 group-hover:text-primary-50 flex-shrink-0"
                       viewBox="0 0 24 24"
                       fill="currentColor"
                       xmlns="http://www.w3.org/2000/svg"
@@ -42,9 +49,11 @@
                     </svg>
                     <span
                       aria-hidden="true"
-                      class="bg-gray-100 absolute inset-0 -translate-x-full group-hover:translate-x-0 transition-transform duration-500 z-[-1]"
+                      class="bg-primary-80 border border-primary-70 rounded-lg absolute inset-0 -translate-x-full group-hover:translate-x-0 transition-transform duration-500 z-[-1]"
                     ></span>
-                    <span class="ml-3 text-sm">{{ routeRequestLine.title }}</span>
+                    <span v-if="isSidebarExpanded">
+                      {{ routeLine.title }}
+                    </span>
                   </router-link>
                 </li>
               </div>
@@ -54,16 +63,15 @@
           <router-link
             v-else
             :to="{ name: routeLine.name }"
-            class="flex items-center p-2 w-full rounded-lg hover:ml-1 relative overflow-hidden hover:text-primary-50 transition-all duration-500 group cursor-pointer"
+            class="flex items-center p-2 w-full rounded-lg hover:ml-1 relative overflow-hidden hover:text-primary-50 transition-all duration-500 group cursor-pointer isolate"
             :class="[
-              $route.name === routeLine.name
-                ? 'bg-neutral-80 , text-neutral-10 '
-                : 'text-neutral-20',
+              $route.name === routeLine.name ? 'bg-primary-80 text-neutral-10' : 'text-neutral-20',
+              isSidebarExpanded && 'flex items-center hover:text-primary-50 hover:ml-1 group',
             ]"
           >
             <svg
               :class="[$route.name === routeLine.name ? 'text-primary' : 'text-neutral-20']"
-              class="w-5 h-5 transition duration-300 group-hover:text-primary-50"
+              class="w-5 h-5 transition duration-300 group-hover:text-primary-50 flex-shrink-0"
               viewBox="0 0 24 24"
               fill="currentColor"
               xmlns="http://www.w3.org/2000/svg"
@@ -72,9 +80,15 @@
             </svg>
             <span
               aria-hidden="true"
-              class="bg-gray-100 absolute inset-0 -translate-x-full group-hover:translate-x-0 transition-transform duration-500 z-[-1]"
+              class="bg-primary-80 border border-primary-70 rounded-lg absolute inset-0 -translate-x-full group-hover:translate-x-0 transition-transform duration-500 z-[-1]"
             ></span>
-            <span class="ml-3 text-sm">{{ routeLine.title }}</span>
+            <span
+              class="ml-3 text-sm transition-all duration-300 ease-in-out overflow-hidden whitespace-nowrap"
+              :class="isSidebarExpanded ? 'max-w-xs opacity-100 delay-500' : 'max-w-0 opacity-0'"
+              v-if="isSidebarExpanded"
+            >
+              {{ routeLine.title }}
+            </span>
           </router-link>
         </li>
 
@@ -89,16 +103,16 @@
           ></div>
           <router-link
             :to="{ name: routeLine.name }"
-            class="flex items-center p-2 w-full rounded-lg hover:ml-1 relative overflow-hidden hover:text-primary-50 transition-all duration-500 group cursor-pointer"
+            class="flex items-center p-2 w-full rounded-lg hover:ml-1 relative overflow-hidden hover:text-primary-50 transition-all duration-500 group cursor-pointer isolate"
             :class="[
               $route.name === routeLine.name
-                ? 'bg-neutral-80 , text-neutral-10'
+                ? 'bg-primary-80 , text-neutral-10'
                 : 'text-neutral-20',
             ]"
           >
             <svg
               :class="[$route.name === routeLine.name ? 'text-primary' : 'text-neutral-20']"
-              class="w-5 h-5 transition duration-300 group-hover:text-primary-50"
+              class="w-5 h-5 transition duration-300 group-hover:text-primary-50 flex-shrink-0"
               viewBox="0 0 24 24"
               fill="currentColor"
               xmlns="http://www.w3.org/2000/svg"
@@ -107,21 +121,31 @@
             </svg>
             <span
               aria-hidden="true"
-              class="bg-gray-100 absolute inset-0 -translate-x-full group-hover:translate-x-0 transition-transform duration-500 z-[-1]"
+              class="bg-primary-80 border border-primary-70 rounded-lg absolute inset-0 -translate-x-full group-hover:translate-x-0 transition-transform duration-500 z-[-1]"
             ></span>
-            <span class="ml-3 text-sm">{{ routeLine.title }}</span>
+            <span
+              class="ml-3 text-sm transition-all duration-300 ease-in-out overflow-hidden whitespace-nowrap"
+              :class="isSidebarExpanded ? 'max-w-xs opacity-100 delay-500' : 'max-w-0 opacity-0'"
+            >
+              {{ routeLine.title }}
+            </span>
           </router-link>
         </li>
       </ul>
     </section>
 
     <!-- menu autre -->
-    <section class="px-5 pb-4" v-if="isSuperAdmin">
-      <p class="text-xs font-medium text-neutral-30 mb-2.5">AUTRES</p>
+    <section class="px-5 pb-4" v-if="isSuperAdmin && isSidebarExpanded">
+      <p
+        class="text-xs font-medium text-neutral-30 mb-2.5 transition-all duration-300 ease-in-out"
+        :class="isSidebarExpanded ? 'opacity-100 delay-300' : 'opacity-0'"
+      >
+        AUTRES
+      </p>
       <ul class="space-y-2 font-medium">
         <!-- Fin Administration -->
 
-        <MenuDropdownSideBar title="Paramètres" :icon="Settings">
+        <MenuDropdownSideBar :title="isSidebarExpanded ? 'paramètres' : ''" :icon="Settings">
           <div class="ml-5">
             <li
               class="items-center flex transition-all duration-300 ease-in-out my-1"
@@ -129,7 +153,7 @@
             >
               <router-link
                 :to="{ name: routeRequestLine.name }"
-                class="flex items-center p-2 w-full text-[#666666] rounded-lg hover:ml-1 relative hover:text-primary-50 overflow-hidden transition-all duration-500 group cursor-pointer"
+                class="flex items-center p-2 w-full text-[#666666] rounded-lg hover:ml-1 relative hover:text-primary-50 overflow-hidden transition-all duration-500 group cursor-pointer isolate"
                 :class="[
                   $route.name === routeRequestLine.name
                     ? 'bg-neutral-80 , text-primary-50'
@@ -150,9 +174,16 @@
                 </svg>
                 <span
                   aria-hidden="true"
-                  class="bg-gray-100 absolute inset-0 -translate-x-full group-hover:translate-x-0 transition-transform duration-500 z-[-1]"
+                  class="bg-primary-80 border border-primary-70 rounded-lg absolute inset-0 -translate-x-full group-hover:translate-x-0 transition-transform duration-500 z-[-1]"
                 ></span>
-                <span class="ml-3 text-sm">{{ routeRequestLine.title }}</span>
+                <span
+                  class="ml-3 text-sm transition-all duration-300 ease-in-out overflow-hidden whitespace-nowrap"
+                  :class="
+                    isSidebarExpanded ? 'max-w-xs opacity-100 delay-300' : 'max-w-0 opacity-0'
+                  "
+                >
+                  {{ routeRequestLine.title }}
+                </span>
               </router-link>
             </li>
           </div>
@@ -165,7 +196,7 @@
             >
               <router-link
                 :to="{ name: routeRequestLine.name }"
-                class="flex items-center p-2 w-full text-[#666666] rounded-lg hover:ml-1 relative hover:text-primary-50 transition-all overflow-hidden duration-500 group cursor-pointer"
+                class="flex items-center p-2 w-full text-[#666666] rounded-lg hover:ml-1 relative hover:text-primary-50 transition-all overflow-hidden duration-500 group cursor-pointer isolate"
                 :class="[
                   $route.name === routeRequestLine.name
                     ? 'bg-neutral-80 , text-primary-50'
@@ -186,9 +217,16 @@
                 </svg>
                 <span
                   aria-hidden="true"
-                  class="bg-gray-100 absolute inset-0 -translate-x-full group-hover:translate-x-0 transition-transform duration-500 z-[-1]"
+                  class="bg-primary-80 border border-primary-70 rounded-lg absolute inset-0 -translate-x-full group-hover:translate-x-0 transition-transform duration-500 z-[-1]"
                 ></span>
-                <span class="ml-3 text-sm">{{ routeRequestLine.title }}</span>
+                <span
+                  class="ml-3 text-sm transition-all duration-300 ease-in-out overflow-hidden whitespace-nowrap"
+                  :class="
+                    isSidebarExpanded ? 'max-w-xs opacity-100 delay-300' : 'max-w-0 opacity-0'
+                  "
+                >
+                  {{ routeRequestLine.title }}
+                </span>
               </router-link>
             </li>
           </div>
@@ -207,8 +245,11 @@ import MenuDropdownSideBar from '@/shared/components/MenuDropdownSideBar.vue'
 import { useScopeStore } from '@/shared/composables/useScope'
 import { Code, Settings, type LucideProps } from 'lucide-vue-next'
 import { storeToRefs } from 'pinia'
-import { computed, ref, watch, type ComputedRef, type FunctionalComponent } from 'vue'
+import { computed, inject, ref, watch, type ComputedRef, type FunctionalComponent } from 'vue'
 import { useRoute } from 'vue-router'
+import { sidebarStateKey } from '../layouts/provide-state-key'
+
+const { isSidebarExpanded, toggleSidebarExpanded } = inject(sidebarStateKey)!
 
 const { currentCountry } = storeToRefs(useCountryStore())
 const { isAfrique } = storeToRefs(useScopeStore())
