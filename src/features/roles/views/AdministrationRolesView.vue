@@ -21,7 +21,7 @@
       </CommonButton>
     </div>
 
-    <!-- <CommonDataTable
+    <CommonDataTable
       :page-size="rolesData?.items?.length"
       :dynamic-width-columns="false"
       :total="rolesData?.items?.length ?? 0"
@@ -32,18 +32,18 @@
       @go-to-page="goToPage"
       :show-pagination="false"
     >
-    </CommonDataTable> -->
+    </CommonDataTable>
   </div>
 </template>
 
 <script setup lang="ts">
 import CommonButton from '@/shared/components/buttons/commonButton.vue'
 import CommonDataTable from '@/shared/components/common/commonDataTable.vue'
-// import { rolesColumn } from '@/shared/components/main/roles/rolesColumn'
 import { useRoleFiltersQuery } from '@/shared/composables/queries/useRoleQueries'
 import { AppRoute } from '@/core/constants/app-route'
 import { useLoaderStore } from '@/shared/stores/useLoaderStore'
 import { useRoute } from 'vue-router'
+import { rolesColumn } from '../components/rolesColumn'
 
 interface Role {
   id?: number

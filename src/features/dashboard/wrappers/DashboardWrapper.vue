@@ -1,38 +1,20 @@
 <script setup lang="ts">
 import { useScopeStore } from '@/shared/composables/useScope'
 import { storeToRefs } from 'pinia'
-import { computed, defineAsyncComponent, type Component } from 'vue'
+import { defineAsyncComponent } from 'vue'
 
-const { scope, isEurope } = storeToRefs(useScopeStore())
+const { isEurope } = storeToRefs(useScopeStore())
 
-/**
- * Lazy load uniquement le composant nécessaire selon le scope
- * Pour l'instant, on garde le même dashboard, mais vous pouvez créer
- * DashboardCountry.vue et DashboardEurope.vue plus tard
- */
-const DashboardComponent = computed<Component>(() => {
-  // Pour l'instant on garde le même composant
-  // Plus tard vous pourrez faire:
-  if (isEurope.value) {
-    return defineAsyncComponent(() => import('../views/DashboardRemittanceView.vue'))
-  }
-  return defineAsyncComponent(() => import('../views/DashboardView.vue'))
-})
+const DashboardView = defineAsyncComponent(() => import('../views/DashboardView.vue'))
+const DashboardRemittanceView = defineAsyncComponent(
+  () => import('../views/DashboardRemittanceView.vue'),
+)
 </script>
 
 <template>
   <div class="dashboard-wrapper">
-    <Suspense>
-      <template #default>
-        <component :is="DashboardComponent" />
-      </template>
-
-      <template #fallback>
-        <div class="loading">
-          <p>Chargement du dashboard...</p>
-        </div>
-      </template>
-    </Suspense>
+    <DashboardRemittanceView v-if="isEurope" />
+    <DashboardView v-else />
   </div>
 </template>
 

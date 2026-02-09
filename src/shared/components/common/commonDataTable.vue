@@ -27,18 +27,18 @@
               :key="row.id"
               :data-state="row.getIsSelected() ? 'selected' : undefined"
             >
-              <TableCell
+              <CustomTableCell
                 v-for="cell in row.getVisibleCells()"
                 :key="cell.id"
                 :width="dynamicWidthColumns ? undefined : cell.column.columnDef.size"
               >
                 <FlexRender :render="cell.column.columnDef.cell" :props="cell.getContext()" />
-              </TableCell>
+              </CustomTableCell>
             </TableRow>
           </template>
           <template v-else-if="isLoadingData">
             <TableRow v-for="row in 10" :key="row" :data-state="undefined">
-              <TableCell
+              <customTableCell
                 v-for="cell in table.getHeaderGroups()[0]?.headers"
                 :key="cell.id"
                 :width="dynamicWidthColumns ? undefined : cell.column.columnDef.size"
@@ -46,7 +46,7 @@
                 <div class="my-4">
                   <Skeleton class="h-3 w-full"></Skeleton>
                 </div>
-              </TableCell>
+              </customTableCell>
             </TableRow>
           </template>
           <template v-else>
@@ -82,14 +82,7 @@
 </template>
 <script setup lang="ts" generic="TData, TValue">
 import commonPagination from '@/shared/components/common/commonPagination.vue'
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/shared/components/ui/table'
+import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/shared/components/ui/table'
 import type { ColumnDef } from '@tanstack/vue-table'
 // current page  === table.getState().pagination.pageIndex + 1
 // {{ table.getState().pagination.pageIndex + 1 }} of
@@ -107,6 +100,7 @@ import { storeToRefs } from 'pinia'
 import { computed, onBeforeMount, ref, watch } from 'vue'
 import Skeleton from '../ui/skeleton/Skeleton.vue'
 import FadeSlideAnimation from '../animations/fadeSlideAnimation.vue'
+import CustomTableCell from '../custom-ui/table/customTableCell.vue'
 
 const isFetching = useIsFetching()
 // { queryKey: [adminQueryKeys.adminFilters] }

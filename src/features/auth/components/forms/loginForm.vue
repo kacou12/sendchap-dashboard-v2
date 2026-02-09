@@ -59,6 +59,7 @@ import { toTypedSchema } from '@vee-validate/zod'
 import { useForm } from 'vee-validate'
 import { loginSchema } from '../../services/auth-schema'
 import type { LoginForm } from '../../services/auth-type'
+import { AppRoute } from '@/core/constants/app-route'
 import { fetchAdminPoliciesByRoleId, loginWithCredential } from '../../services/auth-service'
 
 const rememberMe = ref(false)
@@ -105,7 +106,7 @@ const {
       setAdminPolicies(roles!.items)
       setCurrentCountry(response.data!.user.country!)
 
-      router.push({ path: '/', replace: true }).then(() => {
+      router.push({ name: AppRoute.REGION_SELECTION.name, replace: true }).then(() => {
         toast.success(`Welcome ${response.data!.user.firstname}!`)
       })
       //   resetForm();

@@ -7,10 +7,10 @@ import { storeToRefs } from 'pinia'
 import { computed, reactive, watch } from 'vue'
 import { dashboardQueryKeys } from '../services/dashboard-query-keys'
 import { fetchFiltersDashboard } from '../services/dashboard-service'
-
 const { currentCountry: country } = storeToRefs(useCountryStore())
+
+const { isEurope } = storeToRefs(useScopeStore())
 export function useDashBoardFiltersQuery() {
-  const { isEurope } = storeToRefs(useScopeStore())
   const initialFilters: DashboardFiltersPayload = {
     period: 'today',
     dates: [getMidnightToday(), new Date()],

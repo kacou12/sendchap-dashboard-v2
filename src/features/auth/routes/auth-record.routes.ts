@@ -5,6 +5,7 @@ import ForgetPasswordView from '../views/ForgetPasswordView.vue'
 import VerifyEmailView from '../views/ForgetPassword/VerifyEmailView.vue'
 import DefinePasswordView from '../views/ForgetPassword/DefinePasswordView.vue'
 import SuccessResetPasswordView from '../views/ForgetPassword/SuccessResetPasswordView.vue'
+import RegionSelectionView from '../views/RegionSelectionView.vue'
 import { authAppRoutes } from './auth-app.routes'
 
 export const authRecordRoutes: RouteRecordRaw[] = [
@@ -37,5 +38,11 @@ export const authRecordRoutes: RouteRecordRaw[] = [
     name: authAppRoutes.SUCCESS_UPDATE_PASSWORD.name,
     component: SuccessResetPasswordView,
     meta: { requiresAuth: false },
+  },
+  {
+    path: authAppRoutes.REGION_SELECTION.path,
+    name: authAppRoutes.REGION_SELECTION.name,
+    component: RegionSelectionView,
+    meta: { requiresAuth: true },
   },
 ]

@@ -98,11 +98,7 @@
 
     <!-- Trafic des utilisateurs par reseau -->
     <section class="">
-      <UserTrafficByNetworkCard
-        :data="dashboardData!.monthly_chart"
-        v-if="isFetched && dashboardData"
-        class="my-8"
-      >
+      <UserTrafficByNetworkCard :data="dashboardData!.monthly_chart" v-if="isFetched" class="my-8">
       </UserTrafficByNetworkCard>
     </section>
 
@@ -125,10 +121,7 @@
           <div v-if="isLoadingData" class="rounded-xl shadow 0 font-worksans">
             <div class="animate-pulse bg-gray-200 h-[455px] rounded-xl"></div>
           </div>
-          <DashboardRecentTransactions
-            v-else
-            :transactions="dashboardData?.recent_transactions ?? []"
-          >
+          <DashboardRecentTransactions v-else :transactions="dashboardData!.recent_transactions">
           </DashboardRecentTransactions>
         </FadeSlideAnimation>
       </div>

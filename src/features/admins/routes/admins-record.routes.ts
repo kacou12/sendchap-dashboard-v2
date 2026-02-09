@@ -1,13 +1,11 @@
-// features/auth/routes.ts
-
 import type { RouteRecordRaw } from 'vue-router'
-import { adminsAppRoutes } from './admins-app.routes'
-import AdministrationView from '../views/AdministrationView.vue'
+import AdministrationAddRoleView from '../../roles/views/AdministrationAddRoleView.vue'
+import AdministrationRolesView from '../../roles/views/AdministrationRolesView.vue'
+import AdministrationUpdateRoleView from '../../roles/views/AdministrationUpdateRoleView.vue'
 import AdministrationUserView from '../views/AdministrationUserView.vue'
+import AdministrationView from '../views/AdministrationView.vue'
 import ProfilAdministrationView from '../views/ProfilAdministrationView.vue'
-import AdministrationRolesView from '../views/AdministrationRolesView.vue'
-import AdministrationAddRoleView from '../views/AdministrationAddRoleView.vue'
-import AdministrationUpdateRoleView from '../views/AdministrationUpdateRoleView.vue'
+import { adminsAppRoutes } from './admins-app.routes'
 
 export const adminsRecordRoutes: RouteRecordRaw[] = [
   {

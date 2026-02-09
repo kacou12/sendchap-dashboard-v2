@@ -31,4 +31,9 @@ export const authAppRoutes = {
     path: '/about',
     v1_object: '',
   },
+  REGION_SELECTION: {
+    name: 'region-selection',
+    path: '/region-selection',
+    v1_object: null,
+  },
 } as const satisfies Record<string, RouteDetail>

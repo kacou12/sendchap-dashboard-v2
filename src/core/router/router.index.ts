@@ -34,12 +34,11 @@ const router = createRouter({
     // Routes publiques (auth)
     ...authRecordRoutes,
 
-    // Redirection racine
+    // Redirection racine vers la sélection de région
     {
       path: '/',
       redirect: () => ({
-        name: AppRoute.DASHBOARD.name,
-        params: { scope: DEFAULT_CONTINENT },
+        name: AppRoute.REGION_SELECTION.name,
       }),
     },
 
