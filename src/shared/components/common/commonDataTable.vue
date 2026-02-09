@@ -44,6 +44,7 @@
                 :width="dynamicWidthColumns ? undefined : cell.column.columnDef.size"
               >
                 <div class="my-4">
+                  C
                   <Skeleton class="h-3 w-full"></Skeleton>
                 </div>
               </customTableCell>
