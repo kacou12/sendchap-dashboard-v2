@@ -135,24 +135,24 @@
 </template>
 
 <script setup lang="ts">
-import CommonBarStatut from '@/shared/components/common/commonBarStatut.vue'
-import CommonCard from '@/shared/components/common/commonCard.vue'
-import CommonDataTable from '@/shared/components/common/commonDataTable.vue'
-import CommonDatesFilter from '@/shared/components/common/commonDatesFilter.vue'
-import CommonSelect from '@/shared/components/common/commonSelect.vue'
 import { giftCardManagementColumn } from '@/components/main/giftCardManagement/tables/giftCardManagementColumn'
 import SearchBar from '@/components/users/SearchBar.vue'
 import {
   useGiftCardsFiltersQuery,
   useGiftCardsStatsQuery,
 } from '@/composables/queries/useGiftCardQueries'
+import { useAuthStore } from '@/features/auth/stores/useAuthStore'
 import type { LocalPurChasingCardType } from '@/interfaces/giftCard.interface'
-import { formatPrice, generateColor } from '@/shared/lib/utils'
 import { GiftCardRouteApi } from '@/services/giftcard/giftcard-constants'
 import { fetchFiltersExportedGiftCardTransactions } from '@/services/giftcard/giftcard-service'
-import { useAuthStore } from '@/features/auth/stores/useAuthStore'
-import { useGiftCardFiltersStore } from '@/stores/useGiftCardStore'
+import CommonBarStatut from '@/shared/components/common/commonBarStatut.vue'
+import CommonCard from '@/shared/components/common/commonCard.vue'
+import CommonDataTable from '@/shared/components/common/commonDataTable.vue'
+import CommonDatesFilter from '@/shared/components/common/commonDatesFilter.vue'
+import CommonSelect from '@/shared/components/common/commonSelect.vue'
+import { formatPrice, generateColor } from '@/shared/lib/utils'
 import { useLoaderStore } from '@/shared/stores/useLoaderStore'
+import { useGiftCardFiltersStore } from '@/stores/useGiftCardStore'
 import type { BrandStatsResponse } from '@/types/giftcard.types'
 import { CalendarDate } from '@internationalized/date'
 import { useWindowSize } from '@vueuse/core'

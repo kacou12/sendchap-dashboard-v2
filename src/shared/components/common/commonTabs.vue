@@ -1,14 +1,37 @@
+<template>
+  <div class="bg-gray-100 rounded-lg border border-gray-200">
+    <div class="relative">
+      <!-- Liste des tabs -->
+      <div ref="tabsList" class="flex py-1 pl-2 pr-1 space-x-1 bg-gray-100 rounded-lg flex-wrap">
+        <button
+          v-for="(tab, index) in tabs"
+          :key="tab.id"
+          @click="switchTab(tab.id, index)"
+          class="relative flex-1 whitespace-nowrap z-20 px-3 py-1.5 text-sm font-medium transition-all duration-200 rounded-md"
+          :class="[activeTab === tab.id ? 'text-gray-900' : 'text-gray-600 hover:text-gray-900']"
+        >
+          {{ tab.label }}
+        </button>
+
+        <!-- Indicateur animé -->
+        <div
+          ref="indicator"
+          class="z-10 absolute inset-y-1 bg-white border-b border-b-primary-60 rounded-md border border-gray-200 transition-all duration-200 ease-out"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Slots conditionnels (pour la compatibilité avec l'ancien système) -->
+  <div v-for="(tab, index) in tabs" v-show="activeTab == tab.id" :key="index">
+    <div>
+      <slot :name="tab.id"></slot>
+    </div>
+  </div>
+</template>
 <script setup lang="ts">
 import type { Tab } from '@/core/interfaces/global.interface'
 import { ref, onMounted, type PropType } from 'vue'
-
-// const tabs = ref<Tab[]>([
-//     { id: 'today', label: 'Aujourd\'hui' },
-//     { id: 'yesterday', label: 'Hier' },
-//     { id: '24h', label: '24 heures' },
-//     { id: '7days', label: '7 jours' },
-//     { id: '30days', label: '30 jours' },
-// ])
 
 const { tabs } = defineProps({
   tabs: {
@@ -19,7 +42,9 @@ const { tabs } = defineProps({
 
 // const show = ref<String>('today');
 
-const activeTab = ref<string>(tabs[0]!.id)
+// const activeTab = ref<string>(tabs[0]!.id)
+
+const activeTab = defineModel<string>('activeTab')
 const indicator = ref<HTMLElement | null>(null)
 const tabsList = ref<HTMLElement | null>(null)
 
@@ -42,47 +67,16 @@ const switchTab = (id: string, index: number) => {
 const navigate = (e: any) => {
   if (e.target.dataset.show) {
     e.preventDefault()
-    // show.value = e.target.dataset.id;
   }
 }
 
 onMounted(() => {
+  if (!activeTab.value) {
+    activeTab.value = tabs[0]!.id
+  }
   updateIndicator(0)
 })
 </script>
-
-<template>
-  <div class="w-fit bg-gray-50 rounded-lg">
-    <div class="relative">
-      <!-- Liste des tabs -->
-      <div ref="tabsList" class="flex p-1 space-x-1 bg-gray-100 rounded-lg flex-wrap">
-        <button
-          v-for="(tab, index) in tabs"
-          :key="tab.id"
-          @click="switchTab(tab.id, index)"
-          class="relative flex-wrap z-20 px-3 py-1.5 text-sm font-medium transition-all duration-200 rounded-md"
-          :class="[activeTab === tab.id ? 'text-gray-900' : 'text-gray-600 hover:text-gray-900']"
-        >
-          {{ tab.label }}
-        </button>
-
-        <!-- Indicateur animé -->
-        <div
-          ref="indicator"
-          class="z-10 absolute inset-y-1 bg-white rounded-md shadow-sm transition-all duration-200 ease-out"
-        />
-      </div>
-    </div>
-  </div>
-
-  <!-- <transition-group name="fade-up" target="div" appear @click.native="navigate($event)"> -->
-  <div v-for="(tab, index) in tabs" v-show="activeTab == tab.id" :key="index">
-    <div>
-      <slot :name="tab.id"></slot>
-    </div>
-  </div>
-  <!-- </transition-group> -->
-</template>
 
 <style scoped>
 .section {

@@ -1,31 +1,17 @@
 <template>
-  <Tabs v-model="tabs" class="w-full">
-    <TabsList class="w-full md:w-auto flex-wrap">
-      <TabsTrigger class="text-xs md:text-sm" value="0"> Aujourd'hui </TabsTrigger>
-      <TabsTrigger class="text-xs md:text-sm" value="1"> Hier </TabsTrigger>
-      <!-- <TabsTrigger class="text-xs md:text-sm" value="">
-                24 heures
-            </TabsTrigger> -->
-      <TabsTrigger class="text-xs md:text-sm" value="7"> 7 jours </TabsTrigger>
-      <TabsTrigger class="text-xs md:text-sm" value="30"> 30 jours </TabsTrigger>
-
-      <!-- <TabsTrigger value="12months">
-                12 mois
-            </TabsTrigger> -->
-    </TabsList>
-    <!-- <TabsContent value="userData">
-            <UsersDataTab></UsersDataTab>
-        </TabsContent>
-        <TabsContent value="userVerification">
-            <UsersVerficationTab></UsersVerficationTab>
-        </TabsContent> -->
-  </Tabs>
+  <CommonTabs :tabs="tabs" v-model:activeTab="currentTab" class="w-full" />
 </template>
 
 <script setup lang="ts">
-import { Tabs, TabsList, TabsTrigger } from '@/shared/components/ui/tabs'
+import CommonTabs from '@/shared/components/common/commonTabs.vue'
+import type { Tab } from '@/core/interfaces/global.interface'
 
-const tabs = defineModel({
-  type: String,
-})
+const currentTab = defineModel<string>({ default: '0' })
+
+const tabs: Tab[] = [
+  { id: '0', label: "Aujourd'hui" },
+  { id: '1', label: 'Hier' },
+  { id: '7', label: '7 jours' },
+  { id: '30', label: '30 jours' },
+]
 </script>
