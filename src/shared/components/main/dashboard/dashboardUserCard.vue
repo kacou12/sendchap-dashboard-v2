@@ -18,7 +18,7 @@
 
       <section class="flex justify-between items-center">
         <div class="">
-          <span class="text-2xl lg:text-3xl font-bold font-merriweather">{{ count }}</span>
+          <span class="text-2xl lg:text-clamp-md font-semibold font-merriweather">{{ count }}</span>
         </div>
 
         <CommonBadge

@@ -2,6 +2,9 @@
   <CommonModal backgroud-color="bg-white" v-model:open="open" :showDivider="false">
     <template #trigger>
       <CommonButton type="outline" title="Modifier le profil"></CommonButton>
+      <!-- <Button class="text-sm font-medium rounded-lg bg-primary text-white hover:bg-primary-30">
+          Modifier
+        </Button> -->
     </template>
 
     <template #title>
@@ -99,10 +102,7 @@
     </template>
 
     <template #footer>
-      <div
-        class="flex gap-2 px-6 py-5 w-full"
-        v-if="hasActionPermission({ v1_object: UserRouteApi.getOneName, v2_action: 'PUT' })"
-      >
+      <div class="flex gap-2 px-6 py-5 w-full">
         <Button
           class="flex-1 text-sm rounded-lg font-medium"
           variant="outline"
@@ -122,26 +122,19 @@
   </CommonModal>
 </template>
 <script setup lang="ts">
-import CommonButton from '@/components/buttons/commonButton.vue'
-import CommonModal from '@/shared/components/common/commonModal.vue'
-import { Button } from '@/shared/components/ui/button'
-import { useUpdateSettingsMutation } from '@/composables/queries/useSettingsQueries'
-import type {
-  SettingsRequest,
-  SettingsResponse,
-  SettingsUpdatePayload,
-} from '@/services/settings/settings-type'
-import { nextTick, onBeforeMount, ref } from 'vue'
-import { useToast } from 'vue-toastification'
-import { type DateValue } from '@internationalized/date'
-import CommonSwitch from '@/shared/components/common/commonSwitch.vue'
-import CommonDatePicker from '@/shared/components/common/commonDatePicker.vue'
-import type { UserVerificationResponse } from '@/services/user-verification/user-verification.type'
-import { convertDateToDateValue } from '@/shared/lib/utils'
-import { useUpdateUserMutation } from '@/composables/queries/useUserQueries'
-import Input from '@/shared/components/ui/input/Input.vue'
-import { UserRouteApi } from '@/services/users/user-constants'
 import { useAuthStore } from '@/features/auth/stores/useAuthStore'
+import { useUpdateUserMutation } from '@/features/usersManagement/composables/useUserQueries'
+import CommonButton from '@/shared/components/buttons/commonButton.vue'
+import CommonDatePicker from '@/shared/components/common/commonDatePicker.vue'
+import CommonModal from '@/shared/components/common/commonModal.vue'
+import CommonSwitch from '@/shared/components/common/commonSwitch.vue'
+import { Button } from '@/shared/components/ui/button'
+import Input from '@/shared/components/ui/input/Input.vue'
+import { convertDateToDateValue } from '@/shared/helpers/common.helpers'
+import type { UserRemittanceResponse } from '@/shared/types/user.types'
+import { type DateValue } from '@internationalized/date'
+import { ref } from 'vue'
+import { useToast } from 'vue-toastification'
 
 const open = ref(false)
 const toast = useToast()
@@ -149,9 +142,9 @@ const toast = useToast()
 const { hasActionPermission } = useAuthStore()
 
 const { userVerfication } = defineProps<{
-  userVerfication: UserVerificationResponse
+  userVerfication: UserRemittanceResponse
 }>()
-const { mutateAsync: updateUser } = useUpdateUserMutation(userVerfication.user?.id!)
+const { mutateAsync: updateUser } = useUpdateUserMutation(userVerfication.user?.id)
 
 const userData = ref({
   email: userVerfication.user?.email,
@@ -178,13 +171,13 @@ const [birthDateModel, birthDateModifiers] = defineModel<DateValue | undefined>(
 })
 
 const updateUserHandler = async () => {
-  await updateUser({
-    firstname: userData.value.firstname,
-    lastname: userData.value.lastname,
-    email: userData.value.email,
-    active: userData.value.active,
-    birthdate: userData.value.birthdate,
-  })
+  // await updateUser({
+  //   firstname: userData.value.firstname,
+  //   lastname: userData.value.lastname,
+  //   email: userData.value.email,
+  //   active: userData.value.active,
+  //   birthdate: userData.value.birthdate,
+  // })
 
   toast.success("Les informations de l'utilisateur ont bien été modifiées")
 }

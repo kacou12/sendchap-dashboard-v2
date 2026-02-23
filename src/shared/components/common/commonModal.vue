@@ -7,6 +7,7 @@
       <slot name="trigger"></slot>
     </DialogTrigger>
     <DialogContent
+      :show-close-button="false"
       :class="isHeightFull ? 'max-h-[90%]' : ''"
       class="max-w-[90%] rounded-lg sm:max-w-[480px] font-worksans"
     >
@@ -28,7 +29,7 @@
 
           <!-- CLOSE ICON SVG -->
           <DialogClose
-            class="w-fit rounded-sm opacity-70 transition-opacity hover:opacity-100 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground border-none"
+            class="cursor-pointer w-fit rounded-sm opacity-70 transition-opacity hover:opacity-100 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground border-none"
           >
             <!-- <X class="w-4 h-4" />
                         <span class="sr-only">Close</span> -->

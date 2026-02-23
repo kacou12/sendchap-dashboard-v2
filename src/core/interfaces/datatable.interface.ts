@@ -27,9 +27,10 @@ export const SamplingStatusEnum = Object.freeze({
 
 export const TransactionStatusEnum = Object.freeze({
   PENDING: { value: 'Pending', name: 'En attente', color: '#FFF9C4', textColor: '#F57F17' },
-  PROCESSING: { value: 'Processing', name: 'En cours', color: '#E1F5FE', textColor: '#0288D1' },
-  SUCCESS: { value: 'Successful', name: 'Effectué', color: '#C8E6C9', textColor: '#388E3C' },
-  FAILED: { value: 'Failed', name: 'Échec', color: '#FFCDD2', textColor: '#D32F2F' },
+  // PROCESSING: { value: 'Processing', name: 'En cours', color: '#F8EEE4', textColor: '#E17100' },
+  PROCESSING: { value: 'Processing', name: 'En cours', color: '#E3F2FD', textColor: '#1976D2' },
+  SUCCESS: { value: 'Successful', name: 'Effectué', color: '#E2F2EF', textColor: '#009966' },
+  FAILED: { value: 'Failed', name: 'Échec', color: '#F7E6E9', textColor: '#E7000B' },
 })
 export const TransactionNetworkEnum = Object.freeze({
   WAVE: { name: 'wave', path: 'wave.png' },

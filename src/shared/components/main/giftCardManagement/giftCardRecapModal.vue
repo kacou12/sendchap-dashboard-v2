@@ -5,7 +5,7 @@
         variant="outline"
         class="h-full flex flex-col items-center p-2 justify-center gap-1 shadow border border-neutral-80 rounded-md"
       >
-        <p class="text-2xl font-bold text-primary">10 €</p>
+        <p class="text-clamp-md font-semibold text-primary">10 €</p>
         <p class="text-[16px] font-medium">8 000 F cfa</p>
       </Button>
     </template>

@@ -14,10 +14,18 @@
 
     <!-- DEBUT DES PAGES DU ROUTER -->
     <div class="xl:flex-1 w-full flex flex-col">
-      <section class="h-[73px] border-b-1 border-b-gray-300"></section>
-      <section class="p-[2px] lg:p-4 flex-1 overflow-y-scroll">
-        <router-view></router-view>
-        <!-- <div class="h-[1800px] w-[100px]"></div> -->
+      <section class="h-[73px] border-b-1 border-b-gray-300 flex justify-end items-center pr-5">
+        <ProfileMenu></ProfileMenu>
+      </section>
+      <section class="flex-1 overflow-y-scroll">
+        <div class="relative min-h-full p-[2px] lg:p-4">
+          <div
+            class="absolute inset-0 bg-size-[800px] bg-center bg-repeat opacity-[0.07] bg-[url(/images/doodle.jpg)] pointer-events-none z-0"
+          ></div>
+          <div class="containerMax relative z-10">
+            <router-view></router-view>
+          </div>
+        </div>
       </section>
     </div>
     <!-- FIN DES PAGES DU ROUTER -->
@@ -44,6 +52,7 @@ import { ChevronUp } from 'lucide-vue-next'
 import { storeToRefs } from 'pinia'
 import { onMounted, onUnmounted, provide, ref } from 'vue'
 import { sidebarStateKey } from './provide-state-key'
+import ProfileMenu from '../components/common/v2/profileMenu.vue'
 
 let widthAsideBar = 500
 const { user } = storeToRefs(useAuthStore())

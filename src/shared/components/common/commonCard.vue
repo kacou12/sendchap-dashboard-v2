@@ -15,7 +15,7 @@
         <div>
           <div class="">
             <span
-              class="text-xl xl:text-3xl font-bold font-merriweather text-success-500 flex items-center gap-2"
+              class="text-xl xl:text-clamp-md font-semibold font-merriweather text-success-500 flex items-center gap-2"
             >
               + <count-up :end-val="value"></count-up>
               <span v-if="isMoney">FCFA</span>

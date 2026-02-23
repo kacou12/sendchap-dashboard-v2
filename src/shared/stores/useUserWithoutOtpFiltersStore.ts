@@ -1,27 +1,27 @@
-import type { UserFiltersPayload } from '@/services/global.type'
+import type { UserFiltersPayload } from '@/core/constants/global.type'
+import { useCountryStore } from '@/features/countries/stores/useCountryStore'
+
 import { defineStore, storeToRefs } from 'pinia'
-import { useCountryStore } from './useCountryStore'
-import { computed, reactive, ref, watch } from 'vue'
+import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
-const { currentCountry: country } = storeToRefs(useCountryStore())
-const initialFilters: UserFiltersPayload = {
-  query: undefined,
-  // country_id: string
-  active: undefined,
-  has_pin: undefined,
-  profile_completed: undefined,
-  phone_verified: false,
-  pagination: {
-    limit: 10,
-    page: 1,
-    order: 'created_at',
-    direction: 'desc',
-  },
-  country_id: country.value!.id,
-}
-
 export const useUserWithoutOtpFiltersStore = defineStore('usersWithoutOtpFilters', () => {
+  const { currentCountry: country } = storeToRefs(useCountryStore())
+  const initialFilters: UserFiltersPayload = {
+    query: undefined,
+    // country_id: string
+    active: undefined,
+    has_pin: undefined,
+    profile_completed: undefined,
+    phone_verified: false,
+    pagination: {
+      limit: 10,
+      page: 1,
+      order: 'created_at',
+      direction: 'desc',
+    },
+    country_id: country.value!.id,
+  }
   const query = ref(initialFilters.query)
   const active = ref(initialFilters.active)
   const has_pin = ref(initialFilters.has_pin)
@@ -37,7 +37,7 @@ export const useUserWithoutOtpFiltersStore = defineStore('usersWithoutOtpFilters
 
   watch(
     () => route.name,
-    (n, o) => {
+    () => {
       if (
         query.value != initialFilters.query ||
         active.value != initialFilters.active ||
