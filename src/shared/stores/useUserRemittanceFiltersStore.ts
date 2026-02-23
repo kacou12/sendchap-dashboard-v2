@@ -1,9 +1,8 @@
-import type { UserFiltersPayload } from '@/services/global.type'
+import type { UserFiltersPayload } from '@/core/constants/global.type'
+import { useCountryStore } from '@/features/countries/stores/useCountryStore'
 import { defineStore, storeToRefs } from 'pinia'
 import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { useCountryStore } from './useCountryStore'
-import { AppRoute } from '@/core/constants/app-route'
 
 const { currentCountry: country, country_iso_code } = storeToRefs(useCountryStore())
 
@@ -42,14 +41,14 @@ export const useUserRemittanceFiltersStore = defineStore('usersremittancefilters
 
   watch(
     () => country_iso_code.value,
-    (n, o) => {
+    () => {
       country_id.value = country.value!.id
     },
   )
 
   watch(
     () => route.name,
-    (n, o) => {
+    () => {
       if (
         query.value != initialFilters.query ||
         active.value != initialFilters.active ||

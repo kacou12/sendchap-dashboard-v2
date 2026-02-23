@@ -1,5 +1,5 @@
 <template>
-  <div class="rounded-2xl border border-neutral-70 bg-card p-6">
+  <div class="rounded-2xl border shadow-sm bg-card p-6">
     <!-- Header -->
     <div class="mb-6 flex items-start justify-between">
       <div class="flex items-start gap-3">
@@ -14,7 +14,7 @@
         </div>
       </div>
       <div class="text-right">
-        <div class="text-2xl font-bold text-foreground">{{ totalAmount }}</div>
+        <div class="text-clamp-sm font-semibold text-foreground">{{ totalAmount }}</div>
         <div class="text-xs text-muted-foreground">{{ totalTransactions }}</div>
       </div>
     </div>
@@ -45,7 +45,7 @@
           :key="index"
           :amount="currencyItem.amount"
           :currency="currencyItem.currency"
-          :bg-color="currencyItem.bgColor"
+          :variant="currencyItem.variant"
         />
       </div>
     </div>
@@ -68,7 +68,7 @@ interface CountryData {
 interface CurrencyData {
   amount: string
   currency: string
-  bgColor: string
+  variant: 'eur' | 'gbp' | 'chf'
 }
 
 interface EuropeFlowCardProps {
@@ -168,17 +168,17 @@ const props = withDefaults(defineProps<EuropeFlowCardProps>(), {
     {
       amount: '10.45M',
       currency: 'EUR (84%)',
-      bgColor: 'bg-indigo-100',
+      variant: 'eur' as const,
     },
     {
       amount: '1.65M',
       currency: 'GBP (13%)',
-      bgColor: 'bg-primary-90',
+      variant: 'gbp' as const,
     },
     {
       amount: '0.89M',
       currency: 'CHF (3%)',
-      bgColor: 'bg-amber-100',
+      variant: 'chf' as const,
     },
   ],
 })

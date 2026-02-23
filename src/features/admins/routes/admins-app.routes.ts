@@ -1,5 +1,22 @@
 import type { RouteDetail } from '@/core/constants/app-route'
 import { AdminsRouteApi } from '../services/admins-constants'
+
+// {
+//   path: 'users-management',
+//   name: AppRoute.USERS_MANAGEMENT.name,
+//   component: () =>
+//     import('@/components/main/Wrappers/user-management/UserManagementWrapper.vue'),
+//   meta: { layout: 'DefaultLayout', requiresAuth: true, requiresScope: true },
+// },
+
+// {
+//   path: 'users-management/user/:id',
+//   name: AppRoute.USERS_MANAGEMENT_USER.name,
+//   component: () =>
+//     import('@/views/UsersManagement/UsersData/UserDataDetailManagementView.vue'),
+//   meta: { layout: 'DefaultLayout', requiresAuth: true, requiresScope: true },
+// },
+
 export const adminsAppRoutes = {
   ADMINISTRATION: {
     name: 'administration',

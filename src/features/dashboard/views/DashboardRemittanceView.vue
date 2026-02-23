@@ -70,23 +70,23 @@
     </section>
 
     <!-- Flux Collectes en Europe et Flux Reverses en Afrique -->
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <section class="flex flex-col md:flex-row items-stretch gap-6">
       <!--  Flux Collectes en Europe -->
-      <article>
-        <EuropeFlowCard />
+      <article class="md:flex-1 flex">
+        <EuropeFlowCard class="w-full" />
       </article>
       <!-- Flux Reverses en Afrique -->
-      <article>
-        <EuropeReverseFlowsInAfricaCard />
+      <article class="md:flex-1 flex">
+        <EuropeReverseFlowsInAfricaCard class="w-full" />
       </article>
     </section>
 
     <!-- Volume Euros Collectes  et Top Corridors Europe → Afrique -->
     <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <!--  Volume Euros Collectes -->
-      <article>
+      <!-- <article>
         <VolumeEurosCard />
-      </article>
+      </article> -->
       <article>
         <TopcorridorsEuropeToAfricacard />
       </article>
@@ -99,7 +99,6 @@ import { useAuthStore } from '@/features/auth/stores/useAuthStore'
 import EuropeFlowCard from '@/shared/components/common/v2/europe/stats/europeFlowCard.vue'
 import EuropeStatsCard from '@/shared/components/common/v2/europe/stats/europeStatsCard.vue'
 import EuropeReverseFlowsInAfricaCard from '@/shared/components/common/v2/europe/stats/reverseFlow/europeReverseFlowsInAfricaCard.vue'
-import TopcorridorsEuropeToAfricacard from '@/shared/components/common/v2/europe/stats/topCorridorsEuropeToAfrica/TopcorridorsEuropeToAfricacard.vue'
 import VolumeEurosCard from '@/shared/components/common/v2/europe/stats/volumeEuros/volumeEurosCard.vue'
 import { useDashBoardRemittanceFiltersQuery } from '@/shared/composables/queries/useDashboardRemittanceQueries'
 import { useLoaderStore } from '@/shared/stores/useLoaderStore'
@@ -110,6 +109,7 @@ import type { DateRange } from 'radix-vue'
 import { computed, ref, watch, type Ref } from 'vue'
 import DashboardTabs from '../components/dashboardTabs.vue'
 import CommonDatesFilter from '@/shared/components/common/commonDatesFilter.vue'
+import TopcorridorsEuropeToAfricacard from '@/shared/components/common/v2/europe/stats/topCorridorsEuropeToAfrica/topCorridorsEuropeToAfricaCard.vue'
 
 const { fullName } = useAuthStore()
 

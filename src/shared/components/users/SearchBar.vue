@@ -1,5 +1,5 @@
 <template>
-  <div class="relative">
+  <div class="relative bg-white">
     <Input v-model="searchTextShallow" type="email" :placeholder class="rounded-lg pl-10"></Input>
 
     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">

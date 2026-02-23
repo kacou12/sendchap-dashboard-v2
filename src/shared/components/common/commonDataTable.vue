@@ -3,7 +3,7 @@
 
   <div class="border rounded-xl">
     <Table class="border-b">
-      <TableHeader class="bg-neutral-90">
+      <TableHeader class="bg-neutral-90 rounded-3xl">
         <TableRow v-for="headerGroup in table.getHeaderGroups()" :key="headerGroup.id">
           <TableHead v-for="header in headerGroup.headers" :key="header.id">
             <FlexRender
@@ -19,6 +19,7 @@
         <!-- mode="out-in" -->
 
         <TableBody
+          class="bg-white/50"
           :key="table.getRowModel().rows?.length || (isLoadingData ? 'loading' : 'not-loading')"
         >
           <template v-if="table.getRowModel().rows?.length">

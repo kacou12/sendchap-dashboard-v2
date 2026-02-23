@@ -10,6 +10,7 @@ import { authRecordRoutes } from '@/features/auth/routes/auth-record.routes'
 import { dashboardRecordRoutes } from '@/features/dashboard/routes/dashboard-record.routes'
 import { adminsRecordRoutes } from '@/features/admins/routes/admins-record.routes'
 import { countriesRecordRoutes } from '@/features/countries/routes/countries-record.routes'
+import { usersManagementRecordRoutes } from '@/features/usersManagement/routes/users-management-record.routes'
 // import { usersRoutes } from '@/features/users/routes'
 // import { transactionsRoutes } from '@/features/transactions/routes'
 // import { administrationRoutes } from '@/features/administration/routes'
@@ -53,20 +54,9 @@ const router = createRouter({
       }),
       children: [
         ...dashboardRecordRoutes,
-        // ...usersRoutes,
-        // ...transactionsRoutes,
+        ...usersManagementRecordRoutes,
         ...adminsRecordRoutes,
-        // ...notificationsRoutes,
-        // ...providersRoutes,
-        // ...giftCardRoutes,
         ...countriesRecordRoutes,
-        // ...issuersRoutes,
-        // ...settingsRoutes,
-        // ...benefitsRoutes,
-        // ...aggregatorSwitchRoutes,
-        // ...adminAlertsRoutes,
-        // ...operationLogsRoutes,
-        // ...issuerProviderRateRoutes,
       ],
     },
   ],

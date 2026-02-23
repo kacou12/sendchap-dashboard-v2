@@ -6,8 +6,9 @@
 
         <!-- <img class="w-11 h-11 rounded-full" v-if="user.avatar" :src="defaultImage" alt="User" />
         <UserCircleIcon class="w-11 h-11 rounded-full" v-else /> -->
-        <section class="flex flex-col gap-1">
+        <section class="flex flex-col gap-0.5">
             <p class="text-xs xl:text-sm text-neutral-10 font-medium">{{ fullName() }}</p>
+            <p v-if="user.email" class="text-xs text-neutral-40">{{ user.email }}</p>
         </section>
 
 

@@ -104,6 +104,7 @@ import { computed, ref, watch, type PropType } from 'vue'
 import FadeInAnimation from '../animations/fadeInAnimation.vue'
 import { Field } from 'vee-validate'
 import CommonButton from '../buttons/commonButton.vue'
+import type { AcceptableValue } from 'reka-ui'
 
 const df = new DateFormatter('fr-FR', {
   dateStyle: 'long',
@@ -166,8 +167,9 @@ const selectedMonth = computed(() => parseInt(currentMonthIndex.value) + 1)
 const selectedYear = computed(() => parseInt(currentYear.value))
 
 // Gestion des changements de mois et d'année
-const handleMonthChange = (monthIndex: string) => {
-  const month = parseInt(monthIndex) + 1 // Conversion en index 1-12 pour DateValue
+const handleMonthChange = (monthIndex: AcceptableValue) => {
+  const monthIndexValue = monthIndex!.toString()
+  const month = parseInt(monthIndexValue) + 1 // Conversion en index 1-12 pour DateValue
 
   if (value.value) {
     // Mise à jour du mois dans la date existante
@@ -180,8 +182,9 @@ const handleMonthChange = (monthIndex: string) => {
   }
 }
 
-const handleYearChange = (yearString: string) => {
-  const year = parseInt(yearString)
+const handleYearChange = (yearString: AcceptableValue) => {
+  const yearStringValue = yearString!.toString()
+  const year = parseInt(yearStringValue)
 
   if (value.value) {
     // Mise à jour de l'année dans la date existante

@@ -1,5 +1,5 @@
 <template>
-  <div class="rounded-2xl border border-neutral-70 bg-card p-6">
+  <div class="rounded-2xl border shadow-sm bg-card p-6">
     <!-- Header -->
     <div class="mb-6 flex items-start justify-between">
       <div class="flex items-start gap-3">
@@ -14,7 +14,7 @@
         </div>
       </div>
       <div class="text-right">
-        <div class="text-2xl font-bold text-foreground">{{ totalAmount }}</div>
+        <div class="text-clamp-sm font-semibold text-foreground">{{ totalAmount }}</div>
         <div class="text-xs text-muted-foreground">{{ equivalentText }}</div>
       </div>
     </div>
@@ -63,7 +63,7 @@
                 :amount="summary.amount"
                 :description="summary.description"
                 :detail="summary.detail"
-                :bg-color="summary.bgColor"
+                :variant="summary.variant"
               />
             </div>
           </div>
@@ -225,13 +225,13 @@ const cfaSummary = [
     amount: '7.40M EUR',
     description: 'XOF - Zone UEMOA',
     detail: '4.85 Mrd XOF',
-    bgColor: 'bg-teal-90',
+    variant: 'uemoa' as const,
   },
   {
     amount: '2.50M EUR',
     description: 'XAF - Zone CEMAC',
     detail: '1.64 Mrd XAF',
-    bgColor: 'bg-teal-100',
+    variant: 'cemac' as const,
   },
 ]
 </script>

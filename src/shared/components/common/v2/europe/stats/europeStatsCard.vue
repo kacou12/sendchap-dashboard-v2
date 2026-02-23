@@ -1,10 +1,12 @@
 <template>
-  <div class="rounded-xl border border-neutral-70 bg-card p-6 transition-shadow hover:shadow-md">
+  <div class="cardContainer">
     <!-- Header avec icône et variation -->
     <div class="mb-4 flex items-start justify-between">
       <!-- Icône -->
-      <div :class="['flex h-12 w-12 items-center justify-center rounded-lg', iconBgColor]">
-        <span :class="['text-2xl', iconColor]">{{ icon }}</span>
+      <div :class="['flex h-10 w-10 items-center justify-center rounded-lg', iconBgColor]">
+        <slot name="icon">
+          <span :class="['text-2xl', iconColor]">{{ icon }}</span>
+        </slot>
       </div>
 
       <!-- Variation -->
@@ -46,12 +48,13 @@
     </div>
 
     <!-- Valeur principale -->
-    <div class="mb-1 text-3xl font-bold text-foreground">
+    <div class="mb-1 text-clamp-sm font-semibold text-foreground">
       {{ value }}
     </div>
+    <!-- text-clamp-sm font-semibold -->
 
     <!-- Titre -->
-    <div class="mb-1 text-sm font-medium text-foreground">
+    <div class="mb-1 text-sm font-normal text-foreground">
       {{ title }}
     </div>
 
@@ -67,9 +70,9 @@ import { computed } from 'vue'
 
 interface StatCardProps {
   /**
-   * Icône à afficher (emoji ou composant)
+   * Icône à afficher (emoji ou composant). Optionnel si le slot #icon est utilisé.
    */
-  icon: string
+  icon?: string
   /**
    * Couleur de fond de l'icône
    */

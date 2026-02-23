@@ -1,7 +1,7 @@
 <template>
-  <div class="rounded-xl border border-neutral-70 bg-card p-6">
+  <div class="rounded-xl border border-neutral-70 bg-[#f0f1f9]/50 p-6">
     <!-- En-tête de la zone -->
-    <div class="mb-4 flex items-start justify-between">
+    <section class="mb-4 flex items-start justify-between">
       <div class="flex items-center gap-2">
         <span class="text-lg">🌍</span>
         <div>
@@ -17,55 +17,38 @@
 
       <div class="flex items-center gap-3">
         <div class="text-right">
-          <div class="text-lg font-bold text-foreground">{{ totalAmount }}</div>
+          <div class="text-lg font-semibold text-foreground">{{ totalAmount }}</div>
         </div>
         <div class="w-16 text-right text-sm font-medium" :class="variationClass">
           {{ variationText }}
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- Barre de progression -->
-    <div class="mb-4 flex items-center gap-3">
+    <section class="mb-4 flex items-center gap-3">
       <div class="flex-1">
         <CommonProgress :percentage="progressPercentage" />
       </div>
       <div class="w-12 text-right text-xs text-muted-foreground">{{ progressPercentage }}%</div>
-    </div>
+    </section>
 
-    <!-- Liste des pays en 2 colonnes -->
-    <div class="grid grid-cols-2 gap-x-8 gap-y-2">
-      <div class="space-y-2">
-        <div
-          v-for="(country, index) in leftColumn"
-          :key="index"
-          class="flex items-center justify-between"
-        >
-          <div class="flex items-center gap-2">
-            <span class="text-base">{{ country.flag }}</span>
-            <span class="text-sm text-foreground">{{ country.name }}</span>
-          </div>
-          <span class="text-sm text-muted-foreground"
-            >{{ country.amount }} ({{ country.percentage }})</span
-          >
+    <!-- Liste des pays en 2 grilles -->
+    <section class="grid grid-cols-2 gap-3">
+      <div
+        v-for="(country, index) in countries"
+        :key="index"
+        class="flex items-center justify-between bg-white/50 p-1 rounded-lg"
+      >
+        <div class="flex items-center gap-2">
+          <span class="text-base">{{ country.flag }}</span>
+          <span class="text-sm text-foreground">{{ country.name }}</span>
         </div>
-      </div>
-      <div class="space-y-2">
-        <div
-          v-for="(country, index) in rightColumn"
-          :key="index"
-          class="flex items-center justify-between"
+        <span class="text-sm text-muted-foreground"
+          >{{ country.amount }} ({{ country.percentage }})</span
         >
-          <div class="flex items-center gap-2">
-            <span class="text-base">{{ country.flag }}</span>
-            <span class="text-sm text-foreground">{{ country.name }}</span>
-          </div>
-          <span class="text-sm text-muted-foreground"
-            >{{ country.amount }} ({{ country.percentage }})</span
-          >
-        </div>
       </div>
-    </div>
+    </section>
   </div>
 </template>
 <script setup lang="ts">
@@ -119,14 +102,5 @@ const variationText = computed(() => {
 
 const variationClass = computed(() => {
   return props.variation >= 0 ? 'text-success-500' : 'text-error-500'
-})
-
-// Diviser les pays en deux colonnes
-const leftColumn = computed(() => {
-  return props.countries.slice(0, Math.ceil(props.countries.length / 2))
-})
-
-const rightColumn = computed(() => {
-  return props.countries.slice(Math.ceil(props.countries.length / 2))
 })
 </script>

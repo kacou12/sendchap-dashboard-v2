@@ -7,7 +7,7 @@
         <div
           class="w-12 h-12 bg-neutral-80 text-neutral-10 rounded-full flex items-center justify-center"
         >
-          <!-- <span class="text-2xl font-bold">!</span>
+          <!-- <span class="text-clamp-md font-semibold">!</span>
                       -->
           <svg
             width="28"
