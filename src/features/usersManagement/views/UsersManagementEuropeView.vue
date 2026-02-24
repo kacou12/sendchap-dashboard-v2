@@ -176,7 +176,6 @@
 import CommonDataTable from '@/shared/components/common/commonDataTable.vue'
 import CommonSelect from '@/shared/components/common/commonSelect.vue'
 import EuropeStatsCard from '@/shared/components/common/v2/europe/stats/europeStatsCard.vue'
-import SearchBar from '@/shared/components/users/SearchBar.vue'
 
 import { useLoaderStore } from '@/shared/stores/useLoaderStore'
 import moment from 'moment'
@@ -186,6 +185,7 @@ import { useUserEuropeFiltersQuery } from '../composables/useUserEuropeQueries'
 import { useUserEuropeFiltersStore } from '../stores/useUserEuropeFiltersStore'
 import { useUsersStatsQuery } from '../composables/useUserQueries'
 import CustomCountrySelect from '@/shared/components/common/customCountrySelect.vue'
+import SearchBar from '@/shared/components/SearchBar.vue'
 
 const remittanceCountries = ref([
   {
@@ -215,12 +215,7 @@ const canShowStats = computed(() => {
   // })
   return true
 })
-const {
-  data: usersEuropeData,
-  isFetched,
-  refetch,
-  isFetching,
-} = useUserEuropeFiltersQuery()
+const { data: usersEuropeData, isFetched, refetch, isFetching } = useUserEuropeFiltersQuery()
 const { data: usersStatData, isFetched: isFetchedStats } = useUsersStatsQuery(canShowStats.value)
 const { startLoadingSkeleton } = useLoaderStore()
 

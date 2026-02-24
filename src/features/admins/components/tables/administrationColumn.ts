@@ -1,7 +1,7 @@
 import type { ColumnDef } from '@tanstack/vue-table'
 
-import type { AdminResponse } from '@/services/admin/admin-type'
 import { h } from 'vue'
+import type { AdminResponse } from '../../services/admins-type'
 import AdministrationActionsBloc from './administrationActionsBloc.vue'
 import AdministrationUserBloc from './administrationUserBloc.vue'
 
@@ -83,9 +83,6 @@ export const administrationColumn: ColumnDef<AdminResponse>[] = [
     cell: ({ row }) => {
       const rowOriginal: AdminResponse = row.original
 
-      const firstName = rowOriginal.firstname
-      const lastName = rowOriginal.lastname
-      const fullName = `${firstName} ${lastName}`
       return h(
         'div',
         { class: 'text-left min-w-[250px]' },

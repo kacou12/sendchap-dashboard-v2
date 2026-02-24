@@ -32,9 +32,9 @@
 </template>
 
 <script setup lang="ts">
+import { formatPrice } from '@/shared/helpers/common.helpers'
+
 //
-import { formatPrice } from '@/shared/lib/utils'
-import { ArrowDownLeftIcon, ArrowUpRightIcon, Database } from 'lucide-vue-next'
 
 defineProps({
   title: {

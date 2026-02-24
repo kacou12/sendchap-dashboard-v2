@@ -1,4 +1,3 @@
-import UserManagementInfoBloc from '@/shared/components/main/usersManagement/tables/userManagementDataTable/userManagementInfoBloc.vue'
 import KycStatusBloc from '@/shared/components/v2/kycStatusBloc.vue'
 import UserStatusBloc from '@/shared/components/v2/userStatusBloc.vue'
 import type { ColumnDef } from '@tanstack/vue-table'
@@ -6,6 +5,7 @@ import { h } from 'vue'
 import type { UserRemittanceResponse } from '../../services/user-type'
 import EuropeCountryBloc from './europeCountryBloc.vue'
 import UserActionDropdownBloc from './userActionDropdownBloc.vue'
+import UserManagementInfoBloc from '../userManagementInfoBloc.vue'
 
 const formatVolume = (amount: number) => {
   return new Intl.NumberFormat('fr-FR').format(amount) + ' EUR'

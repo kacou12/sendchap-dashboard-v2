@@ -175,25 +175,26 @@
   </CommonModal>
 </template>
 <script setup lang="ts">
-import { useCreateAdminMutation } from '@/features/admins/composables/useAdminsQueries'
-import { fetchRoles } from '@/features/admins/services/admins-service'
-import type { AdminRequest, RoleResponse } from '@/features/admins/services/admins-type'
-import { useCountryStore } from '@/features/countries/stores/useCountryStore'
 import CommonButton from '@/shared/components/buttons/commonButton.vue'
 import CommonModal from '@/shared/components/common/commonModal.vue'
 import { Button } from '@/shared/components/ui/button'
-import { useLoaderStore } from '@/shared/stores/useLoaderStore'
+import { fetchRoles } from '@/features/admins/services/admins-service'
+import type { AdminRequest, RoleResponse } from '@/features/admins/services/admins-type'
 import { type DateValue } from '@internationalized/date'
-import { storeToRefs } from 'pinia'
 import { onBeforeMount, ref } from 'vue'
+import CommonDatePicker from '@/shared/components/common/commonDatePicker.vue'
+import { useLoaderStore } from '@/shared/stores/useLoaderStore'
+import { useCreateAdminMutation } from '@/features/admins/composables/useAdminsQueries'
+import { useQueryClient } from '@tanstack/vue-query'
 import { useToast } from 'vue-toastification'
-import CommonDatePicker from '../common/commonDatePicker.vue'
+import { useCountryStore } from '@/features/countries/stores/useCountryStore'
+import { storeToRefs } from 'pinia'
 
-import { adminsSchema } from '@/features/admins/services/admins-schema'
 import { toTypedSchema } from '@vee-validate/zod'
 import { useForm } from 'vee-validate'
-import InputField from '../vee-validate/InputField.vue'
-import SelectField from '../vee-validate/selectField.vue'
+import { adminsSchema } from '@/features/admins/services/admins-schema'
+import InputField from '@/shared/components/vee-validate/InputField.vue'
+import SelectField from '@/shared/components/vee-validate/selectField.vue'
 
 const selectedOptions = ref<RoleResponse[]>([])
 const toast = useToast()

@@ -1,5 +1,5 @@
 <template>
-  <div class="relative bg-white">
+  <div class="relative">
     <Input v-model="searchTextShallow" type="email" :placeholder class="rounded-lg pl-10"></Input>
 
     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -50,10 +50,9 @@
 </template>
 
 <script setup lang="ts">
-import { Input } from '@/shared/components/ui/input'
-import { ref, shallowRef, watch } from 'vue'
-import FadeInAnimation from '../animations/fadeInAnimation.vue'
 import { refDebounced } from '@vueuse/core'
+import { shallowRef, watch } from 'vue'
+import Input from './ui/input/Input.vue'
 
 const seachText = defineModel({ type: String, required: false })
 

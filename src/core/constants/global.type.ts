@@ -1,7 +1,10 @@
-import type { PostSearchTransactionRequestWeb } from '@/types/transaction.types'
-import type { PostSearchUserRequestWeb } from './users/user-type'
-import type { PostSearchAccountVerificationRequestWeb } from '@/types/accountVerification.types'
+import type { PostSearchUserRequestWeb } from '@/features/usersManagement/services/user-type'
+import type { PostSearchAccountVerificationRequestWeb } from '@/shared/types/accountVerification.types'
+import type { PostSearchTransactionRequestWeb } from '@/shared/types/transaction.types'
 import type { Pagination } from '@/shared/types/user.types'
+// import type { PostSearchAccountVerificationRequestWeb } from '@/types/accountVerification.types'
+// import type { PostSearchTransactionRequestWeb } from '@/types/transaction.types'
+// import type { PostSearchUserRequestWeb } from './users/user-type'
 
 export type DefaultFiltersPayload = {
   q?: string

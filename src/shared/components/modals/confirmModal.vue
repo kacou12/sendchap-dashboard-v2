@@ -33,10 +33,9 @@
 </template>
 
 <script setup lang="ts">
-import CommonModal from '@/shared/components/common/commonModal.vue'
-
-import { Button } from '@/shared/components/ui/button'
 import { ref } from 'vue'
+import { Button } from '../ui/button'
+import CommonModal from '../common/commonModal.vue'
 
 const { confirmHandler } = defineProps({
   confirmHandler: {

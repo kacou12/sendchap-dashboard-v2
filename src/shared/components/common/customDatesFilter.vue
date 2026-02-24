@@ -173,7 +173,7 @@ import { type DateRange, RangeCalendarRoot, useDateFormatter } from 'reka-ui'
 import { createMonth, type Grid, toDate } from 'reka-ui/date'
 import { computed, type PropType, type Ref, ref, watch } from 'vue'
 import CommonButton from '../buttons/commonButton.vue'
-import { convertDateToDateValue } from '@/myUtils'
+import { convertDateToDateValue } from '@/shared/helpers/common.helpers'
 
 const { canResetFilter, updateHandler } = defineProps({
   canResetFilter: {

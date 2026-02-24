@@ -3,9 +3,11 @@ import type {
   PostCreateAdminRequestWeb,
   PostSearchUserResponseItems,
 } from '@/shared/types/user.types'
-import type { GetRoleDetail, Permission } from '@/types/role.types'
+
 import { z } from 'zod'
 import type { adminRoleSchema, adminsSchema } from './admins-schema'
+import type { Permission } from '@/core/constants/permission-constants'
+import type { GetRoleDetail } from '@/shared/types/role.types'
 
 export type AdminForm = z.infer<typeof adminsSchema>
 export type AdminRoleForm = z.infer<typeof adminRoleSchema>

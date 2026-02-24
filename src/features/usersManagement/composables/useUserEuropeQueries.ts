@@ -14,7 +14,8 @@ const createQueryParams = (): UserFiltersPayload & { country_filter?: string } =
   query: useUsersEuropeFilters.query?.value,
   active: useUsersEuropeFilters.active?.value,
   phone_verified: useUsersEuropeFilters.phone_verified?.value,
-  country_id: country.value?.id,
+  // country_id: country.value.id,
+  country_id: '',
   pagination: {
     limit: useUsersEuropeFilters.limit?.value,
     page: useUsersEuropeFilters.page?.value,

@@ -24,79 +24,8 @@
     </header>
 
     <!-- Filtres en haut -->
-    <section class="flex flex-col md:flex-row my-5 gap-5 justify-between w-full">
-      <div class="h-10">
-        <DashboardTabs v-model="tabsValue" class="w-full"></DashboardTabs>
-      </div>
-
-      <div class="gap-3 w-full md:w-[60%] 2xl:w-[50%] flex justify-start lg:justify-end">
-        <CommonDatesFilter :update-handler="updateData" v-model="dates"></CommonDatesFilter>
-      </div>
-    </section>
 
     <!-- Contenu principal -->
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- Cards principales -->
-
-      <FadeSlideAnimation mode="out-in">
-        <div v-if="isLoadingData" class="rounded-xl shadow 0 font-worksans">
-          <div class="animate-pulse bg-gray-200 h-[409px] rounded-xl"></div>
-        </div>
-        <dashboardDoughnutCard
-          :sub-title="`Transaction ${blocCommonText}`"
-          v-else
-          :data="collectedBloc"
-          title="Montant total collecté"
-        >
-        </dashboardDoughnutCard>
-      </FadeSlideAnimation>
-
-      <FadeSlideAnimation mode="out-in">
-        <div v-if="isLoadingData" class="rounded-xl shadow 0 font-worksans">
-          <div class="animate-pulse bg-gray-200 h-[409px] rounded-xl"></div>
-        </div>
-        <dashboardDoughnutCard
-          :sub-title="`Transaction ${blocCommonText}`"
-          v-else
-          :data="transferedBloc"
-          title="Montant total transferé"
-        >
-        </dashboardDoughnutCard>
-      </FadeSlideAnimation>
-
-      <FadeSlideAnimation mode="out-in">
-        <div v-if="isLoadingData" class="rounded-xl shadow 0 font-worksans">
-          <div class="animate-pulse bg-gray-200 h-[192px] rounded-xl"></div>
-        </div>
-
-        <DashboardDoughnutWithoutNetworkCard
-          v-else
-          :is-loading-filters="isLoadingFilters"
-          :sub-title="`Montant total de cartes cadeaux  ${blocCommonText}`"
-          :data="giftCardAmountBloc"
-          title="Montant total de cartes cadeaux"
-          :show-network-details="false"
-        >
-        </DashboardDoughnutWithoutNetworkCard>
-      </FadeSlideAnimation>
-
-      <FadeSlideAnimation mode="out-in">
-        <div v-if="isLoadingData" class="rounded-xl shadow 0 font-worksans">
-          <div class="animate-pulse bg-gray-200 h-[192px] rounded-xl"></div>
-        </div>
-
-        <DashboardDoughnutWithoutNetworkCard
-          v-else
-          :is-loading-filters="isLoadingFilters"
-          :data="giftCardCountBloc"
-          :is-money="false"
-          title="Nombre total de cartes cadeaux"
-          :sub-title="`Nombre  de cartes cadeaux  ${blocCommonText}`"
-          :show-network-details="false"
-        >
-        </DashboardDoughnutWithoutNetworkCard>
-      </FadeSlideAnimation>
-    </section>
 
     <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-5">
       <!-- <DashboardUserCard
@@ -111,12 +40,6 @@
           :items="transactionRepartitionData"
         ></CommonBarStatut>
       </div> -->
-    </section>
-
-    <!-- Trafic des utilisateurs par reseau -->
-    <section class="">
-      <UserTrafficByNetworkCard :data="dashboardData!.monthly_chart" v-if="isFetched" class="my-8">
-      </UserTrafficByNetworkCard>
     </section>
 
     <!-- Status de transactions -->
@@ -135,31 +58,24 @@
 </template>
 
 <script setup lang="ts">
-import UserTrafficByNetworkCard from '@/shared/components/aggregatorSwitch/userTrafficByNetworkCard.vue'
-import FadeSlideAnimation from '@/shared/components/animations/fadeSlideAnimation.vue'
-import CommonDatesFilter from '@/shared/components/common/commonDatesFilter.vue'
-import dashboardDoughnutCard from '@/features/dashboard/components/dashboardDoughnutCard.vue'
-import DashboardDoughnutWithoutNetworkCard from '@/features/dashboard/components/dashboardDoughnutWithoutNetworkCard.vue'
 import DashboardRecentTransactions from '@/features/dashboard/components/dashboardRecentTransactions.vue'
-import DashboardTabs from '@/features/dashboard/components/dashboardTabs.vue'
 import { useDashBoardFiltersQuery } from '@/features/dashboard/composables/useDashboardQueries'
+import FadeSlideAnimation from '@/shared/components/animations/fadeSlideAnimation.vue'
 
+import { useAuthStore } from '@/features/auth/stores/useAuthStore'
 import type {
   CustomChartDataBloc,
   CustomGiftCardDataBloc,
   SumTxnsGroupByProvider,
 } from '@/features/dashboard/services/dashboard-alpha-type'
-import { useAuthStore } from '@/features/auth/stores/useAuthStore'
+import { generateColor } from '@/shared/helpers/common.helpers'
+import { sidebarStateKey } from '@/shared/layouts/provide-state-key'
 import { useLoaderStore } from '@/shared/stores/useLoaderStore'
 import { CalendarDate } from '@internationalized/date'
 import moment from 'moment'
 import { storeToRefs } from 'pinia'
 import type { DateRange } from 'radix-vue'
 import { computed, inject, ref, watch, type Ref } from 'vue'
-import { generateColor } from '@/shared/helpers/common.helpers'
-import TestDialog from '@/shared/components/TestDialog.vue'
-import type { InjectionKey } from 'vue'
-import { sidebarStateKey } from '@/shared/layouts/provide-state-key'
 
 const { isSidebarExpanded, toggleSidebarExpanded } = inject(sidebarStateKey)!
 
