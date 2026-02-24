@@ -1,6 +1,6 @@
 import type { UserRemittanceResponse } from '../services/user-type'
 
-export const userRemittanceMockResponse: PaginationWithMetaDataV1Response<UserRemittanceResponse> =
+export const userEuropeMockResponse: PaginationWithMetaDataV1Response<UserRemittanceResponse> =
   {
     items: [
       {

@@ -6,14 +6,14 @@ import { defineAsyncComponent } from 'vue'
 const { isEurope } = storeToRefs(useScopeStore())
 
 const DashboardView = defineAsyncComponent(() => import('../views/DashboardView.vue'))
-const DashboardRemittanceView = defineAsyncComponent(
-  () => import('../views/DashboardRemittanceView.vue'),
+const DashboardEuropeView = defineAsyncComponent(
+  () => import('../views/DashboardEuropeView.vue'),
 )
 </script>
 
 <template>
   <div class="dashboard-wrapper">
-    <DashboardRemittanceView v-if="isEurope" />
+    <DashboardEuropeView v-if="isEurope" />
     <DashboardView v-else />
   </div>
 </template>

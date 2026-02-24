@@ -69,7 +69,7 @@
       <!-- USER ACCOUNT MODAL -->
       <DialogContent class="max-w-[90%] rounded-lg sm:max-w-[480px] font-worksans">
         <article v-if="contentModalId == 'SHOW'">
-          <UserRemittanceInfosModal :user-remittance="user"></UserRemittanceInfosModal>
+          <UserEuropeInfosModal :user-remittance="user"></UserEuropeInfosModal>
         </article>
         <article v-else-if="contentModalId == 'BLOCK'">
           <DialogHeader class="flex flex-row justify-between items-center">
@@ -180,7 +180,7 @@ import { useAuthStore } from '@/features/auth/stores/useAuthStore'
 import { useUpdateUserMutation } from '../../composables/useUserQueries'
 import { UserRouteApi } from '../../services/user-constants'
 import { AppRoute } from '@/core/constants/app-route'
-import UserRemittanceInfosModal from './userRemittanceInfosModal.vue'
+import UserEuropeInfosModal from './userEuropeInfosModal.vue'
 
 const { user } = defineProps<{
   user: UserRemittanceResponse

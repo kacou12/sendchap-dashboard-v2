@@ -50,7 +50,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { userRemittanceMockResponse } from '../../mocks/user-remittance.mock.response'
+import { userEuropeMockResponse } from '../../mocks/user-europe.mock.response'
 import { useRoute } from 'vue-router'
 
 const route = useRoute()
@@ -58,7 +58,7 @@ const userId = computed(() => route.params.id as string)
 
 // TODO: Replace with real API data
 const user = computed(() => {
-  return userRemittanceMockResponse.items.find((u) => u.id === userId.value)
+  return userEuropeMockResponse.items.find((u) => u.id === userId.value)
 })
 
 const fullName = computed(() => {

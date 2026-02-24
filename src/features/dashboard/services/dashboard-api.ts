@@ -1,9 +1,9 @@
 import { Http } from '@/core/config/http'
 import type { DashboardResponse } from './dashboard-alpha-type'
 import { DashboardRouteApi } from './dashboard-constants'
-import type { DashboardRemittanceResponse } from './dashboard-remittance-type'
+import type { DashboardRemittanceResponse } from './dashboard-europe-type'
 import type { DashboardFiltersPayload, DashboardFiltersRequest } from '@/core/constants/global.type'
-import { dashboardRemittanceMockResponse } from '../mocks/mock-dashboard-remittance.response'
+import { dashboardEuropeMockResponse } from '../mocks/mock-dashboard-europe.response'
 
 export async function fetchFiltersDashboardApi({
   payload,
@@ -47,7 +47,7 @@ export async function fetchFiltersDashboardApi({
   return result
 }
 
-export async function fetchFiltersDashboardRemittanceApi({
+export async function fetchFiltersDashboardEuropeApi({
   payload,
 }: {
   payload: DashboardFiltersPayload
@@ -56,7 +56,7 @@ export async function fetchFiltersDashboardRemittanceApi({
   if (import.meta.env.VITE_MOCK_API == 'true') {
     return Promise.resolve({
       success: true,
-      data: dashboardRemittanceMockResponse,
+      data: dashboardEuropeMockResponse,
       message: 'Success',
     } as SuccessResponse<DashboardRemittanceResponse>)
   }

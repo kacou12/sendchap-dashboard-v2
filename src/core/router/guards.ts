@@ -1,9 +1,9 @@
 import { useScopeStore } from '@/shared/composables/useScope'
-import { isValidContinent } from '@/core/config/continents.config'
+import { isValidRegion } from '@/core/config/regions.config'
 import { ROUTE_AVAILABILITY } from '@/core/router/routes.config'
 import { getAccessToken } from '@/features/auth/services/auth-util'
 import { useAuthStore } from '@/features/auth/stores/useAuthStore'
-import type { Continent } from '@/shared/types/continent.types'
+import type { Region } from '@/shared/types/continent.types'
 import type {
   _Awaitable,
   NavigationGuardReturn,
@@ -45,47 +45,46 @@ export function requiresAuth(
     const canDo = hasAuthority(to.name!.toString())
 
     if (!canDo && to.name !== AppRoute.PROFIL_ADMIN.name) {
-      // Éviter la boucle : ne pas rediriger si on vient déjà de PROFIL_ADMIN
       if (from.name === AppRoute.PROFIL_ADMIN.name) {
-        return false // Bloque la navigation
+        return false
       }
       return { name: AppRoute.REGION_SELECTION.name }
     }
   }
 
-  // === 5. Vérifier le scope (continent) ===
+  // === 5. Vérifier le scope (région monétaire) ===
   if (to.meta.requiresScope) {
     const scope = to.params.scope as string
 
-    // Vérifier si le continent est valide
-    if (!isValidContinent(scope)) {
-      console.warn(`Invalid continent scope: ${scope}`)
+    // Vérifier si la région est valide
+    if (!isValidRegion(scope)) {
+      console.warn(`Invalid region scope: ${scope}`)
       return { name: AppRoute.REGION_SELECTION.name }
     }
 
-    // Vérifier l'autorité remittance pour les scopes europe/amerique
-    const needsRemittanceCheck = ['europe', 'amerique'].includes(scope)
+    // Vérifier l'autorité remittance pour les scopes europe/canada
+    const needsRemittanceCheck = ['europe', 'canada'].includes(scope)
     if (needsRemittanceCheck && !hasRemittanceRouteAuthority(to)) {
       console.warn(`No remittance authority for scope: ${scope}`)
       return { name: AppRoute.REGION_SELECTION.name }
     }
 
-    // Vérifier si la route est disponible pour ce continent
+    // Vérifier si la route est disponible pour cette région
     const routeName = to.name!.toString()
     const availableFor = ROUTE_AVAILABILITY[routeName]
 
     if (availableFor) {
-      const continent = scope as Continent
+      const region = scope as Region
 
-      if (!availableFor.includes(continent)) {
-        console.warn(`Route ${routeName} not available for continent: ${continent}`)
+      if (!availableFor.includes(region)) {
+        console.warn(`Route ${routeName} not available for region: ${region}`)
         return { name: AppRoute.REGION_SELECTION.name }
       }
     }
   }
 
   if (to.params.scope != null) {
-    setScope(to.params.scope as Continent)
+    setScope(to.params.scope as Region)
   }
 
   return true

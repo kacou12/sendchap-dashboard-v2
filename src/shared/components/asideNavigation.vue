@@ -253,7 +253,7 @@ import { UserRouteApi } from '@/features/usersManagement/services/user-constants
 const { isSidebarExpanded, toggleSidebarExpanded } = inject(sidebarStateKey)!
 
 const { currentCountry } = storeToRefs(useCountryStore())
-const { isAfrique } = storeToRefs(useScopeStore())
+const { isCFA } = storeToRefs(useScopeStore())
 
 const route = useRoute()
 

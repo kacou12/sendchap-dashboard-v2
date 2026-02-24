@@ -92,9 +92,9 @@ import {
 
 import { Doughnut as DoughnutChart } from 'vue-chartjs'
 
-import type { CustomRemittanceChartDataBloc } from '@/features/dashboard/services/dashboard-remittance-type'
 import { computed, onBeforeUnmount, onMounted, ref, watch, type PropType } from 'vue'
 import { createDecreasingArray, formatPrice } from '@/shared/helpers/common.helpers'
+import type { CustomRemittanceChartDataBloc } from '@/features/dashboard/services/dashboard-europe-type'
 
 ChartJS.register(ArcElement, Title, Tooltip, Legend)
 

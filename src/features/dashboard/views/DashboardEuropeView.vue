@@ -100,7 +100,7 @@ import EuropeFlowCard from '@/shared/components/common/v2/europe/stats/europeFlo
 import EuropeStatsCard from '@/shared/components/common/v2/europe/stats/europeStatsCard.vue'
 import EuropeReverseFlowsInAfricaCard from '@/shared/components/common/v2/europe/stats/reverseFlow/europeReverseFlowsInAfricaCard.vue'
 import VolumeEurosCard from '@/shared/components/common/v2/europe/stats/volumeEuros/volumeEurosCard.vue'
-import { useDashBoardRemittanceFiltersQuery } from '@/shared/composables/queries/useDashboardRemittanceQueries'
+import { useDashboardEuropeFiltersQuery } from '@/shared/composables/queries/useDashboardEuropeQueries'
 import { useLoaderStore } from '@/shared/stores/useLoaderStore'
 import { CalendarDate } from '@internationalized/date'
 import moment from 'moment'
@@ -121,7 +121,7 @@ const {
   data: dashboardData,
   filters,
   isLoading: isLoadingFilters,
-} = useDashBoardRemittanceFiltersQuery()
+} = useDashboardEuropeFiltersQuery()
 
 const isLoadingData = computed(() => {
   return isLoading.value || isLoadingSkeleton.value || isLoadingFilters.value

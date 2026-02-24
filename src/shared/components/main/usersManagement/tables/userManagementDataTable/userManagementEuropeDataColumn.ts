@@ -7,7 +7,7 @@ import UserActionDropdownBloc from '../userActionDropdownBloc.vue'
 import { formatRelativeDate } from '@/shared/lib/utils'
 import { calculProfilPercentage } from './userManagementDataColumn'
 
-export const usersRemittanceDataColumn: ColumnDef<UserRemittanceResponse>[] = [
+export const usersEuropeDataColumn: ColumnDef<UserRemittanceResponse>[] = [
   {
     accessorKey: 'user',
     size: 500,

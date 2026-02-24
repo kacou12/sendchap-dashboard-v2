@@ -1,6 +1,6 @@
 import { getMidnightToday } from '@/shared/helpers/common.helpers'
 import { dashboardQueryKeys } from '@/features/dashboard/services/dashboard-query-keys'
-import { fetchFiltersDashboardRemittance } from '@/features/dashboard/services/dashboard-remittance-service'
+import { fetchFiltersDashboardEurope } from '@/features/dashboard/services/dashboard-europe-service'
 import type { DashboardFiltersPayload } from '@/core/constants/global.type'
 import { useCountryStore } from '@/features/countries/stores/useCountryStore'
 import { useQuery } from '@tanstack/vue-query'
@@ -10,7 +10,7 @@ import { useScopeStore } from '../useScope'
 
 const { currentCountry: country } = storeToRefs(useCountryStore())
 
-export function useDashBoardRemittanceFiltersQuery() {
+export function useDashboardEuropeFiltersQuery() {
   const { isEurope } = storeToRefs(useScopeStore())
 
   const initialFilters: DashboardFiltersPayload = {
@@ -34,7 +34,7 @@ export function useDashBoardRemittanceFiltersQuery() {
     }),
 
     queryFn: () => {
-      return fetchFiltersDashboardRemittance({
+      return fetchFiltersDashboardEurope({
         ...filters,
         country_id: country.value?.id,
       })

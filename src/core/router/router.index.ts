@@ -1,5 +1,5 @@
 // core/router/index.ts
-import { DEFAULT_CONTINENT } from './routes.config'
+import { DEFAULT_REGION } from './routes.config'
 import { AppRoute } from '@/core/constants/app-route'
 import { createRouter, createWebHistory } from 'vue-router'
 import { requiresAuth } from './guards'
@@ -45,12 +45,12 @@ const router = createRouter({
 
     // Routes avec scope
     {
-      path: '/:scope(afrique|europe|amerique|asie|oceanie)',
+      path: '/:scope(uemoa|europe|cemac|canada)',
       component: DefaultLayout,
       meta: { layout: 'DefaultLayout', requiresAuth: true, requiresScope: true },
       redirect: (to) => ({
         name: AppRoute.DASHBOARD.name,
-        params: { scope: to.params.scope || DEFAULT_CONTINENT },
+        params: { scope: to.params.scope || DEFAULT_REGION },
       }),
       children: [
         ...dashboardRecordRoutes,

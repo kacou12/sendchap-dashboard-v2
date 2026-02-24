@@ -1,11 +1,10 @@
-import { getCountryContinent } from '@/core/config/continents.config'
+import { getCountryRegion } from '@/core/config/regions.config'
 import { useAuthStore } from '@/features/auth/stores/useAuthStore'
-import type { Continent } from '@/shared/types/continent.types'
+import type { Region } from '@/shared/types/continent.types'
 import { defineStore, storeToRefs } from 'pinia'
 import { computed, ref, watch } from 'vue'
 import type { CountryResponse } from '../services/countries-type'
 
-// Store pour le pays courant
 export const useCountryStore = defineStore(
   'country',
   () => {
@@ -17,12 +16,15 @@ export const useCountryStore = defineStore(
     )
 
     /**
-     * Continent du pays actuel (calculé automatiquement)
+     * Région monétaire du pays actuel (calculée automatiquement)
      */
-    const currentContinent = computed<Continent | null>(() => {
+    const currentRegion = computed<Region | null>(() => {
       if (!currentCountry.value) return null
-      return getCountryContinent(currentCountry.value)
+      return getCountryRegion(currentCountry.value)
     })
+
+    /** @deprecated utiliser currentRegion */
+    const currentContinent = currentRegion
 
     const setCurrentCountry = (country: CountryResponse) => {
       currentCountry.value = country
@@ -41,6 +43,7 @@ export const useCountryStore = defineStore(
       currentCountry,
       setCurrentCountry,
       country_iso_code,
+      currentRegion,
       currentContinent,
     }
   },

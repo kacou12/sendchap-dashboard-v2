@@ -1,6 +1,6 @@
 import type { UserFiltersPayload } from '@/core/constants/global.type'
 
-export const usersRemittanceQueryKeys = {
+export const usersEuropeQueryKeys = {
   userRemittanceFilters: (payload: UserFiltersPayload & { country_filter?: string }) => [
     'usersRemittanceFilters',
     { page: payload.pagination.page },

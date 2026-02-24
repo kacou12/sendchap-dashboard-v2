@@ -141,7 +141,7 @@ import { computed, onBeforeMount, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useToast } from 'vue-toastification'
 import { useUpdateUserMutation } from '../composables/useUserQueries'
-import { userRemittanceMockResponse } from '../mocks/user-remittance.mock.response'
+import { userEuropeMockResponse } from '../mocks/user-europe.mock.response'
 import type { UserRemittanceResponse } from '../services/user-type'
 import CommonTabs from '@/shared/components/common/commonTabs.vue'
 import UserEuropeTransactionsDataTab from '../components/userEuropeTab/userEuropeTransactionsDataTab.vue'
@@ -166,7 +166,7 @@ const selectedInfoTab = ref<string>(tabs.value[0]!.id)
 
 onBeforeMount(() => {
   // TODO: Replace with real API call when available
-  const found = userRemittanceMockResponse.items.find((u) => u.id === userId.value)
+  const found = userEuropeMockResponse.items.find((u) => u.id === userId.value)
   if (found) {
     user.value = found
   }

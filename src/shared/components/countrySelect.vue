@@ -1,14 +1,10 @@
 <template>
-  <!-- v-model:open="open" -->
+  <!-- Utilisateur sans permission : affiche uniquement son propre pays -->
   <div class="w-full" v-if="!canShowAllCountries">
     <Select v-model="countryModel">
       <SelectTrigger
         class="space-x-1 w-full"
-        :class="[
-          `border-input`,
-          open ? 'ring-4 ring-primary-70 transition-all duration-300' : '',
-          '',
-        ]"
+        :class="[`border-input`, open ? 'ring-4 ring-primary-70 transition-all duration-300' : '']"
       >
         <slot name="icon"></slot>
         <SelectValue placeholder="Selection du pays" class="text-[#525866]"> </SelectValue>
@@ -18,14 +14,11 @@
           <SelectItem v-for="element in [user!.country]" :key="element?.id" :value="element!.id">
             <div class="py-1 flex items-center gap-2">
               <div class="flex items-center justify-center">
-                <!-- <country-flag class="w-fit h-fit" :country=''
-                            size='small'></country-flag> -->
                 <img
                   :src="`https://flagcdn.com/16x12/${element?.iso_code.toLowerCase()}.png`"
                   alt=""
                 />
               </div>
-
               <span class="text-sm font-medium"> {{ element?.name }} </span>
             </div>
           </SelectItem>
@@ -34,15 +27,12 @@
     </Select>
   </div>
 
+  <!-- Utilisateur avec permission : affiche tous les pays groupés par région -->
   <div class="w-full" v-else-if="canShowAllCountries && isFetched">
     <Select v-model="countryModel">
       <SelectTrigger
         class="space-x-1 w-full"
-        :class="[
-          `border-input`,
-          open ? 'ring-4 ring-primary-70 transition-all duration-300' : '',
-          '',
-        ]"
+        :class="[`border-input`, open ? 'ring-4 ring-primary-70 transition-all duration-300' : '']"
       >
         <slot name="icon"></slot>
         <SelectValue placeholder="Selection du pays" class="text-[#525866]"> </SelectValue>
@@ -52,11 +42,11 @@
           <SelectItem v-for="element in displayCountries" :key="element.id" :value="element.id">
             <div class="py-1 flex items-center gap-2">
               <div class="flex items-center justify-center">
-                <!-- Pour l'Europe, afficher l'emoji du drapeau -->
-                <template v-if="element.isEuropeGroup">
+                <!-- Régions groupées (Europe, Canada) : emoji drapeau -->
+                <template v-if="element.isRegionGroup">
                   <span class="text-lg">{{ element.flag }}</span>
                 </template>
-                <!-- Pour les autres pays, afficher le drapeau via URL -->
+                <!-- Pays individuels (UEMOA, CEMAC) : drapeau via URL -->
                 <template v-else>
                   <img
                     :src="`https://flagcdn.com/16x12/${element.iso_code.toLowerCase()}.png`"
@@ -64,7 +54,6 @@
                   />
                 </template>
               </div>
-
               <span class="text-sm font-medium"> {{ element.name }} </span>
             </div>
           </SelectItem>
@@ -73,6 +62,7 @@
     </Select>
   </div>
 </template>
+
 <script setup lang="ts">
 import { useAuthStore } from '@/features/auth/stores/useAuthStore'
 import { CountriesRouteApi } from '@/features/countries/services/countries-constants'
@@ -85,15 +75,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/shared/components/ui/select'
-
 import { storeToRefs } from 'pinia'
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useScopeStore } from '../composables/useScope'
 import { useCountryFiltersQuery } from '@/features/countries/composables/useCountryQueries'
-import { getCountryContinent } from '@/core/config/continents.config'
-import type { Continent, CountryWithContinent } from '../types/continent.types'
+import { getCountryRegion } from '@/core/config/regions.config'
+import type { Region, CountryWithRegion } from '../types/continent.types'
 import { AppRoute } from '@/core/constants/app-route'
+
 const open = ref(false)
 
 const canShowAllCountries = computed(() => {
@@ -108,123 +98,136 @@ const { currentCountry } = storeToRefs(useCountryStore())
 const { setScope } = useScopeStore()
 const { scope } = storeToRefs(useScopeStore())
 const { setCurrentCountry } = useCountryStore()
-const { country_iso_code } = storeToRefs(useCountryStore())
 const { data: countriesData, isFetched } = useCountryFiltersQuery(canShowAllCountries.value)
 const { user } = storeToRefs(useAuthStore())
 
 const router = useRouter()
 
-// watch(
-//   scope,
-//   (n, o) => {
-//     if (n === 'europe' && country_iso_code.value != 'EU') {
-//         setCurrentCountry(enrichedCountries.value.find((c) => c.iso_code === 'EU') as any)
-//     }
-//   },
-//   { immediate: true },
-// )
+type DisplayEntry = CountryWithRegion & { isRegionGroup?: boolean }
 
 /**
- * Enrichir les pays avec leur continent
+ * Régions affichées comme une entrée groupée unique
  */
-const enrichedCountries = computed(() => {
+const GROUP_REGIONS: Region[] = ['europe', 'canada']
+
+/**
+ * Entrées pré-construites pour les régions groupées
+ */
+const GROUP_META: Record<string, DisplayEntry> = {
+  europe: {
+    id: 'europe-group',
+    x_id: 'europe',
+    name: 'Europe',
+    code: 'EU',
+    iso_code: 'EU',
+    phonenumber_length: 0,
+    flag: '🇪🇺',
+    remittance_enabled: true,
+    region: 'europe',
+    isRegionGroup: true,
+  },
+  canada: {
+    id: 'canada-group',
+    x_id: 'canada',
+    name: 'Canada',
+    code: 'CA',
+    iso_code: 'CA',
+    phonenumber_length: 0,
+    flag: '🇨🇦',
+    remittance_enabled: true,
+    region: 'canada',
+    isRegionGroup: true,
+  },
+}
+
+/**
+ * Enrichir les pays avec leur région monétaire
+ */
+const enrichedCountries = computed((): CountryWithRegion[] => {
   if (!countriesData.value?.items) return []
 
   return countriesData.value.items.map((country) => ({
     ...country,
-    continent: getCountryContinent(country),
-  })) as CountryWithContinent[]
+    region: getCountryRegion(country),
+  })) as CountryWithRegion[]
 })
 
 /**
- * Grouper les pays : Europe = 1 seule entrée, autres pays = individuels
+ * Liste d'affichage :
+ * - Pays UEMOA et CEMAC : listés individuellement
+ * - Europe et Canada : une seule entrée groupée chacun
  */
-const displayCountries = computed(() => {
+const displayCountries = computed((): DisplayEntry[] => {
   const countries = enrichedCountries.value
+  const result: DisplayEntry[] = []
 
-  // Séparer les pays européens des autres
-  const europeanCountries = countries.filter((c) => c.continent === 'europe')
-  const nonEuropeanCountries = countries.filter((c) => c.continent !== 'europe')
-
-  // Créer une entrée "Europe" si on a des pays européens
-  const result: Array<CountryWithContinent & { isEuropeGroup?: boolean }> = []
-
-  if (europeanCountries.length > 0) {
-    // Créer une entrée groupée "Europe"
-    result.push({
-      id: 'europe-group',
-      x_id: 'europe',
-      name: 'Europe',
-      code: 'EU',
-      iso_code: 'EU',
-      phonenumber_length: 0,
-      flag: '🇪🇺',
-      remittance_enabled: true,
-      continent: 'europe' as Continent,
-      isEuropeGroup: true,
-    })
+  // Ajouter les régions groupées en premier (Europe, Canada) si des pays existent
+  for (const region of GROUP_REGIONS) {
+    if (countries.some((c) => c.region === region)) {
+      result.push(GROUP_META[region]!)
+    }
   }
 
-  // Ajouter les autres pays individuellement
-  result.push(...nonEuropeanCountries)
+  // Ajouter les pays individuels (UEMOA + CEMAC)
+  const individualCountries: DisplayEntry[] = countries
+    .filter((c) => !GROUP_REGIONS.includes(c.region))
+    .map((c) => ({ ...c, isRegionGroup: false }))
+
+  result.push(...individualCountries)
 
   return result
 })
 
 const countryModel = defineModel('currentCountry', {
   set(value: string) {
-    // Si c'est le groupe Europe, prendre le premier pays européen
-    if (value === 'europe-group') {
-      const europeanCountries = enrichedCountries.value.filter((c) => c.continent === 'europe')
-      if (europeanCountries.length > 0) {
-        setCurrentCountry(europeanCountries[0] as any)
-        setScope('europe')
+    // Sélection d'une région groupée (Europe, Canada)
+    const groupMatch = GROUP_REGIONS.find((r) => value === `${r}-group`)
+    if (groupMatch) {
+      const firstCountry = enrichedCountries.value.find((c) => c.region === groupMatch)
+      if (firstCountry) {
+        setCurrentCountry(firstCountry as any)
+        setScope(groupMatch)
         router.push({
           name: AppRoute.DASHBOARD.name,
-          params: { scope: 'europe' },
+          params: { scope: groupMatch },
         })
       }
-    } else {
-      // Pays individuel normal
-      enrichedCountries.value.find((element) => {
-        if (element.id == value) {
-          setCurrentCountry(element as any)
-          setScope('afrique')
-          router.push({
-            name: AppRoute.DASHBOARD.name,
-            params: { scope: 'afrique' },
-          })
-        }
+      return
+    }
+
+    // Sélection d'un pays individuel (UEMOA ou CEMAC)
+    const country = enrichedCountries.value.find((c) => c.id === value)
+    if (country) {
+      setCurrentCountry(country as any)
+      setScope(country.region)
+      router.push({
+        name: AppRoute.DASHBOARD.name,
+        params: { scope: country.region },
       })
     }
   },
   get(): string {
-    if (currentCountry.value) {
-      const continent = getCountryContinent(currentCountry.value)
-
-      // Vérifier si le scope correspond au continent du pays
-      if (scope.value === continent) {
-        // Scope et continent correspondent
-        if (continent === 'europe') {
-          return 'europe-group'
-        }
-        return currentCountry.value.id
-      } else {
-        // Scope et continent ne correspondent pas : priorité au scope
-        if (scope.value === 'europe') {
-          return 'europe-group'
-        } else if (scope.value === 'afrique') {
-          // Chercher la CI (Côte d'Ivoire) dans les pays africains
-          const ciCountry = displayCountries.value.find(
-            (country) => country.iso_code === 'CI' && !country.isEuropeGroup,
-          )
-          return ciCountry?.id ?? currentCountry.value.id
-        }
-        // Pour les autres scopes, retourner le pays actuel
-        return currentCountry.value.id
-      }
+    if (!currentCountry.value) {
+      return displayCountries.value[0]?.id ?? ''
     }
-    return displayCountries.value[0]?.id ?? ''
+
+    const region = getCountryRegion(currentCountry.value)
+
+    // Région groupée → retourner l'ID du groupe
+    if (GROUP_REGIONS.includes(region)) {
+      return `${region}-group`
+    }
+
+    // Pays individuel → retourner l'ID du pays
+    // Si le scope ne correspond plus à la région du pays, on essaie de trouver un pays du scope actuel
+    if (scope.value !== region && !GROUP_REGIONS.includes(scope.value)) {
+      const fallback = displayCountries.value.find(
+        (c) => !c.isRegionGroup && (c as CountryWithRegion).region === scope.value,
+      )
+      return fallback?.id ?? currentCountry.value.id
+    }
+
+    return currentCountry.value.id
   },
 })
 </script>

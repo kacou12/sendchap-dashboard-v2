@@ -35,7 +35,7 @@ const statusConfig = (active: boolean) => {
 //   }
 // }
 
-export const usersRemittanceDataColumn: ColumnDef<UserRemittanceResponse>[] = [
+export const usersEuropeDataColumn: ColumnDef<UserRemittanceResponse>[] = [
   {
     accessorKey: 'user',
     header: () => h('div', { class: 'text-left text-xs' }, 'Utilisateur'),

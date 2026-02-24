@@ -1,6 +1,6 @@
-import type { DashboardRemittanceResponse } from '../services/dashboard-remittance-type'
+import type { DashboardRemittanceResponse } from '../services/dashboard-europe-type'
 
-export const dashboardRemittanceMockResponse: DashboardRemittanceResponse = {
+export const dashboardEuropeMockResponse: DashboardRemittanceResponse = {
   period: 'today',
   date_range: {
     start: '2025-01-13',

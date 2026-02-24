@@ -57,7 +57,7 @@
 
         <main class="space-y-2">
           <!-- grid  -->
-          <SwitchNetworkActionLineRemittance
+          <SwitchNetworkActionLineEurope
             v-model="
               all_cash_out[index][
                 `${availableMoneyTransfertServiceAvailabilities[index].provider!.name}`
@@ -68,7 +68,7 @@
             :service-availability="item"
             :country_type="item"
           >
-          </SwitchNetworkActionLineRemittance>
+          </SwitchNetworkActionLineEurope>
         </main>
       </section>
     </div>
@@ -90,7 +90,7 @@ import { useAuthStore } from '@/features/auth/stores/useAuthStore'
 import { ProviderServiceAvailibilityRouteApi } from '@/services/providers/provider-constants'
 import { storeToRefs } from 'pinia'
 import { useCountryStore } from '@/features/countries/stores/useCountryStore'
-import SwitchNetworkActionLineRemittance from './switchNetworkActionLineRemittance.vue'
+import SwitchNetworkActionLineEurope from './switchNetworkActionLineEurope.vue'
 
 const { serviceAvailabilities } = defineProps({
   serviceAvailabilities: {
