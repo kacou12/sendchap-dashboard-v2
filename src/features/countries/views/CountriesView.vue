@@ -47,9 +47,10 @@ import { countriesColumn } from '@/features/countries/components/tables/countrie
 import CommonDataTable from '@/shared/components/common/commonDataTable.vue'
 
 import { useCountryFiltersQuery } from '@/features/countries/composables/useCountryQueries'
-import SearchBar from '@/shared/components/users/SearchBar.vue'
+
 import { useLoaderStore } from '@/shared/stores/useLoaderStore'
 import { useRoute } from 'vue-router'
+import SearchBar from '@/shared/components/SearchBar.vue'
 
 const { data: countriesData, isFetched, filters, isFetching } = useCountryFiltersQuery()
 const { startLoadingSkeleton } = useLoaderStore()

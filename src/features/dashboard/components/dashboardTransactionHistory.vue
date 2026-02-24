@@ -23,8 +23,8 @@
 import type { PropType } from 'vue'
 
 import type { RecentTransaction } from '../services/dashboard-alpha-type'
-import UserHistoryTransactionLeft from '@/shared/components/main/usersManagement/userHistoryTransactionLeft.vue'
-import UserHistoryTransactionRight from '@/shared/components/main/usersManagement/userHistoryTransactionRight.vue'
+import UserHistoryTransactionLeft from './userHistoryTransactionLeft.vue'
+import UserHistoryTransactionRight from './userHistoryTransactionRight.vue'
 const { transactions } = defineProps({
   transactions: {
     type: Array as PropType<RecentTransaction[]>,

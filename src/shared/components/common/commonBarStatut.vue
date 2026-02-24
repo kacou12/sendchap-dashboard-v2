@@ -43,12 +43,12 @@
 </template>
 
 <script setup lang="ts">
-import type { LocalPurChasingCardType } from '@/interfaces/giftCard.interface'
 import { computed } from 'vue'
 
 import { storeToRefs } from 'pinia'
 import { useLoaderStore } from '@/shared/stores/useLoaderStore'
 import FadeSlideAnimation from '@/shared/components/animations/fadeSlideAnimation.vue'
+import type { LocalPurChasingCardType } from '@/core/interfaces/giftCard.interface'
 
 const { isLoading, isLoadingSkeleton } = storeToRefs(useLoaderStore())
 

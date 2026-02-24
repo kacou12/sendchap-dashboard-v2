@@ -6,14 +6,14 @@ import { defineAsyncComponent } from 'vue'
 const { isEurope } = storeToRefs(useScopeStore())
 
 const UsersManagementView = defineAsyncComponent(() => import('../views/UsersManagementView.vue'))
-const UsersManagementRemittanceView = defineAsyncComponent(
-  () => import('../views/UsersManagementRemittanceView.vue'),
+const UsersManagementEuropeView = defineAsyncComponent(
+  () => import('../views/UsersManagementEuropeView.vue'),
 )
 </script>
 
 <template>
   <div class="users-management-wrapper">
-    <UsersManagementRemittanceView v-if="isEurope" />
+    <UsersManagementEuropeView v-if="isEurope" />
     <UsersManagementView v-else />
   </div>
 </template>

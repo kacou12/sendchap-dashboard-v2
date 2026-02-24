@@ -112,10 +112,6 @@ const props = withDefaults(defineProps<Props>(), {
   lastValue: 1202,
 })
 
-const currentValue = computed(() => {
-  return props.data[props.data.length - 1].value
-})
-
 const calculatePercentageDiff = () => {
   return Math.round(Math.abs((props.value - props.lastValue) * 100) / props.lastValue)
 }

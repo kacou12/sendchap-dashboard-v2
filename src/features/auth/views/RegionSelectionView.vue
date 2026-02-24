@@ -10,23 +10,23 @@
           Sélectionnez votre région
         </h1>
         <p class="text-neutral-20 mb-8">
-          Choisissez la région pour accéder à votre tableau de bord.
+          Choisissez la région monétaire pour accéder à votre tableau de bord.
         </p>
 
         <div class="grid grid-cols-1 gap-4">
           <button
-            v-for="continent in enabledContinents"
-            :key="continent.value"
-            @click="selectRegion(continent.value)"
+            v-for="region in enabledRegions"
+            :key="region.value"
+            @click="selectRegion(region.value)"
             class="flex items-center gap-4 p-5 rounded-xl border border-neutral-70 bg-white hover:border-primary-40 hover:bg-primary-90 transition-all duration-200 cursor-pointer group"
           >
-            <span class="text-4xl">{{ continent.emoji }}</span>
+            <span class="text-4xl">{{ region.emoji }}</span>
             <div class="text-left">
               <p class="text-lg font-semibold text-neutral-10 group-hover:text-primary-40">
-                {{ continent.label }}
+                {{ region.label }}
               </p>
               <p class="text-sm text-neutral-40">
-                {{ continent.countries.length }} pays disponibles
+                {{ region.countries.length }} pays · devise {{ region.currency }}
               </p>
             </div>
             <svg
@@ -52,23 +52,23 @@
 
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
-import { CONTINENTS_CONFIG } from '@/core/config/continents.config'
+import { REGIONS_CONFIG } from '@/core/config/regions.config'
 import { useScopeStore } from '@/shared/composables/useScope'
 import { AppRoute } from '@/core/constants/app-route'
-import type { Continent } from '@/shared/types/continent.types'
+import type { Region } from '@/shared/types/continent.types'
 
 const router = useRouter()
 const { setScope } = useScopeStore()
 
 const appicons = new URL('/src/assets/appicons.png', import.meta.url).href
 
-const enabledContinents = CONTINENTS_CONFIG.filter((c) => c.enabled)
+const enabledRegions = REGIONS_CONFIG.filter((r) => r.enabled)
 
-function selectRegion(continent: Continent) {
-  setScope(continent)
+function selectRegion(region: Region) {
+  setScope(region)
   router.push({
     name: AppRoute.DASHBOARD.name,
-    params: { scope: continent },
+    params: { scope: region },
   })
 }
 </script>

@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 
 export const useLoaderStore = defineStore('loader', () => {
   const isLoading = ref(false)
@@ -13,7 +13,6 @@ export const useLoaderStore = defineStore('loader', () => {
   const stopIsLoadingTransaction = () => {
     isLoadingTransaction.value = false
   }
-
 
   const startLoadingSkeleton = () => {
     isLoadingSkeleton.value = true

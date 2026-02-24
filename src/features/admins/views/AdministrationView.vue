@@ -85,13 +85,13 @@
 import { administrationColumn } from '@/features/admins/components/tables/administrationColumn'
 import CommonDataTable from '@/shared/components/common/commonDataTable.vue'
 import CommonSelect from '@/shared/components/common/commonSelect.vue'
-import AddAdminAccountModal from '@/shared/components/modals/addAdminAccountModal.vue'
 
-import SearchBar from '@/shared/components/users/SearchBar.vue'
 import { useLoaderStore } from '@/shared/stores/useLoaderStore'
 // import type { AdministrationType } from '@/interfaces/datatable.interface';
 import { useAdminsFiltersQuery } from '@/shared/composables/queries/useAdminQueries'
 import { useRoute } from 'vue-router'
+import SearchBar from '@/shared/components/SearchBar.vue'
+import AddAdminAccountModal from '../components/addAdminAccountModal.vue'
 
 const {
   data: adminsData,

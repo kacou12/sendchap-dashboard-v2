@@ -4,9 +4,9 @@
       <BreadcrumbItem>
         <router-link
           class="transition-colors hover:text-foreground"
-          :to="{ name: links![0].route }"
+          :to="{ name: links[0]!.route }"
         >
-          {{ links![0].title }}
+          {{ links[0]!.title }}
         </router-link>
       </BreadcrumbItem>
 
@@ -15,9 +15,9 @@
         <router-link
           active-class="font-semibold text-neutral-10 cursor-default"
           disabled
-          :to="{ name: links![1].route, params: links![1].params }"
+          :to="{ name: links![1]!.route, params: links![1]!.params }"
         >
-          {{ links![1].title }}
+          {{ links![1]!.title }}
         </router-link>
       </BreadcrumbItem>
     </BreadcrumbList>
@@ -32,6 +32,9 @@ import {
 } from '@/shared/components/ui/breadcrumb'
 import type { PropType } from 'vue'
 defineProps({
-  links: Array as PropType<{ title: string; route: string; params?: Record<string, string> }[]>,
+  links: {
+    type: Array as PropType<{ title: string; route: string; params?: Record<string, string> }[]>,
+    required: true,
+  },
 })
 </script>

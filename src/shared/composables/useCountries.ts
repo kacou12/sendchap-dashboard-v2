@@ -1,8 +1,8 @@
 import { ref, computed } from 'vue'
 import type { Continent, CountryWithContinent } from '../types/continent.types'
-import { getCountryContinent } from '@/core/config/continents.config'
+import { getCountryRegion } from '@/core/config/regions.config'
 // import type { Continent, CountryWithContinent } from '@/types/continent.types'
-// import { getCountryContinent } from '@/config/continents.config'
+// import { getCountryRegion } from '@/config/continents.config'
 
 /**
  * Composable pour gérer les pays avec leur continent
@@ -18,7 +18,7 @@ export function useCountries() {
   const enrichCountryWithContinent = (country: any): CountryWithContinent => {
     return {
       ...country,
-      continent: getCountryContinent(country),
+      continent: getCountryRegion(country),
     }
   }
 
@@ -56,27 +56,6 @@ export function useCountries() {
       loading.value = false
     }
   }
-
-  /**
-   * Pays groupés par continent
-   */
-  const countriesByContinent = computed(() => {
-    const grouped: Record<Continent, CountryWithContinent[]> = {
-      afrique: [],
-      europe: [],
-      amerique: [],
-      asie: [],
-      oceanie: [],
-    }
-
-    countries.value.forEach((country) => {
-      if (country.continent) {
-        grouped[country.continent].push(country)
-      }
-    })
-
-    return grouped
-  })
 
   /**
    * Liste des continents qui ont des pays
@@ -119,39 +98,16 @@ export function useCountries() {
     return countries.value.some((country) => country.continent === continent)
   }
 
-  /**
-   * Compter le nombre de pays par continent
-   */
-  const countCountriesByContinent = computed(() => {
-    const counts: Record<Continent, number> = {
-      afrique: 0,
-      europe: 0,
-      amerique: 0,
-      asie: 0,
-      oceanie: 0,
-    }
-
-    countries.value.forEach((country) => {
-      if (country.continent) {
-        counts[country.continent]++
-      }
-    })
-
-    return counts
-  })
-
   return {
     countries,
     loading,
     error,
     fetchCountries,
-    countriesByContinent,
     availableContinents,
     getCountriesByContinent,
     getCountryByCode,
     getCountryByName,
     hasContinentCountries,
-    countCountriesByContinent,
     enrichCountryWithContinent,
     enrichCountriesWithContinent,
   }

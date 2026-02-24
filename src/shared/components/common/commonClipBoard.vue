@@ -58,7 +58,7 @@
 </template>
 
 <script setup lang="ts">
-import { copyToClipBoard } from '@/shared/lib/utils'
+import { copyToClipBoard } from '@/shared/helpers/common.helpers'
 import { ref, watch } from 'vue'
 import { useToast } from 'vue-toastification'
 import FadeInAnimation from '../animations/fadeInAnimation.vue'
