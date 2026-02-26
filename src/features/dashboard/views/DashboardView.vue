@@ -1,5 +1,5 @@
 <template>
-  <div class="px-4 overflow-hidden">
+  <div class="px-4">
     <!-- Titre du tableau de bord -->
     <header class="mb-6 flex items-center gap-2">
       <button class="hidden xl:block p-2 -ml-2 mr-2" @click="toggleSidebarExpanded">

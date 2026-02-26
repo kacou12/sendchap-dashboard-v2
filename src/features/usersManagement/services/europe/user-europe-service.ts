@@ -1,6 +1,6 @@
 import type { UserFiltersPayload } from '@/core/constants/global.type'
 import { fetchFiltersUsersEuropeApi } from './user-europe-api'
-import type { UserRemittanceResponse } from './user-type'
+import type { UserRemittanceResponse } from '../user-type'
 
 export async function fetchFiltersUsersEurope(
   payload: UserFiltersPayload & { country_filter?: string },

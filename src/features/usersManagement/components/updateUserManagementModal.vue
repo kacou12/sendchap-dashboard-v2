@@ -1,10 +1,13 @@
 <template>
   <CommonModal backgroud-color="bg-white" v-model:open="open" :showDivider="false">
     <template #trigger>
-      <CommonButton type="default" title="Modifier le profil"></CommonButton>
-      <!-- <Button class="text-sm font-medium rounded-lg bg-primary text-white hover:bg-primary-30">
-          Modifier
-        </Button> -->
+      <CustomButton type="outline">
+        <div class="flex items-center gap-2">
+          <Edit></Edit>
+          <p>Modifier</p>
+        </div>
+      </CustomButton>
+      <!-- <CommonButton type="default" title="Modifier le profil"></CommonButton> -->
     </template>
 
     <template #title>
@@ -136,6 +139,8 @@ import { type DateValue } from '@internationalized/date'
 import { ref } from 'vue'
 import { useToast } from 'vue-toastification'
 import type { UserRemittanceResponse } from '../services/user-type'
+import CustomButton from '@/shared/components/buttons/customButton.vue'
+import { Edit } from 'lucide-vue-next'
 
 const open = ref(false)
 const toast = useToast()

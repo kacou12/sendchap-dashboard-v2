@@ -17,10 +17,10 @@
       <section class="h-[73px] border-b-1 border-b-gray-300 flex justify-end items-center pr-5">
         <ProfileMenu></ProfileMenu>
       </section>
-      <section class="flex-1 overflow-y-scroll">
+      <section class="flex-1 overflow-y-auto">
         <div class="relative min-h-full p-[2px] lg:p-4">
           <div
-            class="absolute inset-0 bg-size-[800px] bg-center bg-repeat opacity-[0.07] bg-[url(/images/doodle.jpg)] pointer-events-none z-0"
+            class="absolute inset-0 bg-size-[800px] bg-center bg-repeat opacity-[0.03] bg-[url(/images/doodle.jpg)] pointer-events-none z-0"
           ></div>
           <div class="containerMax relative z-10">
             <router-view></router-view>

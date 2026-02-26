@@ -214,7 +214,6 @@ import {
   isEqualMonth,
   today,
   getLocalTimeZone,
-  minDate,
 } from '@internationalized/date'
 import { ChevronLeft, ChevronRight } from 'lucide-vue-next'
 import { type DateRange, RangeCalendarRoot, useDateFormatter } from 'reka-ui'
@@ -222,7 +221,7 @@ import { createMonth, type Grid, toDate } from 'reka-ui/date'
 import { computed, type PropType, type Ref, ref, watch } from 'vue'
 import CommonButton from '../buttons/commonButton.vue'
 
-const { canResetFilter, updateHandler } = defineProps({
+const { canResetFilter, updateHandler, activePeriod } = defineProps({
   canResetFilter: {
     type: Boolean,
     default: false,
@@ -234,6 +233,11 @@ const { canResetFilter, updateHandler } = defineProps({
   },
   minDateData: {
     type: Date,
+    required: false,
+  },
+  activePeriod: {
+    type: String as PropType<string | null>,
+    default: null,
     required: false,
   },
 })
@@ -266,7 +270,8 @@ const internalDates = ref<DateRange>({
   end: undefined,
 }) as Ref<DateRange>
 
-// Synchronisation entre dates externes et internes
+// Synchronisation externe → interne (tab ou reset depuis le parent)
+// deep: true pour détecter les changements même si l'objet est remplacé
 watch(
   dates,
   (newDates) => {
@@ -274,13 +279,17 @@ watch(
       internalDates.value = newDates
     }
   },
-  { immediate: true },
+  { immediate: true, deep: true },
 )
 
+// Synchronisation interne → externe (sélection dans le calendrier)
+// On ne propage que si la valeur diffère pour éviter la boucle circulaire
 watch(
   internalDates,
   (newInternalDates) => {
-    dates.value = newInternalDates
+    if (newInternalDates !== dates.value) {
+      dates.value = newInternalDates
+    }
   },
   { deep: true },
 )

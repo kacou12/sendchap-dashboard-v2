@@ -59,10 +59,7 @@
           confirm-text="Voulez-vous vraiment effectuer cette action ?"
           :confirm-handler="() => toggleBlockUser()"
         >
-          <Button
-            variant="outline"
-            class="text-sm font-medium rounded-lg border-error-500 text-error-500 hover:bg-error-light-3"
-          >
+          <Button variant="destructive">
             {{ user?.active ? 'Bloquer le compte' : 'Débloquer le compte' }}
           </Button>
         </ConfirmModal>
@@ -118,7 +115,12 @@
     </section>
 
     <section>
-      <CommonTabs :full-width="false" v-model:activeTab="selectedInfoTab" :tabs="tabs">
+      <CommonTabs
+        mode="full-color"
+        :full-width="false"
+        v-model:activeTab="selectedInfoTab"
+        :tabs="tabs"
+      >
         <template #transactions>
           <UserEuropeTransactionsDataTab></UserEuropeTransactionsDataTab>
         </template>
@@ -140,16 +142,16 @@ import { ArrowLeft } from 'lucide-vue-next'
 import { computed, onBeforeMount, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useToast } from 'vue-toastification'
-import { useUpdateUserMutation } from '../composables/useUserQueries'
-import { userEuropeMockResponse } from '../mocks/user-europe.mock.response'
-import type { UserRemittanceResponse } from '../services/user-type'
+import { useUpdateUserMutation } from '../../composables/useUserQueries'
+import { userEuropeMockResponse } from '../../mocks/user-europe.mock.response'
+import type { UserRemittanceResponse } from '../../services/user-type'
 import CommonTabs from '@/shared/components/common/commonTabs.vue'
-import UserEuropeTransactionsDataTab from '../components/userEuropeTab/userEuropeTransactionsDataTab.vue'
-import UserEuropeDocumentsDataTab from '../components/userEuropeTab/userEuropeDocumentsDataTab.vue'
-import UserEuropeInformationsDataTab from '../components/userEuropeTab/userEuropeInformationsDataTab.vue'
 import type { Tab } from '@/core/interfaces/global.interface'
 import ConfirmModal from '@/shared/components/modals/confirmModal.vue'
-import UpdateUserManagementModal from '../components/updateUserManagementModal.vue'
+import UserEuropeTransactionsDataTab from '../../components/table/europe/userEuropeTab/userEuropeTransactionsDataTab.vue'
+import UserEuropeDocumentsDataTab from '../../components/table/europe/userEuropeTab/userEuropeDocumentsDataTab.vue'
+import UserEuropeInformationsDataTab from '../../components/table/europe/userEuropeTab/userEuropeInformationsDataTab.vue'
+import UpdateUserManagementModal from '../../components/updateUserManagementModal.vue'
 
 const route = useRoute()
 const toast = useToast()

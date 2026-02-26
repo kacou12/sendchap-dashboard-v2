@@ -1,6 +1,6 @@
 import type { UserFiltersPayload } from '@/core/constants/global.type'
-import { usersEuropeQueryKeys } from '@/features/usersManagement/services/user-europe-query-keys'
-import { fetchFiltersUsersEurope } from '@/features/usersManagement/services/user-europe-service'
+import { usersEuropeQueryKeys } from '@/features/usersManagement/services/europe/user-europe-query-keys'
+import { fetchFiltersUsersEurope } from '@/features/usersManagement/services/europe/user-europe-service'
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
 import { storeToRefs } from 'pinia'
 import { computed, watch } from 'vue'

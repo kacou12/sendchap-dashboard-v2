@@ -181,8 +181,8 @@ import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { ArrowRight } from 'lucide-vue-next'
 import { Button } from '@/shared/components/ui/button'
-import type { UserRemittanceResponse } from '../../services/user-type'
-import { usersManagementAppRoutes } from '../../routes/users-management-app.routes'
+import type { UserRemittanceResponse } from '@/features/usersManagement/services/user-type'
+import { usersManagementAppRoutes } from '@/features/usersManagement/routes/users-management-app.routes'
 
 const { userRemittance } = defineProps<{
   userRemittance: UserRemittanceResponse

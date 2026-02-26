@@ -2,10 +2,8 @@
   <div class="px-4 space-y-4">
     <header class="flex flex-col md:flex-row justify-between items-center w-full">
       <section>
-        <h1 class="text-xl font-bold font-merriweathersans">Tableau de Bord Europe</h1>
-        <p class="text-sm text-[#808080]">
-          Transferts Europe vers Afrique - Vue d'ensemble des operations
-        </p>
+        <h1 class="text-xl font-bold font-merriweathersans">Tableau de Bord UEMOA</h1>
+        <p class="text-sm text-[#808080]">Transferts UEMOA - Vue d'ensemble des opérations</p>
       </section>
       <section>
         <div class="w-fit md:w-[200px]">
@@ -14,59 +12,44 @@
             v-model="selectedCountry"
             default-width="w-full"
             title="Filtre par pays "
-            :elements="remittanceCountries"
+            :elements="uemoaCountries"
           >
           </CustomCountrySelect>
         </div>
       </section>
     </header>
 
+    <!-- header info with dates filters -->
+    <section class="my-5">
+      <PeriodFilterDates @change="onPeriodChange" />
+    </section>
+
     <!--  stats globals -->
     <section>
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-        <!-- Volume Total -->
-        <EuropeStatsCard
-          icon="€"
-          icon-bg-color="bg-indigo-90"
-          icon-color="text-indigo-50"
-          value="10"
-          title="Total utilisateurs"
-          description=""
-          :variation="0"
-        />
+        <UemoaStatsCard title="Total" value="8" icon-bg-color="bg-emerald-500/10">
+          <template #icon>
+            <Users :size="20" class="text-emerald-600" />
+          </template>
+        </UemoaStatsCard>
 
-        <!-- Transactions -->
-        <EuropeStatsCard
-          icon="💸"
-          icon-bg-color="bg-teal-90"
-          icon-color="text-teal-50"
-          value="7"
-          title="Actifs"
-          description=""
-          :variation="0"
-        />
+        <UemoaStatsCard title="Actifs" value="6" icon-bg-color="bg-emerald-500/10">
+          <template #icon>
+            <UserCheck :size="20" class="text-emerald-600" />
+          </template>
+        </UemoaStatsCard>
 
-        <!-- Utilisateurs Actifs -->
-        <EuropeStatsCard
-          icon="👥"
-          icon-bg-color="bg-primary-90"
-          icon-color="text-primary-40"
-          value="2"
-          title="En attente KYC"
-          description=""
-          :variation="0"
-        />
+        <UemoaStatsCard title="KYC Verifie" value="5" icon-bg-color="bg-purple-500/10">
+          <template #icon>
+            <CheckCircle :size="20" class="text-purple-600" />
+          </template>
+        </UemoaStatsCard>
 
-        <!-- Corridors Actifs -->
-        <EuropeStatsCard
-          icon="🌍"
-          icon-bg-color="bg-amber-90"
-          icon-color="text-amber-50"
-          value="94 800 EUR"
-          title="Volume total"
-          description=""
-          :variation="0"
-        />
+        <UemoaStatsCard title="Suspendus" value="1" icon-bg-color="bg-orange-500/10">
+          <template #icon>
+            <UserX :size="20" class="text-orange-500" />
+          </template>
+        </UemoaStatsCard>
       </div>
     </section>
 
@@ -161,10 +144,10 @@
     <CommonDataTable
       :default-page="filters.page"
       :dynamic-width-columns="false"
-      :total="usersEuropeData?.metadata.count ?? 10"
+      :total="usersUemoaData?.metadata.count ?? 10"
       @go-to-page="goToPageHandler"
-      :columns="usersEuropeDataColumn"
-      :data="usersEuropeData?.items ?? []"
+      :columns="usersUemoaDataColumn"
+      :data="usersUemoaData?.items ?? []"
       @prev-page="prevPageHandler"
       @next-page="nextPageHandler"
     >
@@ -175,57 +158,69 @@
 <script setup lang="ts">
 import CommonDataTable from '@/shared/components/common/commonDataTable.vue'
 import CommonSelect from '@/shared/components/common/commonSelect.vue'
-import EuropeStatsCard from '@/shared/components/common/v2/europe/stats/europeStatsCard.vue'
+import UemoaStatsCard from '@/shared/components/common/v2/uemoa/stats/uemoaStatsCard.vue'
 
 import { useLoaderStore } from '@/shared/stores/useLoaderStore'
-import moment from 'moment'
-import { computed, ref } from 'vue'
-import { usersEuropeDataColumn } from '../components/table/userManagementEuropeDataColumn'
-import { useUserEuropeFiltersQuery } from '../composables/useUserEuropeQueries'
-import { useUserEuropeFiltersStore } from '../stores/useUserEuropeFiltersStore'
-import { useUsersStatsQuery } from '../composables/useUserQueries'
+import { ref } from 'vue'
+import { usersUemoaDataColumn } from '../../components/table/uemoa/userManagementUemoaDataColumn'
+import { useUemoaFiltersQuery } from '../../composables/useUemoaQueries'
+import { useUserUemoaFiltersStore } from '../../stores/useUserUemoaFiltersStore'
 import CustomCountrySelect from '@/shared/components/common/customCountrySelect.vue'
 import SearchBar from '@/shared/components/SearchBar.vue'
+import PeriodFilterDates from '@/shared/components/common/commonPeriodFilterDates.vue'
+import type { DateRange } from 'reka-ui'
+import { CheckCircle, ShieldCheck, UserCheck, Users, UserX } from 'lucide-vue-next'
 
-const remittanceCountries = ref([
+const uemoaCountries = ref([
   {
     name: 'Tous les pays',
     value: 'all',
     country_image_url:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Flag_of_Europe.svg/330px-Flag_of_Europe.svg.png',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Flag_of_the_West_African_Economic_and_Monetary_Union.svg/320px-Flag_of_the_West_African_Economic_and_Monetary_Union.svg.png',
   },
   {
-    value: '1',
-    name: 'France',
-    country_image_url: 'https://flagcdn.com/w320/fr.png',
+    value: 'SN',
+    name: 'Sénégal',
+    country_image_url: 'https://flagcdn.com/w320/sn.png',
   },
   {
-    value: '2',
-    name: 'Belgique',
-    country_image_url: 'https://flagcdn.com/w320/be.png',
+    value: 'CI',
+    name: "Côte d'Ivoire",
+    country_image_url: 'https://flagcdn.com/w320/ci.png',
+  },
+  {
+    value: 'ML',
+    name: 'Mali',
+    country_image_url: 'https://flagcdn.com/w320/ml.png',
+  },
+  {
+    value: 'BF',
+    name: 'Burkina Faso',
+    country_image_url: 'https://flagcdn.com/w320/bf.png',
+  },
+  {
+    value: 'NE',
+    name: 'Niger',
+    country_image_url: 'https://flagcdn.com/w320/ne.png',
+  },
+  {
+    value: 'TG',
+    name: 'Togo',
+    country_image_url: 'https://flagcdn.com/w320/tg.png',
+  },
+  {
+    value: 'BJ',
+    name: 'Bénin',
+    country_image_url: 'https://flagcdn.com/w320/bj.png',
   },
 ])
 
 const selectedCountry = ref('')
 
-const canShowStats = computed(() => {
-  // return hasActionPermission({
-  //   v1_object: UserRouteApi.getStats,
-  //   v2_action: 'GET',
-  // })
-  return true
-})
-const { data: usersEuropeData, isFetched, refetch, isFetching } = useUserEuropeFiltersQuery()
-const { data: usersStatData, isFetched: isFetchedStats } = useUsersStatsQuery(canShowStats.value)
+const { data: usersUemoaData, isFetching, refetch } = useUemoaFiltersQuery()
 const { startLoadingSkeleton } = useLoaderStore()
 
-const filters = useUserEuropeFiltersStore()
-const prevMonthName = computed(() => {
-  const tets = moment.locale('fr')
-  return new Intl.DateTimeFormat('fr-FR', { month: 'long' }).format(
-    moment().subtract(1, 'month').toDate(),
-  )
-})
+const filters = useUserUemoaFiltersStore()
 
 const [sortModel] = defineModel('sort', {
   set(value: string) {
@@ -249,18 +244,6 @@ const [sortModel] = defineModel('sort', {
 
       filters.order = order
       filters.direction = direction
-    }
-    return value
-  },
-  default: undefined,
-})
-
-const [countryFilterModel] = defineModel('countryFilter', {
-  set(value: string) {
-    if (value == 'all') {
-      filters.country_filter = undefined
-    } else {
-      filters.country_filter = value
     }
     return value
   },
@@ -295,6 +278,24 @@ const prevPageHandler = async () => {
   filters.page = filters.page - 1
   startLoadingSkeleton()
   refetch()
+}
+
+const onPeriodChange = (dates: DateRange | null) => {
+  if (!dates) {
+    // filters.start_date = undefined
+    // filters.end_date = undefined
+    return
+  }
+
+  const startDate = dates.start!.toDate('Africa/Abidjan')
+  const endDate = dates.end!.toDate('Africa/Abidjan')
+
+  startDate.setHours(0, 0, 0, 0)
+  endDate.setHours(23, 59, 59, 59)
+
+  // filters.start_date = startDate.toISOString()
+  // filters.end_date = endDate.toISOString()
+  // startLoadingSkeleton()
 }
 </script>
 
