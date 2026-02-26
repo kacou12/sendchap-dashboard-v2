@@ -31,15 +31,13 @@
           <DialogClose
             class="cursor-pointer w-fit rounded-sm opacity-70 transition-opacity hover:opacity-100 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground border-none"
           >
-            <!-- <X class="w-4 h-4" />
-                        <span class="sr-only">Close</span> -->
-            <close-icon></close-icon>
+            <close-icon class="w-3 h-3"></close-icon>
           </DialogClose>
         </DialogHeader>
         <section class="flex-1 w-full">
           <div
             :class="isHeightFull ? 'h-[calc(100vh-250px)]  overflow-y-auto' : ''"
-            class="text-sm px-4 py-4 bg-white"
+            class="text-sm"
           >
             <slot name="content"></slot>
           </div>

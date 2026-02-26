@@ -12,15 +12,27 @@
             :key="tab.id"
             @click="switchTab(tab.id, index)"
             class="relative flex-1 whitespace-nowrap z-20 px-3 py-1.5 text-sm font-medium transition-all duration-200 rounded-md"
-            :class="[activeTab === tab.id ? 'text-gray-900' : 'text-gray-600 hover:text-gray-900']"
+            :class="[
+              activeTab === tab.id
+                ? mode === 'full-color'
+                  ? 'text-white'
+                  : 'text-gray-900'
+                : 'text-gray-600 hover:text-gray-900',
+            ]"
           >
             {{ tab.label }}
           </button>
 
-          <!-- Indicateur animé -->
+          <!-- Indicateur animé — masqué quand aucun onglet n'est actif (activeTab null / '') -->
           <div
             ref="indicator"
-            class="z-10 absolute inset-y-1 bg-white border-b border-b-primary-60 rounded-md border border-gray-200 transition-all duration-200 ease-out"
+            class="z-10 absolute inset-y-1 rounded-md transition-all duration-200 ease-out"
+            :class="[
+              mode === 'full-color'
+                ? 'bg-primary'
+                : 'bg-white border-b border-b-primary-60 border border-gray-200',
+              { 'opacity-0': !activeTab },
+            ]"
           />
         </div>
       </div>
@@ -40,7 +52,7 @@
 import type { Tab } from '@/core/interfaces/global.interface'
 import { computed, onMounted, ref, type PropType } from 'vue'
 
-const { tabs, fullWidth, align } = defineProps({
+const { tabs, fullWidth, align, mode } = defineProps({
   tabs: {
     type: Array as PropType<Tab[]>,
     required: true,
@@ -52,6 +64,10 @@ const { tabs, fullWidth, align } = defineProps({
   align: {
     type: String as PropType<'left' | 'center' | 'right'>,
     default: 'left',
+  },
+  mode: {
+    type: String as PropType<'default' | 'full-color'>,
+    default: 'default',
   },
 })
 
@@ -68,7 +84,7 @@ const alignClass = computed(() => {
 
 // const activeTab = ref<string>(tabs[0]!.id)
 
-const activeTab = defineModel<string>('activeTab')
+const activeTab = defineModel<string | null>('activeTab')
 const indicator = ref<HTMLElement | null>(null)
 const tabsList = ref<HTMLElement | null>(null)
 const slideDirection = ref<'slide-left' | 'slide-right'>('slide-right')
@@ -99,7 +115,9 @@ const navigate = (e: any) => {
 }
 
 onMounted(() => {
-  if (!activeTab.value) {
+  // Seulement si aucune valeur n'a été fournie (undefined) → défaut sur le premier onglet
+  // null ou '' = aucun onglet actif intentionnel → on ne touche pas
+  if (activeTab.value === undefined) {
     activeTab.value = tabs[0]!.id
   }
   updateIndicator(0)

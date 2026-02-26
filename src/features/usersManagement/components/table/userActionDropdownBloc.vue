@@ -73,38 +73,47 @@
         </article>
         <article v-else-if="contentModalId == 'BLOCK'">
           <DialogHeader class="flex flex-row justify-between items-center">
-            <DialogTitle>Bloquage du compte</DialogTitle>
-
-            <!-- CLOSE ICON SVG -->
-            <DialogClose
-              class="w-fit rounded-sm opacity-70 transition-opacity hover:opacity-100 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground"
-            >
-              <!-- <X class="w-4 h-4" />
-                            <span class="sr-only">Close</span> -->
-              <close-icon></close-icon>
-            </DialogClose>
+            <div class="flex items-center gap-2">
+              <Ban class="w-4 h-4 text-destructive" />
+              <span class="text-destructive">Suspendre l'utilisateur</span>
+            </div>
           </DialogHeader>
-          <div class="text-sm px-6 my-8 text-center">
+          <div class="text-sm">
             <!-- content -->
-            <p>Etes vous sur de vouloir bloquer cet utilisateur ?</p>
+            <main class="space-y-3 mb-5">
+              <section class="flex items-center gap-1 text-sm text-neutral-20">
+                <p>Amadou Diallo</p>
+                <span>- </span>
+                <p>+221 77 123 45 67</p>
+              </section>
+
+              <SuspensionReasonSelect
+                name="suspensionReason"
+                v-model="suspensionReason"
+                class="my-5 w-full"
+              ></SuspensionReasonSelect>
+
+              <section class="space-y-2">
+                <p class="text-sm text-black">Commentaire additionnel</p>
+                <Textarea v-model="comment" placeholder="Commentaire pour le motif de rejet" />
+              </section>
+
+              <section
+                class="user-informations bg-destructive/10 rounded-xl p-3 border-[.5px] border-destructive/20"
+              >
+                <p class="text-destructive">
+                  Attention: Cette action va suspendre immediatement le compte de l'utilisateur. Il
+                  ne pourra plus effectuer de transactions jusqu'a la reactivation de son compte.
+                </p>
+              </section>
+            </main>
           </div>
-          <DialogFooter class="flex gap-2 px-6 pb-6">
-            <!-- <Button class="flex-1 py-[22px]  text-sm rounded-lg" variant="outline">
-                            Rejeter la verification
-                        </Button> -->
-            <Button
-              class="flex-1 md:py-[22px] text-sm rounded-lg font-medium"
-              variant="outline"
-              @click="open = false"
-            >
+          <DialogFooter class="flex gap-2 pb-6">
+            <Button class="flex-1 text-sm rounded-lg" variant="outline" @click="open = false">
               Annuler
             </Button>
-            <Button
-              @click="blockUserHandler"
-              class="flex-1 md:py-[22px] text-sm rounded-lg bg-primary font-normal"
-              variant="default"
-            >
-              Confirmer
+            <Button type="submit" class="flex-1 text-sm rounded-lg" variant="destructive">
+              <Ban class="w-4 h-4" />Confirmer la suspension
             </Button>
           </DialogFooter>
           <!-- <common-modal></common-modal> -->
@@ -160,7 +169,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/shared/components/ui/dropdown-menu'
-import { MoreHorizontal } from 'lucide-vue-next'
+import { Ban, MoreHorizontal } from 'lucide-vue-next'
 
 import {
   Dialog,
@@ -174,13 +183,14 @@ import DialogClose from '@/shared/components/ui/dialog/DialogClose.vue'
 
 import { computed, ref } from 'vue'
 
-import { useToast } from 'vue-toastification'
-import type { UserRemittanceResponse, UserResponse } from '../../services/user-type'
 import { useAuthStore } from '@/features/auth/stores/useAuthStore'
+import { useToast } from 'vue-toastification'
 import { useUpdateUserMutation } from '../../composables/useUserQueries'
 import { UserRouteApi } from '../../services/user-constants'
-import { AppRoute } from '@/core/constants/app-route'
-import UserEuropeInfosModal from './userEuropeInfosModal.vue'
+import type { UserRemittanceResponse } from '../../services/user-type'
+import UserEuropeInfosModal from './europe/userEuropeInfosModal.vue'
+import SuspensionReasonSelect from '../selects/suspensionReasonSelect.vue'
+import Textarea from '@/shared/components/ui/textarea/Textarea.vue'
 
 const { user } = defineProps<{
   user: UserRemittanceResponse
@@ -206,6 +216,9 @@ const unBlockUserHandler = async () => {
 const isBlocked = computed(() => {
   return !user.active
 })
+
+const suspensionReason = ref('')
+const comment = ref('')
 
 const open = ref(false)
 const contentModalId = ref<'BLOCK' | 'UNBLOCK' | 'SHOW'>()

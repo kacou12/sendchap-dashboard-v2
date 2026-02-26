@@ -8,7 +8,7 @@
       >
         PRINCIPAL
       </p>
-      <ul class="space-y-2 font-medium">
+      <ul class="space-y-2 text-sm">
         <li
           class="items-center flex transition-all duration-300 ease-in-out"
           v-for="routeLine in filteredRouteMainLinesByRoleAuth.filter((route) => route.show)"

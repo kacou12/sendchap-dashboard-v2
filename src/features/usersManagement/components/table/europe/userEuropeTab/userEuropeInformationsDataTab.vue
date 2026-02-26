@@ -49,8 +49,8 @@
 </template>
 
 <script setup lang="ts">
+import { userEuropeMockResponse } from '@/features/usersManagement/mocks/user-europe.mock.response'
 import { computed } from 'vue'
-import { userEuropeMockResponse } from '../../mocks/user-europe.mock.response'
 import { useRoute } from 'vue-router'
 
 const route = useRoute()

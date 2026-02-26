@@ -107,9 +107,10 @@ import moment from 'moment'
 import { storeToRefs } from 'pinia'
 import type { DateRange } from 'radix-vue'
 import { computed, ref, watch, type Ref } from 'vue'
-import DashboardTabs from '../components/dashboardTabs.vue'
+
 import CommonDatesFilter from '@/shared/components/common/commonDatesFilter.vue'
 import TopcorridorsEuropeToAfricacard from '@/shared/components/common/v2/europe/stats/topCorridorsEuropeToAfrica/topCorridorsEuropeToAfricaCard.vue'
+import DashboardTabs from '@/shared/components/main/dashboard/dashboardTabs.vue'
 
 const { fullName } = useAuthStore()
 

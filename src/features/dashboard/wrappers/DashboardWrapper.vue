@@ -6,9 +6,7 @@ import { defineAsyncComponent } from 'vue'
 const { isEurope } = storeToRefs(useScopeStore())
 
 const DashboardView = defineAsyncComponent(() => import('../views/DashboardView.vue'))
-const DashboardEuropeView = defineAsyncComponent(
-  () => import('../views/DashboardEuropeView.vue'),
-)
+const DashboardEuropeView = defineAsyncComponent(() => import('../views/DashboardEuropeView.vue'))
 </script>
 
 <template>
@@ -19,10 +17,10 @@ const DashboardEuropeView = defineAsyncComponent(
 </template>
 
 <style scoped>
-.dashboard-wrapper {
+/* .dashboard-wrapper {
   width: 100%;
   min-height: 100vh;
-}
+} */
 
 .loading {
   display: flex;

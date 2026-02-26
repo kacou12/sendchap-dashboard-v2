@@ -8,7 +8,7 @@
       <LoadingBar v-if="isLoadingTransaction"></LoadingBar>
     </transition>
 
-    <RouterView class="font-worksans" />
+    <RouterView class="font-inter" />
     <!-- <router-view class="font-worksans" v-slot="{ Component }">
       <Transition name="fade" :appear="true">
         <component :is="Component" />

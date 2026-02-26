@@ -1,8 +1,7 @@
 import type { UserFiltersPayload } from '@/core/constants/global.type'
 import { Http } from '@/core/config/http'
-// import type { UserRemittanceResponse } from '@/shared/types/user.types'
-import { userEuropeMockResponse } from '../mocks/user-europe.mock.response'
-import type { UserRemittanceResponse } from './user-type'
+import { userEuropeMockResponse } from '../../mocks/user-europe.mock.response'
+import type { UserRemittanceResponse } from '../user-type'
 
 export const UserEuropeRouteApi = {
   search: '/admin/api/v1/user/remittance/search',

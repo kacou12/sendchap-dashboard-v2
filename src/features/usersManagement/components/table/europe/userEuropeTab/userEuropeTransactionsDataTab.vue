@@ -18,9 +18,9 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { useUserQuery } from '../../composables/useUserQueries'
 // import { useTransactionFiltersStore } from '@/shared/stores/useTransactionFilterStore'
 import { useLoaderStore } from '@/shared/stores/useLoaderStore'
+import { useUserQuery } from '@/features/usersManagement/composables/useUserQueries'
 const route = useRoute()
 
 // const filters = useTransactionFiltersStore()

@@ -3,18 +3,20 @@ import { useScopeStore } from '@/shared/composables/useScope'
 import { storeToRefs } from 'pinia'
 import { defineAsyncComponent } from 'vue'
 
-const { isEurope } = storeToRefs(useScopeStore())
+const { scope } = storeToRefs(useScopeStore())
 
-const UsersManagementView = defineAsyncComponent(() => import('../views/UsersManagementView.vue'))
+const UsersUemoaManagementView = defineAsyncComponent(
+  () => import('../views/uemoa/UsersManagementUemoaView.vue'),
+)
 const UsersManagementEuropeView = defineAsyncComponent(
-  () => import('../views/UsersManagementEuropeView.vue'),
+  () => import('../views/europe/UsersManagementEuropeView.vue'),
 )
 </script>
 
 <template>
   <div class="users-management-wrapper">
-    <UsersManagementEuropeView v-if="isEurope" />
-    <UsersManagementView v-else />
+    <UsersManagementEuropeView v-if="scope == 'europe'" />
+    <UsersUemoaManagementView v-else-if="scope == 'uemoa'" />
   </div>
 </template>
 
