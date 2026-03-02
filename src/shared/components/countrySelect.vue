@@ -80,8 +80,8 @@ import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useScopeStore } from '../composables/useScope'
 import { useCountryFiltersQuery } from '@/features/countries/composables/useCountryQueries'
-import { getCountryRegion } from '@/core/config/regions.config'
-import type { Region, CountryWithRegion } from '../types/continent.types'
+import { getCountryRegion } from '@/core/config/region/regions.config'
+import type { Region, CountryWithRegion } from '../../core/config/region/region.types'
 import { AppRoute } from '@/core/constants/app-route'
 
 const open = ref(false)

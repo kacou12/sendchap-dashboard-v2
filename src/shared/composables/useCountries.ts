@@ -1,6 +1,6 @@
 import { ref, computed } from 'vue'
-import type { Continent, CountryWithContinent } from '../types/continent.types'
-import { getCountryRegion } from '@/core/config/regions.config'
+import type { Continent, CountryWithContinent } from '../../core/config/region/region.types'
+import { getCountryRegion } from '@/core/config/region/regions.config'
 // import type { Continent, CountryWithContinent } from '@/types/continent.types'
 // import { getCountryRegion } from '@/config/continents.config'
 

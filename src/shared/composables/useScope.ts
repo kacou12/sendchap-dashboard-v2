@@ -3,7 +3,8 @@ import { useAuthStore } from '@/features/auth/stores/useAuthStore'
 import { defineStore, storeToRefs } from 'pinia'
 import { computed, ref } from 'vue'
 import type { RouteLocationNormalized } from 'vue-router'
-import type { Scope } from '../types/continent.types'
+import type { RegionConfig, Scope } from '../../core/config/region/region.types'
+import { getRegionConfig } from '@/core/config/region/regions.config'
 
 /**
  * Store de navigation par région monétaire
@@ -37,6 +38,10 @@ export const useScopeStore = defineStore(
       return false
     }
 
+    const getScopeRegionData = computed<RegionConfig>(() => {
+      return getRegionConfig(scope.value)
+    })
+
     return {
       scope,
       setScope,
@@ -45,7 +50,7 @@ export const useScopeStore = defineStore(
       isCFA,
       isEurope,
       isCanada,
-
+      getScopeRegionData,
       hasRemittance,
       hasRemittanceRouteAuthority,
     }
