@@ -22,7 +22,7 @@
           class="bg-white/50"
           :key="table.getRowModel().rows?.length || (isLoadingData ? 'loading' : 'not-loading')"
         >
-          <!-- <template v-if="table.getRowModel().rows?.length">
+          <template v-if="table.getRowModel().rows?.length">
             <TableRow
               v-for="row in table.getRowModel().rows"
               :key="row.id"
@@ -36,8 +36,8 @@
                 <FlexRender :render="cell.column.columnDef.cell" :props="cell.getContext()" />
               </CustomTableCell>
             </TableRow>
-          </template> -->
-          <!-- <template v-else-if="isLoadingData">
+          </template>
+          <template v-else-if="isLoadingData">
             <TableRow v-for="row in 10" :key="row" :data-state="undefined">
               <customTableCell
                 v-for="cell in table.getHeaderGroups()[0]?.headers"
@@ -49,8 +49,8 @@
                 </div>
               </customTableCell>
             </TableRow>
-          </template> -->
-          <template>
+          </template>
+          <template v-else>
             <TableRow>
               <TableCell :colspan="columns.length" class="h-[calc(95vh/2)] text-center">
                 <img

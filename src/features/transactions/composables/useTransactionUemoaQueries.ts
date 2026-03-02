@@ -17,6 +17,13 @@ export function useTransactionUemoaQuery() {
     },
     status: undefined,
     state: undefined,
+    type: undefined,
+    payerProvider: undefined,
+    beneficiaryProvider: undefined,
+    payerCountry: undefined,
+    destinationZone: undefined,
+    startDate: undefined,
+    endDate: undefined,
   }
 
   const filters = reactive<TransactionUemoaFiltersPayload>({ ...initialFilters })
@@ -29,7 +36,18 @@ export function useTransactionUemoaQuery() {
 
   // Reset page quand les filtres hors pagination changent
   watch(
-    () => ({ query: filters.query, status: filters.status, state: filters.state }),
+    () => ({
+      query: filters.query,
+      status: filters.status,
+      state: filters.state,
+      type: filters.type,
+      payerProvider: filters.payerProvider,
+      beneficiaryProvider: filters.beneficiaryProvider,
+      payerCountry: filters.payerCountry,
+      destinationZone: filters.destinationZone,
+      startDate: filters.startDate,
+      endDate: filters.endDate,
+    }),
     () => {
       filters.pagination.page = 1
     },

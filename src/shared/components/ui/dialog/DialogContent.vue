@@ -16,7 +16,7 @@ const props = withDefaults(
     DialogContentProps & { class?: HTMLAttributes['class']; showCloseButton?: boolean }
   >(),
   {
-    showCloseButton: true,
+    showCloseButton: false,
   },
 )
 const emits = defineEmits<DialogContentEmits>()
