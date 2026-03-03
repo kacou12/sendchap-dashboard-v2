@@ -83,7 +83,14 @@
 </template>
 <script setup lang="ts" generic="TData, TValue">
 import commonPagination from '@/shared/components/common/commonPagination.vue'
-import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/shared/components/ui/table'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/shared/components/ui/table'
 import type { ColumnDef } from '@tanstack/vue-table'
 // current page  === table.getState().pagination.pageIndex + 1
 // {{ table.getState().pagination.pageIndex + 1 }} of

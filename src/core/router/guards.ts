@@ -1,9 +1,9 @@
 import { useScopeStore } from '@/shared/composables/useScope'
-import { isValidRegion } from '@/core/config/regions.config'
+import { isValidRegion } from '@/core/config/region/regions.config'
 import { ROUTE_AVAILABILITY } from '@/core/router/routes.config'
 import { getAccessToken } from '@/features/auth/services/auth-util'
 import { useAuthStore } from '@/features/auth/stores/useAuthStore'
-import type { Region } from '@/shared/types/continent.types'
+import type { Region } from '@/core/config/region/region.types'
 import type {
   _Awaitable,
   NavigationGuardReturn,

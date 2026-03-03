@@ -1,4 +1,4 @@
-import type { Region, RegionConfig } from '@/shared/types/continent.types'
+import type { Region, RegionConfig } from '@/core/config/region/region.types'
 
 /**
  * Mapping des noms de pays (normalisés) vers leur région monétaire
@@ -161,4 +161,13 @@ export function getCountryRegion(country: {
  */
 export function isValidRegion(value: string): value is Region {
   return VALID_REGIONS.includes(value as Region)
+}
+
+/**
+ * Obtenir la configuration d'une région
+ * @example getRegionConfig('uemoa') // { value: 'uemoa', label: 'UEMOA', emoji: '🌍', currency: 'XOF', enabled: true, countries: ['SN', 'CI', 'ML', 'BF', 'NE', 'TG', 'BJ'] }
+ * @example getRegionConfig('europe') // { value: 'europe', label: 'Europe', emoji: '🇪🇺', currency: 'EUR', enabled: true, countries: ['FR', 'BE'] }
+ */
+export function getRegionConfig(region: Region): RegionConfig {
+  return REGIONS_CONFIG.find((r) => r.value === region)!
 }

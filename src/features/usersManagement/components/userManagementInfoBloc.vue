@@ -9,7 +9,7 @@
         <UserCircleIcon class="w-11 h-11 rounded-full" v-else /> -->
     <section class="flex flex-col gap-0.5">
       <p class="text-xs xl:text-sm text-neutral-10 font-medium">{{ fullName() }}</p>
-      <p v-if="user.email" class="text-xs text-neutral-40">{{ user.email }}</p>
+      <p v-if="user.email" class="text-xs text-neutral-40">{{ formatPhoneNumber(user.phone) }}</p>
     </section>
   </div>
 </template>
@@ -18,6 +18,7 @@
 import { UserCircleIcon } from 'lucide-vue-next'
 import { onBeforeMount, type PropType } from 'vue'
 import type { UserRemittanceResponse, UserResponse } from '../services/user-type'
+import { formatPhoneNumber } from '@/shared/helpers/common.helpers'
 
 const { user } = defineProps({
   user: {

@@ -57,7 +57,7 @@
       </div>
 
       <section class="flex justify-between gap-2">
-        <PaginationPrev @click="emit('prevPage')" />
+        <PaginationPrevious @click="emit('prevPage')" />
 
         <PaginationNext @click="emit('nextPage')" />
       </section>
@@ -76,6 +76,7 @@ import {
   PaginationPrevious,
 } from '@/shared/components/ui/pagination'
 import { useWindowSize } from '@vueuse/core'
+import { PaginationListItem } from 'reka-ui'
 import { computed } from 'vue'
 
 // const currentPage = defineModel({ type: Number });

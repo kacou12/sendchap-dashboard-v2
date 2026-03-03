@@ -1,6 +1,6 @@
-import { getCountryRegion } from '@/core/config/regions.config'
+import { getCountryRegion } from '@/core/config/region/regions.config'
 import { useAuthStore } from '@/features/auth/stores/useAuthStore'
-import type { Region } from '@/shared/types/continent.types'
+import type { Region } from '@/core/config/region/region.types'
 import { defineStore, storeToRefs } from 'pinia'
 import { computed, ref, watch } from 'vue'
 import type { CountryResponse } from '../services/countries-type'

@@ -2,6 +2,7 @@ import { adminsAppRoutes } from '@/features/admins/routes/admins-app.routes'
 import { authAppRoutes } from '@/features/auth/routes/auth-app.routes'
 import { countriesAppRoutes } from '@/features/countries/routes/countries-app.routes'
 import { dashboardAppRoutes } from '@/features/dashboard/routes/dashboard-app.routes'
+import { transactionsAppRoutes } from '@/features/transactions/routes/transactions-app.routes'
 import { usersManagementAppRoutes } from '@/features/usersManagement/routes/users-management-app.routes'
 // import { AdminAlertsRouteApi } from '@/services/admin-alerts/admin-alerts-constants'
 // import { AdminRouteApi } from '@/services/admin/admin-constants'
@@ -43,4 +44,7 @@ export const AppRoute = {
 
   // Countries
   ...countriesAppRoutes,
+
+  // Transactions
+  ...transactionsAppRoutes,
 } as const satisfies Record<string, RouteDetail>

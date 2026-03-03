@@ -1,4 +1,4 @@
-import type { Region } from '@/shared/types/continent.types'
+import type { Region } from '@/core/config/region/region.types'
 
 /**
  * Configuration de la disponibilité des routes par région monétaire

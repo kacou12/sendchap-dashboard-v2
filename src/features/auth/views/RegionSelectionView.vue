@@ -52,10 +52,10 @@
 
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
-import { REGIONS_CONFIG } from '@/core/config/regions.config'
+import { REGIONS_CONFIG } from '@/core/config/region/regions.config'
 import { useScopeStore } from '@/shared/composables/useScope'
 import { AppRoute } from '@/core/constants/app-route'
-import type { Region } from '@/shared/types/continent.types'
+import type { Region } from '@/core/config/region/region.types'
 
 const router = useRouter()
 const { setScope } = useScopeStore()

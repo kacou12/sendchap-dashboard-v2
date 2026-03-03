@@ -11,6 +11,7 @@ import { dashboardRecordRoutes } from '@/features/dashboard/routes/dashboard-rec
 import { adminsRecordRoutes } from '@/features/admins/routes/admins-record.routes'
 import { countriesRecordRoutes } from '@/features/countries/routes/countries-record.routes'
 import { usersManagementRecordRoutes } from '@/features/usersManagement/routes/users-management-record.routes'
+import { transactionsRecordRoutes } from '@/features/transactions/routes/transactions-record.routes'
 // import { usersRoutes } from '@/features/users/routes'
 // import { transactionsRoutes } from '@/features/transactions/routes'
 // import { administrationRoutes } from '@/features/administration/routes'
@@ -57,6 +58,7 @@ const router = createRouter({
         ...usersManagementRecordRoutes,
         ...adminsRecordRoutes,
         ...countriesRecordRoutes,
+        ...transactionsRecordRoutes,
       ],
     },
   ],

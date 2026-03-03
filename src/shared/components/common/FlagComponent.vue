@@ -1,0 +1,24 @@
+<template>
+  <span class="bg-foreground/20 flex h-4 w-6 overflow-hidden">
+    <img v-if="country" :src="flagUrl" :alt="countryName" :title="countryName" />
+  </span>
+</template>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+
+const props = defineProps({
+  country: {
+    required: true,
+    type: String,
+  },
+  countryName: {
+    type: String,
+    required: false,
+  },
+})
+
+const flagUrl = computed(() => {
+  return `https://flagcdn.com/w40/${props.country.toLowerCase()}.png`
+})
+</script>

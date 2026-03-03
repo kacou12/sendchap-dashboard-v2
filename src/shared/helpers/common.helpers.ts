@@ -185,3 +185,40 @@ export const formatPrice = (price: number, current?: string): string => {
     currency: current ?? 'XOF',
   }).format(price)
 }
+
+/**
+ * Fonction de secours si libphonenumber-js échoue
+ */
+export function parsedFailedReason(reason: string): Record<string, unknown> | null {
+  try {
+    const parsed = JSON.parse(reason)
+    return typeof parsed === 'object' && parsed !== null ? parsed : null
+  } catch {
+    return null
+  }
+}
+
+export function flattenObject(
+  obj: Record<string, unknown>,
+  prefix = '',
+): { key: string; value: string }[] {
+  const entries: { key: string; value: string }[] = []
+  for (const [k, v] of Object.entries(obj)) {
+    const key = prefix ? `${prefix}.${k}` : k
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      entries.push(...flattenObject(v as Record<string, unknown>, key))
+    } else if (Array.isArray(v)) {
+      v.forEach((item, i) => {
+        const arrKey = `${key}[${i}]`
+        if (item && typeof item === 'object') {
+          entries.push(...flattenObject(item as Record<string, unknown>, arrKey))
+        } else {
+          entries.push({ key: arrKey, value: String(item ?? '') })
+        }
+      })
+    } else {
+      entries.push({ key, value: String(v ?? '') })
+    }
+  }
+  return entries
+}
