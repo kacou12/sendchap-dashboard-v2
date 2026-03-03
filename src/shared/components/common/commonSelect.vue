@@ -5,15 +5,17 @@
   <Select v-model="currentSelected" ">
     <!-- <SelectTrigger class="min-w-[120px] max-w-[350px]  "> -->
     <SelectTrigger
-      class="space-x-1 bg-white"
+      class="space-x-1 bg-white flex "
       :class="[
         `${borderColor}`,
         open ? 'ring-4 ring-primary-70 transition-all duration-300' : '',
         `${defaultWidth}`,
       ]"
     >
+    <div class="flex items-center space-x-2">
       <slot name="icon"></slot>
-      <SelectValue :placeholder="title" class="text-[#525866]"> </SelectValue>
+      <SelectValue :placeholder="title" class="text-[#525866] "> </SelectValue>
+    </div>
     </SelectTrigger>
     <SelectContent>
       <SelectGroup>

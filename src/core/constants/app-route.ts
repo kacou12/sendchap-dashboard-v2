@@ -2,6 +2,7 @@ import { adminsAppRoutes } from '@/features/admins/routes/admins-app.routes'
 import { authAppRoutes } from '@/features/auth/routes/auth-app.routes'
 import { countriesAppRoutes } from '@/features/countries/routes/countries-app.routes'
 import { dashboardAppRoutes } from '@/features/dashboard/routes/dashboard-app.routes'
+import { switchAggregatorsAppRoutes } from '@/features/switchAggregators/routes/switch-aggregators-app.routes'
 import { transactionsAppRoutes } from '@/features/transactions/routes/transactions-app.routes'
 import { usersManagementAppRoutes } from '@/features/usersManagement/routes/users-management-app.routes'
 // import { AdminAlertsRouteApi } from '@/services/admin-alerts/admin-alerts-constants'
@@ -47,4 +48,7 @@ export const AppRoute = {
 
   // Transactions
   ...transactionsAppRoutes,
+
+  // Switch Agrégateurs
+  ...switchAggregatorsAppRoutes,
 } as const satisfies Record<string, RouteDetail>
