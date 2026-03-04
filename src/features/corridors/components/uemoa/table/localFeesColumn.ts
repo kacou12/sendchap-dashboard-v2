@@ -35,16 +35,18 @@ export const localFeesColumn: ColumnDef<LocalFee>[] = [
             class: 'w-4 h-4 rounded-full shrink-0 flex items-center justify-center',
             style: { backgroundColor: op.color },
           },
-          op.logo
-            ? h('img', {
-                src: op.logo,
-                alt: op.name,
-                class: 'w-4 h-4 rounded-full object-cover',
-                onError: (e: Event) => {
-                  ;(e.target as HTMLImageElement).style.display = 'none'
-                },
-              })
-            : null,
+          [
+            op.logo
+              ? h('img', {
+                  src: op.logo,
+                  alt: op.name,
+                  class: 'w-4 h-4 rounded-full object-cover',
+                  onError: (e: Event) => {
+                    ;(e.target as HTMLImageElement).style.display = 'none'
+                  },
+                })
+              : null,
+          ],
         ),
         h('span', { class: 'text-sm font-medium' }, op.name),
       ])
