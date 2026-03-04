@@ -11,7 +11,7 @@
             v-for="(tab, index) in tabs"
             :key="tab.id"
             @click="switchTab(tab.id, index)"
-            class="relative flex-1 whitespace-nowrap z-20 px-3 py-1.5 text-sm font-medium transition-all duration-200 rounded-md"
+            class="relative flex-1 whitespace-nowrap z-20 px-3 py-1.5 text-sm transition-all duration-200 rounded-md"
             :class="[
               activeTab === tab.id
                 ? mode === 'full-color'
@@ -20,7 +20,10 @@
                 : 'text-gray-600 hover:text-gray-900',
             ]"
           >
-            {{ tab.label }}
+            <div class="flex items-center gap-1">
+              <slot :name="`icon-${tab.id}`"></slot>
+              {{ tab.label }}
+            </div>
           </button>
 
           <!-- Indicateur animé — masqué quand aucun onglet n'est actif (activeTab null / '') -->
