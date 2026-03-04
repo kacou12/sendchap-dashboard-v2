@@ -9,7 +9,7 @@
     <DialogContent
       :show-close-button="false"
       :class="isHeightFull ? 'max-h-[90%]' : ''"
-      class="max-w-[90%] rounded-lg sm:max-w-[480px] font-worksans"
+      class="max-w-[90%] rounded-lg sm:max-w-[520px] font-worksans"
     >
       <form @submit.prevent.once="() => handleSubmit()" class="space-y-3 flex flex-col h-full">
         <!-- max-h-[calc(100vh-64px-76px)] overflow-y-auto -->
