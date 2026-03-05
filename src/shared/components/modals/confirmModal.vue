@@ -14,7 +14,7 @@
     <template #footer>
       <div class="flex gap-2 px-6 py-5 w-full">
         <Button
-          class="flex-1 py-[22px] text-sm rounded-lg font-medium"
+          class="flex-1 text-sm rounded-lg font-medium"
           variant="outline"
           @click="open = false"
         >
@@ -22,7 +22,7 @@
         </Button>
         <Button
           @click.once="valideHandler"
-          class="flex-1 py-[22px] text-sm rounded-lg bg-primary font-normal"
+          class="flex-1 text-sm rounded-lg bg-primary font-normal"
           variant="default"
         >
           Confirmer

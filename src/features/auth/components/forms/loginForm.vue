@@ -36,7 +36,7 @@
     </div>
     <CustomButton
       :is-loading="loading"
-      class="font-worksans rounded-lg text-white font-normal text-[15px] py-[22px] px-4 w-full"
+      class="font-worksans rounded-lg text-white font-normal text-[15px] px-4 w-full"
     >
       Se connecter
     </CustomButton>

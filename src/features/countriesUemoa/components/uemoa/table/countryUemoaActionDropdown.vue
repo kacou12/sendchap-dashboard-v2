@@ -76,15 +76,15 @@
           </div>
           <DialogFooter class="flex gap-2 px-6 pb-6 ">
 
-                        <!-- <Button class="flex-1 py-[22px]  text-sm rounded-lg" variant="outline">
+                        <!-- <Button class="flex-1   text-sm rounded-lg" variant="outline">
                             Rejeter la verification
                         </Button> -->
-                        <Button class="flex-1 py-[22px] text-sm rounded-lg font-medium" variant="outline"
+                        <Button class="flex-1  text-sm rounded-lg font-medium" variant="outline"
                             @click="open = false">
                             Annuler
                         </Button>
                         <Button @click="handleDelete()"
-                            class="flex-1 py-[22px] text-sm rounded-lg bg-primary font-normal" variant="default">
+                            class="flex-1  text-sm rounded-lg bg-primary font-normal" variant="default">
                             Confirmer
                         </Button>
           </DialogFooter>
