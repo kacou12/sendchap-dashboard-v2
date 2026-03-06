@@ -254,6 +254,7 @@ import { SwitchAggregatorsRouteApi } from '@/features/switchAggregators/services
 import { CountriesUemoaRouteApi } from '@/features/countriesUemoa/services/countries-uemoa-constants'
 import { CorridorsRouteApi } from '@/features/corridors/services/corridors-constants'
 import { AggregatorRatesRouteApi } from '@/features/aggregatorRates/services/aggregator-rates-constants'
+import { HorsUemoaRouteApi } from '@/features/horsUemoa/services/hors-uemoa-constants'
 
 const { isSidebarExpanded, toggleSidebarExpanded } = inject(sidebarStateKey)!
 
@@ -406,6 +407,18 @@ const routeMainLines: ComputedRef<
     iconLucid: undefined,
     icons: [
       'M10 1.667c-4.602 0-8.333 3.731-8.333 8.333S5.398 18.333 10 18.333 18.333 14.602 18.333 10 14.602 1.667 10 1.667zm.833 12.5H9.167v-5h1.666v5zm0-6.667H9.167V5.833h1.666V7.5z',
+    ],
+    has_children: false,
+    sub_routes: [],
+    show: true,
+  },
+  {
+    title: 'Hors UEMOA',
+    name: AppRoute.HORS_UEMOA.name,
+    v1_object: HorsUemoaRouteApi.destinations,
+    iconLucid: undefined,
+    icons: [
+      'M10 1.667A8.333 8.333 0 1 0 10 18.333 8.333 8.333 0 0 0 10 1.667zm0 1.25c1.158 0 2.391.95 3.3 2.75H6.7c.909-1.8 2.142-2.75 3.3-2.75zM6.317 7.083h7.366c.25.917.4 1.934.417 3H5.9c.017-1.066.167-2.083.417-3zM2.942 7.083h2.108c-.208.934-.325 1.942-.342 3H2.925a7.078 7.078 0 0 1 .017-3zM2.925 11.25h1.783c.017 1.058.134 2.066.342 3H2.942a7.078 7.078 0 0 1-.017-3zm2.975 0h8.2c-.017 1.075-.167 2.092-.417 3H6.317c-.25-.908-.4-1.925-.417-3zm9.392 0h1.783a7.078 7.078 0 0 1-.017 3h-2.108c.208-.934.325-1.942.342-3zm1.766-1.167h-1.783c-.017-1.058-.134-2.066-.342-3h2.108a7.078 7.078 0 0 1 .017 3zm-5.225 5.334c-.909 1.8-2.142 2.75-3.3 2.75s-2.391-.95-3.3-2.75h6.6zm1.625 0h2.025a7.066 7.066 0 0 1-3.542 2.575c.6-.75 1.109-1.617 1.517-2.575zm-8.925 0c.408.958.917 1.825 1.517 2.575A7.066 7.066 0 0 1 2.533 15.417H4.558zM15.467 7.083h-2.025a14.566 14.566 0 0 0-1.517-2.575 7.066 7.066 0 0 1 3.542 2.575zM8.075 4.508A14.566 14.566 0 0 0 6.558 7.083H4.533a7.066 7.066 0 0 1 3.542-2.575z',
     ],
     has_children: false,
     sub_routes: [],

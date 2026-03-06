@@ -16,6 +16,7 @@ import { switchAggregatorsRecordRoutes } from '@/features/switchAggregators/rout
 import { countriesUemoaRecordRoutes } from '@/features/countriesUemoa/routes/countries-uemoa-record.routes'
 import { corridorsRecordRoutes } from '@/features/corridors/routes/corridors-record.routes'
 import { aggregatorRatesRecordRoutes } from '@/features/aggregatorRates/routes/aggregator-rates-record.routes'
+import { horsUemoaRecordRoutes } from '@/features/horsUemoa/routes/hors-uemoa-record.routes'
 // import { usersRoutes } from '@/features/users/routes'
 // import { transactionsRoutes } from '@/features/transactions/routes'
 // import { administrationRoutes } from '@/features/administration/routes'
@@ -67,6 +68,7 @@ const router = createRouter({
         ...countriesUemoaRecordRoutes,
         ...corridorsRecordRoutes,
         ...aggregatorRatesRecordRoutes,
+        ...horsUemoaRecordRoutes,
       ],
     },
   ],
