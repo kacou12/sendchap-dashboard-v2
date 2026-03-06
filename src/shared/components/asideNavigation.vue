@@ -253,6 +253,7 @@ import { TransactionRoutesApi } from '@/features/transactions/services/transacti
 import { SwitchAggregatorsRouteApi } from '@/features/switchAggregators/services/switch-aggregators-constants'
 import { CountriesUemoaRouteApi } from '@/features/countriesUemoa/services/countries-uemoa-constants'
 import { CorridorsRouteApi } from '@/features/corridors/services/corridors-constants'
+import { AggregatorRatesRouteApi } from '@/features/aggregatorRates/services/aggregator-rates-constants'
 
 const { isSidebarExpanded, toggleSidebarExpanded } = inject(sidebarStateKey)!
 
@@ -393,6 +394,18 @@ const routeMainLines: ComputedRef<
     iconLucid: undefined,
     icons: [
       'M10 1.667A8.333 8.333 0 1 0 10 18.333 8.333 8.333 0 0 0 10 1.667zm0 1.25a7.066 7.066 0 0 1 2.358.406c-.23.23-.49.432-.642.692-.166.283-.183.617-.183.942 0 .308.075.633.283.875.209.241.525.375.842.375.2 0 .408-.058.567-.175l.475-.342c.158-.116.35-.183.55-.183.242 0 .475.1.642.275l.4.433c.033.033.058.075.083.117A7.067 7.067 0 0 1 17.083 10a7.05 7.05 0 0 1-.608 2.883l-.542-.283a1.25 1.25 0 0 0-1.683.533l-.383.725a1.25 1.25 0 0 0 .108 1.325l.283.392A7.09 7.09 0 0 1 10 17.083a7.09 7.09 0 0 1-3.258-.808l.283-.392a1.25 1.25 0 0 0 .109-1.325l-.384-.725a1.25 1.25 0 0 0-1.683-.533l-.542.283A7.05 7.05 0 0 1 2.917 10c0-.967.2-1.892.558-2.733l.4.3c.217.158.475.25.742.25.367 0 .716-.158.958-.433l.8-.917c.208-.241.316-.55.3-.858a1.25 1.25 0 0 0-.45-.892l-.3-.241A7.083 7.083 0 0 1 10 2.917z',
+    ],
+    has_children: false,
+    sub_routes: [],
+    show: true,
+  },
+  {
+    title: 'Taux Agrégateurs',
+    name: AppRoute.AGGREGATOR_RATES.name,
+    v1_object: AggregatorRatesRouteApi.aggregators,
+    iconLucid: undefined,
+    icons: [
+      'M10 1.667c-4.602 0-8.333 3.731-8.333 8.333S5.398 18.333 10 18.333 18.333 14.602 18.333 10 14.602 1.667 10 1.667zm.833 12.5H9.167v-5h1.666v5zm0-6.667H9.167V5.833h1.666V7.5z',
     ],
     has_children: false,
     sub_routes: [],
