@@ -6,6 +6,7 @@ import { switchAggregatorsAppRoutes } from '@/features/switchAggregators/routes/
 import { countriesUemoaAppRoutes } from '@/features/countriesUemoa/routes/countries-uemoa-app.routes'
 import { corridorsAppRoutes } from '@/features/corridors/routes/corridors-app.routes'
 import { aggregatorRatesAppRoutes } from '@/features/aggregatorRates/routes/aggregator-rates-app.routes'
+import { horsUemoaAppRoutes } from '@/features/horsUemoa/routes/hors-uemoa-app.routes'
 import { transactionsAppRoutes } from '@/features/transactions/routes/transactions-app.routes'
 import { usersManagementAppRoutes } from '@/features/usersManagement/routes/users-management-app.routes'
 // import { AdminAlertsRouteApi } from '@/services/admin-alerts/admin-alerts-constants'
@@ -63,4 +64,7 @@ export const AppRoute = {
 
   // Aggregator Rates
   ...aggregatorRatesAppRoutes,
+
+  // Hors UEMOA
+  ...horsUemoaAppRoutes,
 } as const satisfies Record<string, RouteDetail>

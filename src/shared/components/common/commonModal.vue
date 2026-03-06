@@ -73,7 +73,7 @@ defineProps({
     type: Boolean,
   },
   showDivider: {
-    default: true,
+    default: false,
     type: Boolean,
   },
   handleSubmit: {
