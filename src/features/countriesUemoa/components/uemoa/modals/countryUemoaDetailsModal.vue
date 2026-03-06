@@ -87,11 +87,9 @@
 
     <template #footer>
       <div class="flex gap-2 px-6 py-4 w-full">
-        <Button variant="outline" class="flex-1 py-[22px] rounded-lg" @click="open = false">
-          Fermer
-        </Button>
+        <Button variant="outline" class="flex-1 rounded-lg" @click="open = false"> Fermer </Button>
         <countryUemoaFormModal :country="country" mode="update" @saved="open = false">
-          <Button class="flex-1 py-[22px] rounded-lg bg-primary gap-2">
+          <Button class="flex-1 rounded-lg bg-primary gap-2">
             <Pencil class="w-4 h-4" />
             Modifier
           </Button>

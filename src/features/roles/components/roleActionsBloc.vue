@@ -45,7 +45,7 @@
           </div>
           <DialogFooter class="flex gap-2 px-6 pb-6">
             <Button
-              class="flex-1 py-[22px] text-sm rounded-lg font-medium"
+              class="flex-1 text-sm rounded-lg font-medium"
               variant="outline"
               @click="open = false"
             >
@@ -53,7 +53,7 @@
             </Button>
             <Button
               @click="deleteRoleHandler"
-              class="flex-1 py-[22px] text-sm rounded-lg bg-primary font-normal"
+              class="flex-1 text-sm rounded-lg bg-primary font-normal"
               variant="default"
             >
               Confirmer

@@ -136,11 +136,11 @@
             <p>Etes vous sur de vouloir débloquer cet utilisateur ?</p>
           </div>
           <DialogFooter class="flex gap-2 px-6 pb-6">
-            <!-- <Button class="flex-1 py-[22px]  text-sm rounded-lg" variant="outline">
+            <!-- <Button class="flex-1   text-sm rounded-lg" variant="outline">
                             Rejeter la verification
                         </Button> -->
             <Button
-              class="flex-1 py-[22px] text-sm rounded-lg font-medium"
+              class="flex-1 text-sm rounded-lg font-medium"
               variant="outline"
               @click="open = false"
             >
@@ -148,7 +148,7 @@
             </Button>
             <Button
               @click="unBlockUserHandler"
-              class="flex-1 py-[22px] text-sm rounded-lg bg-primary font-normal"
+              class="flex-1 text-sm rounded-lg bg-primary font-normal"
               variant="default"
             >
               Confirmer

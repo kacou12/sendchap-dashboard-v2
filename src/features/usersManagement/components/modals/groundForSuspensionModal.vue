@@ -6,7 +6,7 @@
     v-model:open="open"
   >
     <template #trigger>
-      <!-- <Button class="py-[22px] text-sm rounded-lg" variant="outline">
+      <!-- <Button class=" text-sm rounded-lg" variant="outline">
         Rejeter la verification
       </Button>
       <slot></slot> -->

@@ -1,7 +1,7 @@
 <template>
   <Dialog v-model:open="open">
     <DialogTrigger as-child>
-      <!-- <Button class=" py-[22px]  text-sm rounded-lg" variant="outline">
+      <!-- <Button class="   text-sm rounded-lg" variant="outline">
                 Rejeter la verification
             </Button> -->
       <slot name="trigger"></slot>

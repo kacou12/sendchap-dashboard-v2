@@ -128,14 +128,14 @@
 
         <DialogFooter class="flex gap-2 px-6 pb-6">
           <Button
-            class="flex-1 md:py-[22px] text-sm rounded-lg font-medium"
+            class="flex-1 md: text-sm rounded-lg font-medium"
             variant="outline"
             @click="open = false"
           >
             Annuler
           </Button>
           <Button
-            class="flex-1 md:py-[22px] text-sm rounded-lg font-normal"
+            class="flex-1 md: text-sm rounded-lg font-normal"
             variant="default"
             @click="contentModalAction == 'VALIDE' ? validateAttempt() : rejectAttempt()"
           >

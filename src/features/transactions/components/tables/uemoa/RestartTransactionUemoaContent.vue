@@ -212,7 +212,7 @@
 
     <DialogFooter class="flex gap-2 px-6 pb-6">
       <Button
-        class="flex-1 md:py-[22px] text-sm rounded-lg font-medium"
+        class="flex-1 md: text-sm rounded-lg font-medium"
         variant="outline"
         @click="$emit('cancel')"
       >
@@ -221,7 +221,7 @@
       <Button
         :disabled="!isValid"
         @click="handleConfirm"
-        class="flex-1 md:py-[22px] text-sm rounded-lg bg-primary font-normal gap-2"
+        class="flex-1 md: text-sm rounded-lg bg-primary font-normal gap-2"
         variant="default"
       >
         <RefreshCw class="w-4 h-4" />
