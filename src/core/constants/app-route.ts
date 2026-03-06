@@ -9,6 +9,7 @@ import { aggregatorRatesAppRoutes } from '@/features/aggregatorRates/routes/aggr
 import { horsUemoaAppRoutes } from '@/features/horsUemoa/routes/hors-uemoa-app.routes'
 import { transactionsAppRoutes } from '@/features/transactions/routes/transactions-app.routes'
 import { usersManagementAppRoutes } from '@/features/usersManagement/routes/users-management-app.routes'
+import { conformityAppRoutes } from '@/features/conformity/routes/conformity-app.routes'
 // import { AdminAlertsRouteApi } from '@/services/admin-alerts/admin-alerts-constants'
 // import { AdminRouteApi } from '@/services/admin/admin-constants'
 // import { BenefitRouteApi } from '@/services/benefit/benefit-constants'
@@ -67,4 +68,7 @@ export const AppRoute = {
 
   // Hors UEMOA
   ...horsUemoaAppRoutes,
+
+  // Conformity
+  ...conformityAppRoutes,
 } as const satisfies Record<string, RouteDetail>
