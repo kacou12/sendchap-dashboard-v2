@@ -256,6 +256,7 @@ import { CorridorsRouteApi } from '@/features/corridors/services/corridors-const
 import { AggregatorRatesRouteApi } from '@/features/aggregatorRates/services/aggregator-rates-constants'
 import { HorsUemoaRouteApi } from '@/features/horsUemoa/services/hors-uemoa-constants'
 import { ConformityRouteApi } from '@/features/conformity/services/conformity-constants'
+import { ExportRoutesApi } from '@/features/export/services/export-constants'
 
 const { isSidebarExpanded, toggleSidebarExpanded } = inject(sidebarStateKey)!
 
@@ -432,6 +433,18 @@ const routeMainLines: ComputedRef<
     iconLucid: undefined,
     icons: [
       'M10 1.75C5.44 1.75 1.75 5.44 1.75 10S5.44 18.25 10 18.25 18.25 14.56 18.25 10 14.56 1.75 10 1.75zm0 1.5c3.728 0 6.82 2.56 7.668 6.007L5.257 17.668A7.48 7.48 0 0 1 2.25 10c0-4.273 3.477-7.75 7.75-7.75zm0 15.5a7.478 7.478 0 0 1-4.668-1.632L14.743 7.257A7.478 7.478 0 0 1 17.75 10c0 4.273-3.477 7.75-7.75 7.75z',
+    ],
+    has_children: false,
+    sub_routes: [],
+    show: true,
+  },
+  {
+    title: 'Export Financier',
+    name: AppRoute.EXPORT.name,
+    v1_object: ExportRoutesApi.default,
+    iconLucid: undefined,
+    icons: [
+      'M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z',
     ],
     has_children: false,
     sub_routes: [],

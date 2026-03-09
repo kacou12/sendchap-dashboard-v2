@@ -41,6 +41,9 @@ export const ROUTE_AVAILABILITY: Record<string, Region[]> = {
   'recent-in-pending-withdrawal-transactions': ['uemoa', 'cemac', 'europe'],
   'airtimes-transactions': ['uemoa', 'cemac', 'europe'],
 
+  // === Export (toutes régions) ===
+  export: ['uemoa', 'cemac', 'europe', 'canada'],
+
   // === Routes spécifiques UEMOA + CEMAC uniquement ===
   benefit: ['uemoa', 'cemac'],
   'benefit-current-month': ['uemoa', 'cemac'],
