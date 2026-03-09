@@ -12,42 +12,18 @@
 
     <!-- Stats -->
     <section class="grid grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
-      <div class="rounded-xl border border-neutral-200 bg-white p-4 space-y-2">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-lg bg-orange-100 flex items-center justify-center">
-            <Clock class="w-4 h-4 text-orange-500" />
-          </div>
-          <span class="text-sm text-muted-foreground">KYC en attente</span>
-        </div>
-        <p class="text-2xl font-bold text-neutral-900">{{ kycPendingCount }}</p>
-      </div>
-      <div class="rounded-xl border border-neutral-200 bg-white p-4 space-y-2">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-lg bg-red-100 flex items-center justify-center">
-            <AlertTriangle class="w-4 h-4 text-red-500" />
-          </div>
-          <span class="text-sm text-muted-foreground">Alertes critiques</span>
-        </div>
-        <p class="text-2xl font-bold text-neutral-900">{{ amlCriticalCount }}</p>
-      </div>
-      <div class="rounded-xl border border-neutral-200 bg-white p-4 space-y-2">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center">
-            <CheckCircle class="w-4 h-4 text-emerald-500" />
-          </div>
-          <span class="text-sm text-muted-foreground">KYC approuves (mois)</span>
-        </div>
-        <p class="text-2xl font-bold text-neutral-900">342</p>
-      </div>
-      <div class="rounded-xl border border-neutral-200 bg-white p-4 space-y-2">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-lg bg-violet-100 flex items-center justify-center">
-            <Shield class="w-4 h-4 text-violet-500" />
-          </div>
-          <span class="text-sm text-muted-foreground">Taux conformite</span>
-        </div>
-        <p class="text-2xl font-bold text-neutral-900">98.5%</p>
-      </div>
+      <UemoaStatsCard title="KYC en attente" :value="kycPendingCount" icon-bg-color="bg-orange-100" icon-color="text-orange-500">
+        <template #icon><Clock class="w-4 h-4 text-orange-500" /></template>
+      </UemoaStatsCard>
+      <UemoaStatsCard title="Alertes critiques" :value="amlCriticalCount" icon-bg-color="bg-red-100" icon-color="text-red-500">
+        <template #icon><AlertTriangle class="w-4 h-4 text-red-500" /></template>
+      </UemoaStatsCard>
+      <UemoaStatsCard title="KYC approuves (mois)" value="342" icon-bg-color="bg-emerald-100" icon-color="text-emerald-500">
+        <template #icon><CheckCircle class="w-4 h-4 text-emerald-500" /></template>
+      </UemoaStatsCard>
+      <UemoaStatsCard title="Taux conformite" value="98.5%" icon-bg-color="bg-violet-100" icon-color="text-violet-500">
+        <template #icon><Shield class="w-4 h-4 text-violet-500" /></template>
+      </UemoaStatsCard>
     </section>
 
     <!-- Tabs -->
@@ -207,6 +183,7 @@ import CommonDataTable from '@/shared/components/common/commonDataTable.vue'
 import CommonSelect from '@/shared/components/common/commonSelect.vue'
 import SearchBar from '@/shared/components/SearchBar.vue'
 import AmlDetailModal from '../components/modals/amlDetailModal.vue'
+import UemoaStatsCard from '@/shared/components/common/v2/uemoa/stats/uemoaStatsCard.vue'
 import { kycColumns } from '../components/tables/kycColumn'
 import { AML_SEVERITY_CONFIG } from '../services/conformity-type'
 import type { AmlAction, AmlSeverity, KycStatus } from '../services/conformity-type'
