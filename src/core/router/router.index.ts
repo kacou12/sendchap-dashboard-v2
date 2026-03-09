@@ -18,6 +18,7 @@ import { corridorsRecordRoutes } from '@/features/corridors/routes/corridors-rec
 import { aggregatorRatesRecordRoutes } from '@/features/aggregatorRates/routes/aggregator-rates-record.routes'
 import { horsUemoaRecordRoutes } from '@/features/horsUemoa/routes/hors-uemoa-record.routes'
 import { conformityRecordRoutes } from '@/features/conformity/routes/conformity-record.routes'
+import { exportRecordRoutes } from '@/features/export/routes/export-record.routes'
 // import { usersRoutes } from '@/features/users/routes'
 // import { transactionsRoutes } from '@/features/transactions/routes'
 // import { administrationRoutes } from '@/features/administration/routes'
@@ -71,6 +72,7 @@ const router = createRouter({
         ...aggregatorRatesRecordRoutes,
         ...horsUemoaRecordRoutes,
         ...conformityRecordRoutes,
+        ...exportRecordRoutes,
       ],
     },
   ],
