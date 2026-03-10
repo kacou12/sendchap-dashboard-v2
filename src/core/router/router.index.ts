@@ -21,6 +21,7 @@ import { conformityRecordRoutes } from '@/features/conformity/routes/conformity-
 import { exportRecordRoutes } from '@/features/export/routes/export-record.routes'
 import { overviewUemoaRecordRoutes } from '@/features/overviewUemoa/routes/overview-uemoa-record.routes'
 import { repartitionUemoaRecordRoutes } from '@/features/repartitionUemoa/routes/repartition-uemoa-record.routes'
+import { savingsAccountRecordRoutes } from '@/features/savingsAccount/routes/savings-account-record.routes'
 // import { usersRoutes } from '@/features/users/routes'
 // import { transactionsRoutes } from '@/features/transactions/routes'
 // import { administrationRoutes } from '@/features/administration/routes'
@@ -77,6 +78,7 @@ const router = createRouter({
         ...exportRecordRoutes,
         ...overviewUemoaRecordRoutes,
         ...repartitionUemoaRecordRoutes,
+        ...savingsAccountRecordRoutes,
       ],
     },
   ],

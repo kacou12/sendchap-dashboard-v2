@@ -13,6 +13,7 @@ import { conformityAppRoutes } from '@/features/conformity/routes/conformity-app
 import { exportAppRoutes } from '@/features/export/routes/export-app.routes'
 import { overviewUemoaAppRoutes } from '@/features/overviewUemoa/routes/overview-uemoa-app.routes'
 import { repartitionUemoaAppRoutes } from '@/features/repartitionUemoa/routes/repartition-uemoa-app.routes'
+import { savingsAccountAppRoutes } from '@/features/savingsAccount/routes/savings-account-app.routes'
 // import { AdminAlertsRouteApi } from '@/services/admin-alerts/admin-alerts-constants'
 // import { AdminRouteApi } from '@/services/admin/admin-constants'
 // import { BenefitRouteApi } from '@/services/benefit/benefit-constants'
@@ -83,4 +84,7 @@ export const AppRoute = {
 
   // Repartition UEMOA
   ...repartitionUemoaAppRoutes,
+
+  // Savings Account UEMOA
+  ...savingsAccountAppRoutes,
 } as const satisfies Record<string, RouteDetail>
