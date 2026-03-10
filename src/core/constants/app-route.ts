@@ -11,6 +11,7 @@ import { transactionsAppRoutes } from '@/features/transactions/routes/transactio
 import { usersManagementAppRoutes } from '@/features/usersManagement/routes/users-management-app.routes'
 import { conformityAppRoutes } from '@/features/conformity/routes/conformity-app.routes'
 import { exportAppRoutes } from '@/features/export/routes/export-app.routes'
+import { overviewUemoaAppRoutes } from '@/features/overviewUemoa/routes/overview-uemoa-app.routes'
 // import { AdminAlertsRouteApi } from '@/services/admin-alerts/admin-alerts-constants'
 // import { AdminRouteApi } from '@/services/admin/admin-constants'
 // import { BenefitRouteApi } from '@/services/benefit/benefit-constants'
@@ -75,4 +76,7 @@ export const AppRoute = {
 
   // Export
   ...exportAppRoutes,
+
+  // Overview UEMOA
+  ...overviewUemoaAppRoutes,
 } as const satisfies Record<string, RouteDetail>

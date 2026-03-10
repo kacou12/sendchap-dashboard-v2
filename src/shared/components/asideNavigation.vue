@@ -257,6 +257,7 @@ import { AggregatorRatesRouteApi } from '@/features/aggregatorRates/services/agg
 import { HorsUemoaRouteApi } from '@/features/horsUemoa/services/hors-uemoa-constants'
 import { ConformityRouteApi } from '@/features/conformity/services/conformity-constants'
 import { ExportRoutesApi } from '@/features/export/services/export-constants'
+import { OverviewUemoaRouteApi } from '@/features/overviewUemoa/services/overview-uemoa-constants'
 
 const { isSidebarExpanded, toggleSidebarExpanded } = inject(sidebarStateKey)!
 
@@ -445,6 +446,18 @@ const routeMainLines: ComputedRef<
     iconLucid: undefined,
     icons: [
       'M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z',
+    ],
+    has_children: false,
+    sub_routes: [],
+    show: true,
+  },
+  {
+    title: 'Vue d\'ensemble UEMOA',
+    name: AppRoute.OVERVIEW_UEMOA.name,
+    v1_object: OverviewUemoaRouteApi.default,
+    iconLucid: undefined,
+    icons: [
+      'M3 3h7v7H3V3zm0 11h7v7H3v-7zm11-11h7v7h-7V3zm0 11h7v7h-7v-7z',
     ],
     has_children: false,
     sub_routes: [],
