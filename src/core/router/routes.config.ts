@@ -46,6 +46,7 @@ export const ROUTE_AVAILABILITY: Record<string, Region[]> = {
 
   // === Overview UEMOA uniquement ===
   'overview-uemoa': ['uemoa'],
+  'repartition-uemoa': ['uemoa'],
 
   // === Routes spécifiques UEMOA + CEMAC uniquement ===
   benefit: ['uemoa', 'cemac'],

@@ -20,6 +20,7 @@ import { horsUemoaRecordRoutes } from '@/features/horsUemoa/routes/hors-uemoa-re
 import { conformityRecordRoutes } from '@/features/conformity/routes/conformity-record.routes'
 import { exportRecordRoutes } from '@/features/export/routes/export-record.routes'
 import { overviewUemoaRecordRoutes } from '@/features/overviewUemoa/routes/overview-uemoa-record.routes'
+import { repartitionUemoaRecordRoutes } from '@/features/repartitionUemoa/routes/repartition-uemoa-record.routes'
 // import { usersRoutes } from '@/features/users/routes'
 // import { transactionsRoutes } from '@/features/transactions/routes'
 // import { administrationRoutes } from '@/features/administration/routes'
@@ -75,6 +76,7 @@ const router = createRouter({
         ...conformityRecordRoutes,
         ...exportRecordRoutes,
         ...overviewUemoaRecordRoutes,
+        ...repartitionUemoaRecordRoutes,
       ],
     },
   ],

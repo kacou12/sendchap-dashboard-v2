@@ -258,6 +258,7 @@ import { HorsUemoaRouteApi } from '@/features/horsUemoa/services/hors-uemoa-cons
 import { ConformityRouteApi } from '@/features/conformity/services/conformity-constants'
 import { ExportRoutesApi } from '@/features/export/services/export-constants'
 import { OverviewUemoaRouteApi } from '@/features/overviewUemoa/services/overview-uemoa-constants'
+import { RepartitionUemoaRouteApi } from '@/features/repartitionUemoa/services/repartition-uemoa-constants'
 
 const { isSidebarExpanded, toggleSidebarExpanded } = inject(sidebarStateKey)!
 
@@ -458,6 +459,18 @@ const routeMainLines: ComputedRef<
     iconLucid: undefined,
     icons: [
       'M3 3h7v7H3V3zm0 11h7v7H3v-7zm11-11h7v7h-7V3zm0 11h7v7h-7v-7z',
+    ],
+    has_children: false,
+    sub_routes: [],
+    show: true,
+  },
+  {
+    title: 'Repartition UEMOA',
+    name: AppRoute.REPARTITION_UEMOA.name,
+    v1_object: RepartitionUemoaRouteApi.default,
+    iconLucid: undefined,
+    icons: [
+      'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z',
     ],
     has_children: false,
     sub_routes: [],
