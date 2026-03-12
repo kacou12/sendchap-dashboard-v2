@@ -261,6 +261,7 @@ import { OverviewUemoaRouteApi } from '@/features/overviewUemoa/services/overvie
 import { RepartitionUemoaRouteApi } from '@/features/repartitionUemoa/services/repartition-uemoa-constants'
 import { ReportsUemoaRouteApi } from '@/features/reportsUemoa/services/reports-uemoa-constants'
 import { WalletUemoaRouteApi } from '@/features/walletUemoa/services/wallet-uemoa-constants'
+import { NotificationsUemoaRouteApi } from '@/features/notificationsUemoa/services/notifications-uemoa-constants'
 
 const { isSidebarExpanded, toggleSidebarExpanded } = inject(sidebarStateKey)!
 
@@ -493,6 +494,18 @@ const routeMainLines: ComputedRef<
     iconLucid: undefined,
     icons: [
       'M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z',
+    ],
+    has_children: false,
+    sub_routes: [],
+    show: true,
+  },
+  {
+    title: 'Notifications',
+    name: AppRoute.NOTIFICATIONS_UEMOA.name,
+    v1_object: NotificationsUemoaRouteApi.default,
+    iconLucid: undefined,
+    icons: [
+      'M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z',
     ],
     has_children: false,
     sub_routes: [],
