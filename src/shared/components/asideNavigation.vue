@@ -1,7 +1,7 @@
 <template>
-  <main class="h-full flex flex-col overflow-y-auto">
+  <main class="h-screen flex flex-col overflow-y-auto">
     <!-- Menu principal -->
-    <section class="px-5 pb-4 pt-2">
+    <section class="px-5 pb-4 pt-2 h-[70%] overflow-y-scroll">
       <p
         class="text-xs font-medium text-neutral-30 mb-2.5 transition-all duration-300 ease-in-out"
         :class="isSidebarExpanded ? 'opacity-100 delay-500' : 'opacity-0'"
@@ -259,6 +259,7 @@ import { ConformityRouteApi } from '@/features/conformity/services/conformity-co
 import { ExportRoutesApi } from '@/features/export/services/export-constants'
 import { OverviewUemoaRouteApi } from '@/features/overviewUemoa/services/overview-uemoa-constants'
 import { RepartitionUemoaRouteApi } from '@/features/repartitionUemoa/services/repartition-uemoa-constants'
+import { ReportsUemoaRouteApi } from '@/features/reportsUemoa/services/reports-uemoa-constants'
 
 const { isSidebarExpanded, toggleSidebarExpanded } = inject(sidebarStateKey)!
 
@@ -445,21 +446,17 @@ const routeMainLines: ComputedRef<
     name: AppRoute.EXPORT.name,
     v1_object: ExportRoutesApi.default,
     iconLucid: undefined,
-    icons: [
-      'M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z',
-    ],
+    icons: ['M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z'],
     has_children: false,
     sub_routes: [],
     show: true,
   },
   {
-    title: 'Vue d\'ensemble UEMOA',
+    title: "Vue d'ensemble UEMOA",
     name: AppRoute.OVERVIEW_UEMOA.name,
     v1_object: OverviewUemoaRouteApi.default,
     iconLucid: undefined,
-    icons: [
-      'M3 3h7v7H3V3zm0 11h7v7H3v-7zm11-11h7v7h-7V3zm0 11h7v7h-7v-7z',
-    ],
+    icons: ['M3 3h7v7H3V3zm0 11h7v7H3v-7zm11-11h7v7h-7V3zm0 11h7v7h-7v-7z'],
     has_children: false,
     sub_routes: [],
     show: true,
@@ -471,6 +468,18 @@ const routeMainLines: ComputedRef<
     iconLucid: undefined,
     icons: [
       'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z',
+    ],
+    has_children: false,
+    sub_routes: [],
+    show: true,
+  },
+  {
+    title: 'Rapports et Analyses',
+    name: AppRoute.REPORTS_UEMOA.name,
+    v1_object: ReportsUemoaRouteApi.default,
+    iconLucid: undefined,
+    icons: [
+      'M9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4zm2.5 2.25h-15v-15h15v15zm0-17.25h-15c-1.38 0-2.5 1.12-2.5 2.5v15c0 1.38 1.12 2.5 2.5 2.5h15c1.38 0 2.5-1.12 2.5-2.5v-15c0-1.38-1.12-2.5-2.5-2.5z',
     ],
     has_children: false,
     sub_routes: [],
