@@ -260,6 +260,7 @@ import { ExportRoutesApi } from '@/features/export/services/export-constants'
 import { OverviewUemoaRouteApi } from '@/features/overviewUemoa/services/overview-uemoa-constants'
 import { RepartitionUemoaRouteApi } from '@/features/repartitionUemoa/services/repartition-uemoa-constants'
 import { ReportsUemoaRouteApi } from '@/features/reportsUemoa/services/reports-uemoa-constants'
+import { WalletUemoaRouteApi } from '@/features/walletUemoa/services/wallet-uemoa-constants'
 
 const { isSidebarExpanded, toggleSidebarExpanded } = inject(sidebarStateKey)!
 
@@ -480,6 +481,18 @@ const routeMainLines: ComputedRef<
     iconLucid: undefined,
     icons: [
       'M9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4zm2.5 2.25h-15v-15h15v15zm0-17.25h-15c-1.38 0-2.5 1.12-2.5 2.5v15c0 1.38 1.12 2.5 2.5 2.5h15c1.38 0 2.5-1.12 2.5-2.5v-15c0-1.38-1.12-2.5-2.5-2.5z',
+    ],
+    has_children: false,
+    sub_routes: [],
+    show: true,
+  },
+  {
+    title: 'Portefeuilles',
+    name: AppRoute.WALLET_UEMOA.name,
+    v1_object: WalletUemoaRouteApi.default,
+    iconLucid: undefined,
+    icons: [
+      'M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z',
     ],
     has_children: false,
     sub_routes: [],
