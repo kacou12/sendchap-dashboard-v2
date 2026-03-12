@@ -1,5 +1,5 @@
 <template>
-  <CommonModal :is-height-full="true">
+  <CommonModal v-model:open="open" :is-height-full="true">
     <template #trigger>
       <slot name="trigger" />
     </template>
@@ -102,6 +102,7 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import { ArrowDownLeftIcon, ArrowUpRightIcon, Globe } from 'lucide-vue-next'
 import CommonModal from '@/shared/components/common/commonModal.vue'
 import type { RepartitionUemoaOperatorSummary } from '../services/repartition-uemoa-type'
@@ -109,6 +110,8 @@ import type { RepartitionUemoaOperatorSummary } from '../services/repartition-ue
 defineProps<{
   operator: RepartitionUemoaOperatorSummary
 }>()
+
+const open = ref(false)
 
 function formatAmount(amount: number): string {
   if (amount >= 1_000_000_000) {
