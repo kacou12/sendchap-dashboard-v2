@@ -24,6 +24,7 @@ import { repartitionUemoaRecordRoutes } from '@/features/repartitionUemoa/routes
 import { savingsAccountRecordRoutes } from '@/features/savingsAccount/routes/savings-account-record.routes'
 import { reportsUemoaRecordRoutes } from '@/features/reportsUemoa/routes/reports-uemoa-record.routes'
 import { walletUemoaRecordRoutes } from '@/features/walletUemoa/routes/wallet-uemoa-record.routes'
+import { notificationsUemoaRecordRoutes } from '@/features/notificationsUemoa/routes/notifications-uemoa-record.routes'
 // import { usersRoutes } from '@/features/users/routes'
 // import { transactionsRoutes } from '@/features/transactions/routes'
 // import { administrationRoutes } from '@/features/administration/routes'
@@ -83,6 +84,7 @@ const router = createRouter({
         ...savingsAccountRecordRoutes,
         ...reportsUemoaRecordRoutes,
         ...walletUemoaRecordRoutes,
+        ...notificationsUemoaRecordRoutes,
       ],
     },
   ],
