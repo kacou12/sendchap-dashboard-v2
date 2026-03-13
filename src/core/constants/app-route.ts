@@ -17,6 +17,7 @@ import { savingsAccountAppRoutes } from '@/features/savingsAccount/routes/saving
 import { reportsUemoaAppRoutes } from '@/features/reportsUemoa/routes/reports-uemoa-app.routes'
 import { walletUemoaAppRoutes } from '@/features/walletUemoa/routes/wallet-uemoa-app.routes'
 import { notificationsUemoaAppRoutes } from '@/features/notificationsUemoa/routes/notifications-uemoa-app.routes'
+import { settingsUemoaAppRoutes } from '@/features/settingsUemoa/routes/settings-uemoa-app.routes'
 // import { AdminAlertsRouteApi } from '@/services/admin-alerts/admin-alerts-constants'
 // import { AdminRouteApi } from '@/services/admin/admin-constants'
 // import { BenefitRouteApi } from '@/services/benefit/benefit-constants'
@@ -99,4 +100,7 @@ export const AppRoute = {
 
   // Notifications UEMOA
   ...notificationsUemoaAppRoutes,
+
+  // Settings UEMOA
+  ...settingsUemoaAppRoutes,
 } as const satisfies Record<string, RouteDetail>
