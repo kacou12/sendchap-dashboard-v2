@@ -1,103 +1,387 @@
 <template>
-  <CommonModal backgroud-color="bg-white" v-model:open="open" :showDivider="false">
+  <CommonModal v-model:open="open" background-color="bg-white">
     <template #trigger>
-      <CommonButton
-        type="default"
-        @action="console.log('wapiti')"
-        title="Ajouter un pays"
-      ></CommonButton>
+      <slot />
     </template>
 
     <template #title>
-      <span>Nouveau pays</span>
-    </template>
-    <template #content>
-      <div class="space-y-3">
-        <!-- First section  -->
-        <section class="space-y-2">
-          <p class="text-sm text-neutral-20"></p>
-          <Input
-            type="title"
-            id="title"
-            placeholder="nom du pays"
-            v-model="countryState.name"
-            class=""
-            required
-          />
-        </section>
-
-        <section class="space-y-2">
-          <p class="text-sm text-neutral-20">code du pays</p>
-          <Input v-model="countryState.code" placeholder="225" />
-        </section>
-        <section class="space-y-2">
-          <p class="text-sm text-neutral-20">iso code du pays</p>
-          <Input v-model="countryState.iso_code" placeholder="CI" />
-        </section>
-        <section class="space-y-2">
-          <p class="text-sm text-neutral-20">Longueur du number de téléphone</p>
-          <Input v-model.number="countryState.phonenumber_length" placeholder="10" />
-        </section>
+      <div class="flex items-center gap-2">
+        <Plus class="w-4 h-4 text-primary" />
+        <span>Ajouter un pays</span>
       </div>
+    </template>
+
+    <template #content>
+      <section>
+        <div class="pb-4 space-y-4">
+          <section>
+            <p class="text-sm font-normal text-muted-foreground mt-0.5">
+              Renseignez les informations du nouveau pays
+            </p>
+          </section>
+
+          <!-- Nom + Code ISO -->
+          <section class="grid grid-cols-2 gap-3">
+            <div class="space-y-1.5">
+              <label class="text-sm font-medium">Nom du pays <span class="text-red-500">*</span></label>
+              <input
+                v-model="form.name"
+                type="text"
+                placeholder="ex: Sénégal"
+                class="w-full h-10 px-3 rounded-lg border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+              />
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-sm font-medium">Code ISO <span class="text-red-500">*</span></label>
+              <input
+                v-model="form.iso_code"
+                type="text"
+                placeholder="ex: SN"
+                maxlength="2"
+                class="w-full h-10 px-3 rounded-lg border border-neutral-200 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-primary/30"
+              />
+            </div>
+          </section>
+
+          <!-- Région -->
+          <section class="space-y-1.5">
+            <label class="text-sm font-medium">Région <span class="text-red-500">*</span></label>
+            <CommonSelect
+              v-model="form.region"
+              title="Sélectionner une région"
+              :elements="regionSelectOptions"
+              defaultWidth="w-full"
+            />
+          </section>
+
+          <!-- Devise + Indicatif -->
+          <section class="grid grid-cols-2 gap-3">
+            <div class="space-y-1.5">
+              <label class="text-sm font-medium">Devise</label>
+              <CommonSelect
+                v-model="form.devise"
+                title="Devise"
+                :elements="deviseSelectOptions"
+                defaultWidth="w-full"
+              />
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-sm font-medium">Indicatif tél. <span class="text-red-500">*</span></label>
+              <input
+                v-model="form.code"
+                type="text"
+                placeholder="ex: 221"
+                class="w-full h-10 px-3 rounded-lg border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+              />
+            </div>
+          </section>
+
+          <!-- Nombre de chiffres -->
+          <section class="space-y-1.5">
+            <label class="text-sm font-medium">Nombre de chiffres téléphone <span class="text-red-500">*</span></label>
+            <CommonSelect
+              v-model="phonenumberLengthStr"
+              title="Nombre de chiffres"
+              :elements="phonenumberOptions"
+              defaultWidth="w-full"
+            />
+          </section>
+
+          <!-- Opérateurs -->
+          <section class="space-y-2">
+            <label class="text-sm font-medium">Opérateurs Mobile Money</label>
+            <div class="grid grid-cols-2 gap-2 h-37.5 overflow-y-scroll">
+              <!-- Opérateurs catalogue -->
+              <label
+                v-for="op in UEMOA_OPERATORS_CATALOG"
+                :key="op.id"
+                class="flex items-center gap-2 p-3 rounded-lg border cursor-pointer transition-colors"
+                :class="
+                  selectedOperatorIds.includes(op.id)
+                    ? 'border-primary bg-primary/5'
+                    : 'border-neutral-200 hover:bg-neutral-90'
+                "
+              >
+                <input
+                  type="checkbox"
+                  :value="op.id"
+                  v-model="selectedOperatorIds"
+                  class="accent-primary"
+                />
+                <img
+                  v-if="op.logo"
+                  :src="op.logo"
+                  :alt="op.name"
+                  class="w-5 h-5 rounded-full object-cover"
+                  @error="($event.target as HTMLImageElement).style.display = 'none'"
+                />
+                <span class="text-sm font-medium">{{ op.name }}</span>
+              </label>
+
+              <!-- Opérateurs locaux -->
+              <template v-for="op in localOperators" :key="op.id">
+                <div
+                  v-if="editingOperatorId === op.id"
+                  class="col-span-2 flex gap-2 p-3 rounded-lg border border-primary bg-primary/5"
+                >
+                  <input
+                    v-model="operatorForm.name"
+                    type="text"
+                    placeholder="Nom de l'opérateur"
+                    class="flex-1 h-8 px-2 rounded border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  />
+                  <input
+                    v-model="operatorForm.imageUrl"
+                    type="text"
+                    placeholder="URL de l'image"
+                    class="flex-1 h-8 px-2 rounded border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  />
+                  <button
+                    type="button"
+                    @click="saveEditOperator(op.id)"
+                    class="h-8 px-2 rounded bg-primary text-white text-sm hover:bg-primary/90"
+                  >
+                    <Check class="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    @click="editingOperatorId = null"
+                    class="h-8 px-2 rounded border border-neutral-200 text-sm hover:bg-neutral-50"
+                  >
+                    <X class="w-4 h-4" />
+                  </button>
+                </div>
+
+                <label
+                  v-else
+                  class="flex items-center gap-2 p-3 rounded-lg border cursor-pointer transition-colors"
+                  :class="
+                    selectedOperatorIds.includes(op.id)
+                      ? 'border-primary bg-primary/5'
+                      : 'border-neutral-200 hover:bg-neutral-90'
+                  "
+                >
+                  <input
+                    type="checkbox"
+                    :value="op.id"
+                    v-model="selectedOperatorIds"
+                    class="accent-primary"
+                  />
+                  <img
+                    v-if="op.logo"
+                    :src="op.logo"
+                    :alt="op.name"
+                    class="w-5 h-5 rounded-full object-cover"
+                    @error="($event.target as HTMLImageElement).style.display = 'none'"
+                  />
+                  <span class="text-sm font-medium flex-1">{{ op.name }}</span>
+                  <div class="flex gap-1 ml-auto" @click.prevent.stop>
+                    <button
+                      type="button"
+                      @click.stop="startEditOperator(op)"
+                      class="p-1 rounded hover:bg-neutral-100 text-neutral-400 hover:text-primary"
+                    >
+                      <Pencil class="w-3 h-3" />
+                    </button>
+                    <button
+                      type="button"
+                      @click.stop="removeLocalOperator(op.id)"
+                      class="p-1 rounded hover:bg-neutral-100 text-neutral-400 hover:text-red-500"
+                    >
+                      <Trash2 class="w-3 h-3" />
+                    </button>
+                  </div>
+                </label>
+              </template>
+            </div>
+
+            <!-- Formulaire ajout opérateur -->
+            <section
+              v-if="showAddOperator"
+              class="flex gap-2 p-3 rounded-lg border border-dashed border-primary/50 bg-primary/5"
+            >
+              <input
+                v-model="operatorForm.name"
+                type="text"
+                placeholder="Nom de l'opérateur"
+                class="flex-1 h-8 px-2 rounded border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+              />
+              <input
+                v-model="operatorForm.imageUrl"
+                type="text"
+                placeholder="URL de l'image"
+                class="flex-1 h-8 px-2 rounded border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+              />
+              <button
+                type="button"
+                @click="addLocalOperator"
+                class="h-8 px-2 rounded bg-primary text-white text-sm hover:bg-primary/90"
+              >
+                <Check class="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                @click="cancelAddOperator"
+                class="h-8 px-2 rounded border border-neutral-200 text-sm hover:bg-neutral-50"
+              >
+                <X class="w-4 h-4" />
+              </button>
+            </section>
+
+            <button
+              v-else
+              type="button"
+              @click="showAddOperator = true"
+              class="flex items-center gap-1.5 text-sm text-primary hover:underline"
+            >
+              <Plus class="w-3.5 h-3.5" />
+              Ajouter un opérateur
+            </button>
+          </section>
+        </div>
+      </section>
     </template>
 
     <template #footer>
-      <div class="flex gap-2 px-6 py-5 w-full">
-        <Button
-          class="flex-1 text-sm rounded-lg font-medium"
-          variant="outline"
-          @click="open = false"
-        >
-          Annuler
-        </Button>
-        <Button
-          @click.once="createCountryHandler"
-          class="flex-1 text-sm rounded-lg bg-primary font-normal"
-          variant="default"
-        >
-          Créer maintenant
-        </Button>
-      </div>
+      <section>
+        <div class="flex gap-2 py-4">
+          <Button variant="outline" class="flex-1 rounded-lg" @click="open = false">
+            Annuler
+          </Button>
+          <Button
+            class="flex-1 rounded-lg bg-primary gap-2"
+            :disabled="isPending"
+            @click="handleSubmit"
+          >
+            <Plus class="w-4 h-4" />
+            {{ isPending ? 'Enregistrement...' : 'Ajouter le pays' }}
+          </Button>
+        </div>
+      </section>
     </template>
   </CommonModal>
 </template>
+
 <script setup lang="ts">
-import CommonButton from '@/shared/components/buttons/commonButton.vue'
-import CommonModal from '@/shared/components/common/commonModal.vue'
-import { Button } from '@/shared/components/ui/button'
-import Input from '@/shared/components/ui/input/Input.vue'
-import { useCreateCountryMutation } from '@/features/countries/composables/useCountryQueries'
-import { useCountryStore } from '@/features/countries/stores/useCountryStore'
-import type { CountryRequest } from '@/features/countries/services/countries-type'
-import { storeToRefs } from 'pinia'
-import { ref } from 'vue'
+import { ref, reactive, watch, computed } from 'vue'
+import { Plus, Pencil, Trash2, Check, X } from 'lucide-vue-next'
 import { useToast } from 'vue-toastification'
+import { Button } from '@/shared/components/ui/button'
+import CommonModal from '@/shared/components/common/commonModal.vue'
+import CommonSelect from '@/shared/components/common/commonSelect.vue'
+import { UEMOA_OPERATORS_CATALOG } from '@/features/countriesUemoa/mocks/countries-uemoa.mock'
+import { REGIONS_CONFIG } from '@/core/config/region/regions.config'
+import { useCreateCountryMutation } from '@/features/countries/composables/useCountryQueries'
 
 const open = ref(false)
 const toast = useToast()
-const { currentCountry } = storeToRefs(useCountryStore())
 
-const { mutateAsync: createCountry } = useCreateCountryMutation()
+const regionSelectOptions = REGIONS_CONFIG.map((r) => ({ value: r.value, name: r.label }))
 
-const countryState = ref<CountryRequest>({
-  code: '',
-  iso_code: '',
+const deviseSelectOptions = [
+  { value: 'XOF', name: 'XOF - Franc CFA' },
+  { value: 'XAF', name: 'XAF - Franc CFA CEMAC' },
+  { value: 'EUR', name: 'EUR - Euro' },
+  { value: 'CAD', name: 'CAD - Dollar canadien' },
+]
+
+const phonenumberOptions = [7, 8, 9, 10].map((n) => ({ value: String(n), name: `${n} chiffres` }))
+
+const initialForm = () => ({
   name: '',
-  phonenumber_length: 0,
+  iso_code: '',
+  code: '',
+  devise: 'XOF',
+  region: '',
+  phonenumber_length: 8,
 })
 
-const createCountryHandler = async () => {
-  const payload = { ...countryState.value }
-  // payload.country_id = currentCountry.value!.id;
+const form = reactive(initialForm())
+const selectedOperatorIds = ref<string[]>([])
 
-  await createCountry(payload)
-  countryState.value = {
-    code: '',
-    iso_code: '',
-    name: '',
-    phonenumber_length: 0,
+const phonenumberLengthStr = computed({
+  get: () => String(form.phonenumber_length),
+  set: (v: string) => { form.phonenumber_length = Number(v) },
+})
+
+// Opérateurs locaux
+type LocalOperator = { id: string; name: string; logo: string }
+const localOperators = ref<LocalOperator[]>([])
+const showAddOperator = ref(false)
+const editingOperatorId = ref<string | null>(null)
+const operatorForm = reactive({ name: '', imageUrl: '' })
+
+function addLocalOperator() {
+  if (!operatorForm.name.trim()) return
+  const newOp: LocalOperator = {
+    id: `local-${Date.now()}`,
+    name: operatorForm.name.trim(),
+    logo: operatorForm.imageUrl.trim(),
   }
-  open.value = false
-  toast.success('Le pays a bien été ajouté')
+  localOperators.value.push(newOp)
+  selectedOperatorIds.value.push(newOp.id)
+  operatorForm.name = ''
+  operatorForm.imageUrl = ''
+  showAddOperator.value = false
+}
+
+function removeLocalOperator(id: string) {
+  localOperators.value = localOperators.value.filter((op) => op.id !== id)
+  selectedOperatorIds.value = selectedOperatorIds.value.filter((opId) => opId !== id)
+}
+
+function startEditOperator(op: LocalOperator) {
+  editingOperatorId.value = op.id
+  operatorForm.name = op.name
+  operatorForm.imageUrl = op.logo
+}
+
+function saveEditOperator(id: string) {
+  const op = localOperators.value.find((o) => o.id === id)
+  if (op) {
+    op.name = operatorForm.name.trim()
+    op.logo = operatorForm.imageUrl.trim()
+  }
+  editingOperatorId.value = null
+  operatorForm.name = ''
+  operatorForm.imageUrl = ''
+}
+
+function cancelAddOperator() {
+  showAddOperator.value = false
+  operatorForm.name = ''
+  operatorForm.imageUrl = ''
+}
+
+watch(open, (val) => {
+  if (val) {
+    Object.assign(form, initialForm())
+    selectedOperatorIds.value = []
+    localOperators.value = []
+    showAddOperator.value = false
+    editingOperatorId.value = null
+    operatorForm.name = ''
+    operatorForm.imageUrl = ''
+  }
+})
+
+const { mutateAsync: createCountry, isPending } = useCreateCountryMutation()
+
+async function handleSubmit() {
+  try {
+    await createCountry({
+      name: form.name,
+      iso_code: form.iso_code.toUpperCase(),
+      code: form.code,
+      devise: form.devise,
+      region: form.region,
+      phonenumber_length: form.phonenumber_length,
+      operator_ids: selectedOperatorIds.value,
+    })
+    toast.success('Le pays a bien été ajouté')
+    open.value = false
+  } catch {
+    // Http gère déjà le toast d'erreur
+  }
 }
 </script>

@@ -5,8 +5,10 @@ import ForgetPasswordView from '../views/ForgetPasswordView.vue'
 import VerifyEmailView from '../views/ForgetPassword/VerifyEmailView.vue'
 import DefinePasswordView from '../views/ForgetPassword/DefinePasswordView.vue'
 import SuccessResetPasswordView from '../views/ForgetPassword/SuccessResetPasswordView.vue'
-import RegionSelectionView from '../views/RegionSelectionView.vue'
+// import RegionSelectionView from '../views/RegionSelectionView.vue'
 import { authAppRoutes } from './auth-app.routes'
+import RegionsLayout from '@/shared/layouts/RegionsLayout.vue'
+import CountriesView from '@/features/countries/views/CountriesView.vue'
 
 export const authRecordRoutes: RouteRecordRaw[] = [
   {
@@ -41,8 +43,16 @@ export const authRecordRoutes: RouteRecordRaw[] = [
   },
   {
     path: authAppRoutes.REGION_SELECTION.path,
-    name: authAppRoutes.REGION_SELECTION.name,
-    component: RegionSelectionView,
+    component: RegionsLayout,
     meta: { requiresAuth: true },
+    children: [
+      {
+        path: '',
+        name: authAppRoutes.REGION_SELECTION.name,
+        // component: RegionSelectionView,
+        component: CountriesView,
+        meta: { requiresAuth: true },
+      },
+    ],
   },
 ]

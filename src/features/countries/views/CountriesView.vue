@@ -1,75 +1,75 @@
 <template>
-  <div class="px-4 bg-white">
-    <header class="flex justify-between items-center">
-      <div class="mb-6 space-y-1">
-        <h1 class="text-md xl:text-xl font-bold font-merriweathersans leading-6 text-black">
-          Pays
-        </h1>
-        <p class="text-neutral-30 text-sm font-normal">Gestion des pays</p>
-      </div>
-
-      <div>
-        <!-- <notification-icon></notification-icon> -->
-      </div>
-    </header>
-
-    <div class="h-[1px] bg-neutral-70 my-5"></div>
-
-    <section class="flex flex-col sm:flex-row justify-between mb-4">
-      <SearchBar
-        :is-loading="isFetching && filters.q !== undefined"
-        v-model="filters.q"
-        class="w-full sm:w-[28%] sm:my-0 my-5"
-      ></SearchBar>
-      <div>
-        <AddCountryModal></AddCountryModal>
-      </div>
+  <div class="px-4 py-8 space-y-6 min-h-screen">
+    <!-- Top bar -->
+    <section class="flex justify-center">
+      <span
+        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-neutral-200 text-xs text-muted-foreground bg-white"
+      >
+        <Settings class="w-3.5 h-3.5" /> Acces Administrateur
+      </span>
     </section>
 
-    <!-- providers table -->
-    <CommonDataTable
-      :default-page="filters.page"
-      :dynamic-width-columns="false"
-      :total="countriesData?.total ?? 0"
-      :columns="countriesColumn"
-      :data="countriesData?.items ?? []"
-      @prev-page="prevPage"
-      @next-page="nextPage"
-      @go-to-page="goToPage"
+    <!-- Page title -->
+    <section class="text-center">
+      <h1 class="text-2xl md:text-3xl font-bold font-merriweathersans">
+        Selectionnez votre region d'operation
+      </h1>
+    </section>
+
+    <!-- Tabs -->
+    <CommonTabs
+      v-model:activeTab="activeTab"
+      :tabs="tabsDef"
+      :fullWidth="false"
+      align="center"
+      mode="full-color"
     >
-    </CommonDataTable>
+      <template #icon-regions>
+        <Globe class="w-4 h-4" />
+      </template>
+      <template #icon-manage>
+        <Settings class="w-4 h-4" />
+      </template>
+
+      <template #regions>
+        <CountriesRegionsTab @select-region="selectRegion" />
+      </template>
+
+      <template #manage>
+        <CountriesManageTab />
+      </template>
+    </CommonTabs>
+    <!-- <div class="h-[900px] w-full"></div> -->
   </div>
 </template>
 
 <script setup lang="ts">
-import AddCountryModal from '@/features/countries/components/addCountryModal.vue'
-import { countriesColumn } from '@/features/countries/components/tables/countriesColumn'
-import CommonDataTable from '@/shared/components/common/commonDataTable.vue'
+import { ref } from 'vue'
+import { Globe, Settings } from 'lucide-vue-next'
+import CommonTabs from '@/shared/components/common/commonTabs.vue'
+import CountriesRegionsTab from '../components/CountriesRegionsTab.vue'
+import CountriesManageTab from '../components/CountriesManageTab.vue'
+import type { Tab } from '@/core/interfaces/global.interface'
+import type { Region } from '@/core/config/region/region.types'
+import { useScopeStore } from '@/shared/composables/useScope'
+import { useRouter } from 'vue-router'
+import { AppRoute } from '@/core/constants/app-route'
 
-import { useCountryFiltersQuery } from '@/features/countries/composables/useCountryQueries'
+const router = useRouter()
+const { setScope } = useScopeStore()
 
-import { useLoaderStore } from '@/shared/stores/useLoaderStore'
-import { useRoute } from 'vue-router'
-import SearchBar from '@/shared/components/SearchBar.vue'
+const tabsDef: Tab[] = [
+  { id: 'regions', label: 'Regions' },
+  { id: 'manage', label: 'Gerer les pays' },
+]
 
-const { data: countriesData, isFetched, filters, isFetching } = useCountryFiltersQuery()
-const { startLoadingSkeleton } = useLoaderStore()
+const activeTab = ref<string>('regions')
 
-const route = useRoute()
-
-const nextPage = async () => {
-  filters.page = filters.page + 1
-  startLoadingSkeleton()
-}
-const goToPage = async (page: number) => {
-  filters.page = page
-  startLoadingSkeleton()
-}
-
-const prevPage = async () => {
-  filters.page = filters.page - 1
-  startLoadingSkeleton()
+function selectRegion(_region: Region) {
+  setScope(_region)
+  router.push({
+    name: AppRoute.DASHBOARD.name,
+    params: { scope: _region },
+  })
 }
 </script>
-
-<style scoped></style>
