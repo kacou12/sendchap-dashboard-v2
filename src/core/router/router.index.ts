@@ -53,6 +53,7 @@ const router = createRouter({
     // Redirection racine vers la sélection de région
     {
       path: '/',
+
       redirect: () => ({
         name: AppRoute.REGION_SELECTION.name,
       }),

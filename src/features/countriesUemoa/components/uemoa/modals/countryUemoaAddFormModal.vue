@@ -52,7 +52,7 @@
           </section>
 
           <!-- Capitale -->
-          <section class="space-y-1.5">
+          <!-- <section class="space-y-1.5">
             <label class="text-sm font-medium">Capitale</label>
             <input
               v-model="form.capitale"
@@ -60,7 +60,7 @@
               placeholder="ex: Dakar"
               class="w-full h-10 px-3 rounded-lg border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
             />
-          </section>
+          </section> -->
 
           <!-- Devise + Indicatif -->
           <section class="grid grid-cols-2 gap-3">
