@@ -5,15 +5,17 @@
     <Select v-model="currentSelected">
       <!-- <SelectTrigger class="min-w-[120px] max-w-[350px]  "> -->
       <SelectTrigger
-        class="space-x-1 bg-white"
+        class="space-x-1"
         :class="[
           `${borderColor}`,
           open ? 'ring-4 ring-primary-70 transition-all duration-300' : '',
           `${defaultWidth}`,
         ]"
       >
-        <slot name="icon"></slot>
-        <SelectValue :placeholder="title" class="text-[#525866]"> </SelectValue>
+        <div class="flex items-center space-x-2">
+          <slot name="icon"></slot>
+          <SelectValue :placeholder="title" class="text-[#525866]"> </SelectValue>
+        </div>
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
@@ -21,7 +23,7 @@
             <div class="py-1 flex items-center gap-2">
               <span class="text-neutral-30">
                 <!-- <img :src="`https://flagcdn.com/16x12/${element.value.toLowerCase()}.png`" alt=""> -->
-                <img class="w-5 h-5 rounded-sm" :src="element.country_image_url" alt="" />
+                <img class="w-5 h-4" :src="element.country_image_url" alt="" />
               </span>
               <span class="text-sm font-medium"> {{ element.name }} </span>
             </div>

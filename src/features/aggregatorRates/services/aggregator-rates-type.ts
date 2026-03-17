@@ -5,6 +5,7 @@ export interface RateOperator {
   name: string
   color: string
   logo?: string
+  country_code?: string
   collect_percent: number
   collect_fixed: number
   transfer_percent: number

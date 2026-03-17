@@ -21,27 +21,47 @@
         <!-- Aggregator name -->
         <p class="text-sm text-muted-foreground font-medium">{{ aggregator.name }}</p>
 
+        <!-- Country selector -->
+        <section class="space-y-1.5">
+          <label class="text-sm font-medium">
+            Selectionner un pays <span class="text-red-500">*</span>
+          </label>
+          <CustomCountrySelect
+            v-model="selectedCountryCode"
+            title="Choisir un pays"
+            default-width="w-full"
+            :elements="countryElements"
+          >
+            <template #icon>
+              <img
+                v-if="selectedCountryCode"
+                class="w-5 h-4 shrink-0"
+                :src="`https://flagcdn.com/16x12/${selectedCountryCode.toLowerCase()}.png`"
+                alt=""
+              />
+            </template>
+          </CustomCountrySelect>
+        </section>
+
         <!-- Operator selector -->
         <section class="space-y-1.5">
           <label class="text-sm font-medium">
             Selectionner un operateur <span class="text-red-500">*</span>
           </label>
-          <div class="relative">
-            <select
-              v-model="selectedOperatorId"
-              class="w-full h-10 pl-9 pr-3 rounded-lg border border-neutral-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/30 appearance-none"
-            >
-              <option v-for="op in aggregator.operators" :key="op.id" :value="op.id">
-                {{ op.name }}
-              </option>
-            </select>
-            <!-- Operator color dot -->
-            <span
-              v-if="selectedOperator"
-              class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full shrink-0"
-              :style="{ backgroundColor: selectedOperator.color }"
-            />
-          </div>
+          <CommonSelect
+            v-model="selectedOperatorId"
+            title="Choisir un operateur"
+            default-width="w-full"
+            :elements="operatorElements"
+          >
+            <template #icon>
+              <span
+                v-if="selectedOperator"
+                class="w-3.5 h-3.5 rounded-full shrink-0"
+                :style="{ backgroundColor: selectedOperator.color }"
+              />
+            </template>
+          </CommonSelect>
           <p class="text-xs text-muted-foreground">
             Selectionnez l'operateur dont vous souhaitez modifier les frais via
             {{ aggregator.name }}
@@ -178,14 +198,56 @@
 import { computed, reactive, ref, watch } from 'vue'
 import { Pencil, Save, Percent } from 'lucide-vue-next'
 import CommonModal from '@/shared/components/common/commonModal.vue'
+import CommonSelect from '@/shared/components/common/commonSelect.vue'
+import CustomCountrySelect from '@/shared/components/common/customCountrySelect.vue'
 import { Button } from '@/shared/components/ui/button'
 import { useUpdateAggregatorOperatorRateMutation } from '../../../composables/useAggregatorRatesQueries'
 import type { AggregatorRate } from '../../../services/aggregator-rates-type'
 
+const COUNTRY_NAMES: Record<string, string> = {
+  SN: 'Sénégal',
+  CI: "Côte d'Ivoire",
+  ML: 'Mali',
+  BF: 'Burkina Faso',
+  NE: 'Niger',
+  TG: 'Togo',
+  BJ: 'Bénin',
+  GW: 'Guinée-Bissau',
+}
+
 const props = defineProps<{ aggregator: AggregatorRate }>()
 
 const open = ref(false)
-const selectedOperatorId = ref(props.aggregator.operators[0]?.id ?? '')
+
+// Unique countries from operators
+const countryElements = computed(() => {
+  const seen = new Set<string>()
+  return props.aggregator.operators
+    .filter((op) => op.country_code && !seen.has(op.country_code) && seen.add(op.country_code))
+    .map((op) => ({
+      name: COUNTRY_NAMES[op.country_code!] ?? op.country_code!,
+      value: op.country_code!,
+      country_image_url: `https://flagcdn.com/16x12/${op.country_code!.toLowerCase()}.png`,
+    }))
+})
+
+const selectedCountryCode = ref(countryElements.value[0]?.value ?? '')
+
+// Operators filtered by selected country
+const filteredOperators = computed(() =>
+  props.aggregator.operators.filter((op) => op.country_code === selectedCountryCode.value),
+)
+
+const operatorElements = computed(() =>
+  filteredOperators.value.map((op) => ({ name: op.name, value: op.id })),
+)
+
+const selectedOperatorId = ref(filteredOperators.value[0]?.id ?? '')
+
+// Reset operator when country changes
+watch(selectedCountryCode, () => {
+  selectedOperatorId.value = filteredOperators.value[0]?.id ?? ''
+})
 
 const selectedOperator = computed(
   () => props.aggregator.operators.find((op) => op.id === selectedOperatorId.value) ?? null,

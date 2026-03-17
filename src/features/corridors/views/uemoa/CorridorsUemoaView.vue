@@ -9,13 +9,11 @@
         </p>
       </div>
 
-      <!-- Country filter (local tab) / Zone filter (external tab) -->
       <div class="mt-3 md:mt-0">
         <commonSelect
-          v-if="activeTab === 'local'"
-          v-model="countryFilter"
+          v-model="uemoaCountryFilter"
           title="Tous les pays UEMOA"
-          :elements="countryFilterOptions"
+          :elements="uemoaCountryFilterOptions"
           defaultWidth="w-fit"
           borderColor="border-neutral-60"
         >
@@ -23,15 +21,6 @@
             <Globe class="w-4 h-4 text-muted-foreground" />
           </template>
         </commonSelect>
-
-        <commonSelect
-          v-else-if="activeTab === 'external'"
-          v-model="zoneFilter"
-          title="Toutes les zones"
-          :elements="zoneFilterOptions"
-          defaultWidth="w-fit"
-          borderColor="border-neutral-60"
-        />
       </div>
     </header>
 
@@ -99,9 +88,9 @@
           </div>
           <CommonDataTable
             :columns="uemoaCorridorColumn"
-            :data="uemoaData ?? []"
+            :data="filteredUemoaCorridors"
             :dynamic-width-columns="false"
-            :total="uemoaData?.length ?? 0"
+            :total="filteredUemoaCorridors.length"
           />
         </div>
       </template>
@@ -160,12 +149,11 @@ const { data: uemoaData } = useUemoaCorridorsQuery()
 const { data: externalData } = useExternalCorridorsQuery()
 
 // ─── Filters ──────────────────────────────────────────────────────────────────
-const countryFilter = ref<string>('all')
-const zoneFilter = ref<string>('all')
+const uemoaCountryFilter = ref<string>('all')
 
-const countryFilterOptions = computed(() => {
+const uemoaCountryFilterOptions = computed(() => {
   const countries = [
-    ...new Map((localData.value ?? []).map((f) => [f.country.id, f.country])).values(),
+    ...new Map((uemoaData.value ?? []).map((f) => [f.from_country.id, f.from_country])).values(),
   ]
   return [
     { name: 'Tous les pays UEMOA', value: 'all' },
@@ -173,20 +161,21 @@ const countryFilterOptions = computed(() => {
   ]
 })
 
-const zoneFilterOptions = computed(() => {
-  const zones = [...new Set((externalData.value ?? []).map((f) => f.zone))]
-  return [{ name: 'Toutes les zones', value: 'all' }, ...zones.map((z) => ({ name: z, value: z }))]
-})
-
 const filteredLocalFees = computed(() => {
   const items = localData.value ?? []
-  if (countryFilter.value === 'all') return items
-  return items.filter((f) => f.country.id === countryFilter.value)
+  if (uemoaCountryFilter.value === 'all') return items
+  return items.filter((f) => f.country.id === uemoaCountryFilter.value)
+})
+
+const filteredUemoaCorridors = computed(() => {
+  const items = uemoaData.value ?? []
+  if (uemoaCountryFilter.value === 'all') return items
+  return items.filter((f) => f.from_country.id === uemoaCountryFilter.value)
 })
 
 const filteredExternalCorridors = computed(() => {
   const items = externalData.value ?? []
-  if (zoneFilter.value === 'all') return items
-  return items.filter((f) => f.zone === zoneFilter.value)
+  if (uemoaCountryFilter.value === 'all') return items
+  return items.filter((f) => f.from_country.id === uemoaCountryFilter.value)
 })
 </script>
