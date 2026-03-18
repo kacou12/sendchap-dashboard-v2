@@ -1,14 +1,16 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import { corridorsQueryKeys } from '../services/corridors-query-keys'
 import {
+  fetchCountrySettings,
   fetchExternalCorridors,
   fetchLocalFees,
   fetchUemoaCorridors,
+  updateCountrySetting,
   updateExternalCorridor,
   updateLocalFee,
   updateUemoaCorridor,
 } from '../services/corridors-service'
-import type { UpdateFeePayload } from '../services/corridors-type'
+import type { UpdateFeePayload, UpdateSettingPayload } from '../services/corridors-type'
 
 export function useLocalFeesQuery() {
   return useQuery({
@@ -55,5 +57,21 @@ export function useUpdateExternalCorridorMutation() {
     mutationFn: ({ id, data }: { id: string; data: UpdateFeePayload }) =>
       updateExternalCorridor(id, data),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: corridorsQueryKeys.external() }),
+  })
+}
+
+export function useCountrySettingsQuery() {
+  return useQuery({
+    queryKey: corridorsQueryKeys.settings(),
+    queryFn: fetchCountrySettings,
+  })
+}
+
+export function useUpdateCountrySettingMutation() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, data }: { id: string; data: UpdateSettingPayload }) =>
+      updateCountrySetting(id, data),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: corridorsQueryKeys.settings() }),
   })
 }

@@ -58,3 +58,25 @@ export interface UpdateFeePayload {
   max_fee: number
   status: CorridorStatus
 }
+
+export interface CountrySetting {
+  id: string
+  country: CorridorCountry
+  fees_percent: number
+  international_fees_percent: number
+  daily_limit_unverified: number
+  monthly_limit_unverified: number
+  daily_limit_verified: number
+  monthly_limit_verified: number
+  gift_cards_available: boolean
+}
+
+export interface UpdateSettingPayload {
+  fees_percent: number
+  international_fees_percent: number
+  daily_limit_unverified: number
+  monthly_limit_unverified: number
+  daily_limit_verified: number
+  monthly_limit_verified: number
+  gift_cards_available: boolean
+}

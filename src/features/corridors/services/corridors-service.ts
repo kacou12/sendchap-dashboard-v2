@@ -1,13 +1,15 @@
 import { useToast } from 'vue-toastification'
 import {
+  fetchCountrySettingsApi,
   fetchExternalCorridorsApi,
   fetchLocalFeesApi,
   fetchUemoaCorridorsApi,
+  updateCountrySettingApi,
   updateExternalCorridorApi,
   updateLocalFeeApi,
   updateUemoaCorridorApi,
 } from './corridors-api'
-import type { UpdateFeePayload } from './corridors-type'
+import type { UpdateFeePayload, UpdateSettingPayload } from './corridors-type'
 
 export async function fetchLocalFees() {
   const res = await fetchLocalFeesApi()
@@ -42,5 +44,17 @@ export async function updateExternalCorridor(id: string, data: UpdateFeePayload)
   const toast = useToast()
   const res = await updateExternalCorridorApi(id, data)
   toast.success('Corridor mis à jour avec succès')
+  return res?.data
+}
+
+export async function fetchCountrySettings() {
+  const res = await fetchCountrySettingsApi()
+  return res?.data
+}
+
+export async function updateCountrySetting(id: string, data: UpdateSettingPayload) {
+  const toast = useToast()
+  const res = await updateCountrySettingApi(id, data)
+  toast.success('Paramètre mis à jour avec succès')
   return res?.data
 }

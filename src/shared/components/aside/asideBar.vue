@@ -10,14 +10,14 @@
       <div class="">
         <div class="flex items-center p-4">
           <!-- <img src="" alt="Logo" class="w-10 h-10 mr-2" /> -->
-          <img :src="mini_app_icons" alt="Logo" class="w-10 h-10 mr-2" />
+          <img :src="mini_app_icons" alt="Logo" class="w-8 h-8 mr-2" />
           <div
             class="overflow-hidden transition-all duration-300 ease-in-out"
             :class="isSidebarExpanded ? 'max-w-xs opacity-100 delay-500' : 'max-w-0 opacity-0'"
           >
             <div class="whitespace-nowrap">
               <h2 class="font-medium text-sm">Send Chap</h2>
-              <p class="text-xs text-neutral-30">Espace administration</p>
+              <p class="text-xs text-primary-50">Afrique Ouest</p>
             </div>
           </div>
         </div>

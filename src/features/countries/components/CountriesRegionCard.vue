@@ -3,16 +3,18 @@
     class="bg-white rounded-2xl border border-neutral-200 p-5 flex flex-col gap-3 cursor-pointer hover:border-primary/30 hover:shadow-sm transition-all"
     @click="$emit('click')"
   >
-    <!-- Icon -->
-    <div :class="['w-10 h-10 rounded-xl flex items-center justify-center', iconBg]">
-      <slot name="icon" />
-    </div>
+    <section class="flex items-center gap-3">
+      <!-- Icon -->
+      <div :class="['w-10 h-10 rounded-xl flex items-center justify-center', iconBg]">
+        <slot name="icon" />
+      </div>
 
-    <!-- Name + subtitle -->
-    <div>
-      <h2 class="text-base font-bold">{{ label }}</h2>
-      <p :class="['text-xs font-medium', subtitleClass]">{{ subtitle }}</p>
-    </div>
+      <!-- Name + subtitle -->
+      <div>
+        <h2 class="text-base font-bold">{{ label }}</h2>
+        <p :class="['text-xs font-medium', subtitleClass]">{{ subtitle }}</p>
+      </div>
+    </section>
 
     <!-- Description -->
     <p class="text-xs text-muted-foreground leading-relaxed">{{ description }}</p>

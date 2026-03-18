@@ -7,8 +7,8 @@
       @click="toggleDropdown"
     >
       <div class="flex items-center">
-        <component :is="icon" v-if="icon" class="mr-2.5 w-4 h-4 text-neutral-40" />
-        <span class="text-sm text-neutral-20">{{ title }}</span>
+        <component :is="icon" v-if="icon" class="mr-2.5 w-4 h-4 text-black" />
+        <span class="text-sm text-black">{{ title }}</span>
       </div>
       <ChevronRight
         class="w-4 h-4 transition-transform duration-300 ease-in-out"
