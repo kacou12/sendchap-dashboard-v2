@@ -1,0 +1,81 @@
+import type { GiftCardBrand } from '../services/gift-card-management-type'
+
+export const MOCK_GIFT_CARD_BRANDS: GiftCardBrand[] = [
+  {
+    id: 'apple',
+    name: 'Apple',
+    category: 'Shopping',
+    brandColor: '#3B82F6',
+    region: 'uemoa',
+    variants: [
+      {
+        id: 'apple-v1',
+        name: 'Apple Gift Card 25$',
+        country: 'Senegal',
+        priceEur: 23.5,
+        priceXof: 6800,
+        margin: 320,
+        isActive: true,
+        isVisibleOnApp: true,
+      },
+      {
+        id: 'apple-v2',
+        name: 'Apple Gift Card 50$',
+        country: 'Senegal',
+        priceEur: 47.0,
+        priceXof: 16500,
+        margin: 640,
+        isActive: true,
+        isVisibleOnApp: true,
+      },
+    ],
+  },
+  {
+    id: 'netflix',
+    name: 'Netflix',
+    category: 'Streaming',
+    brandColor: '#EF4444',
+    region: 'uemoa',
+    variants: [
+      {
+        id: 'netflix-v1',
+        name: 'Netflix 1 mois Standard',
+        country: 'Senegal',
+        priceEur: 11.5,
+        priceXof: 7800,
+        margin: 256,
+        isActive: true,
+        isVisibleOnApp: true,
+      },
+      {
+        id: 'netflix-v2',
+        name: 'Netflix 3 mois Standard',
+        country: 'Senegal',
+        priceEur: 33.0,
+        priceXof: 22500,
+        margin: 853,
+        isActive: false,
+        isVisibleOnApp: false,
+      },
+    ],
+  },
+  {
+    id: 'spotify',
+    name: 'Spotify',
+    category: 'Musique',
+    brandColor: '#22C55E',
+    region: 'uemoa',
+    variants: [
+      {
+        id: 'spotify-v1',
+        name: 'Spotify Premium 1 mois',
+        country: 'Senegal',
+        priceEur: 9.99,
+        priceXof: 3500,
+        margin: 180,
+        isActive: false,
+        isVisibleOnApp: false,
+      },
+    ],
+  },
+]

@@ -147,6 +147,7 @@ import {
   Bell,
   ChartColumn,
   FileDown,
+  Gift,
   Globe,
   LayoutDashboard,
   LayoutGrid,
@@ -162,6 +163,7 @@ import {
   Wallet,
   type LucideProps,
 } from 'lucide-vue-next'
+import { GiftCardManagementRouteApi } from '@/features/giftCardManagement/services/gift-card-management-constants'
 import { storeToRefs } from 'pinia'
 import { computed, inject, ref, watch, type ComputedRef, type FunctionalComponent } from 'vue'
 import { useRoute } from 'vue-router'
@@ -417,6 +419,18 @@ const routeMainLines: ComputedRef<
     has_children: false,
     sub_routes: [],
     show: true,
+  },
+  {
+    title: 'Cartes Cadeaux',
+    name: AppRoute.GIFT_CARD_MANAGEMENT.name,
+    v1_object: GiftCardManagementRouteApi.default,
+    iconLucid: Gift,
+    icons: [
+      'M20 7h-2a3 3 0 0 0-5-2.82A3 3 0 0 0 7 7H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zm-7-1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-2 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM9 18v-7h2v7H9zm4 0v-7h2v7h-2z',
+    ],
+    has_children: false,
+    sub_routes: [],
+    show: isCFA.value,
   },
 ])
 
