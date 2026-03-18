@@ -3,7 +3,6 @@ import { v4 as uuidv4 } from 'uuid'
 import type { Module, Permission } from '../permission.type'
 
 import { AuthRouteApi } from '@/features/auth/services/auth-constants'
-import { DashboardRouteApi } from '@/features/dashboard/services/dashboard-constants'
 import { UserRouteApi } from '@/features/usersManagement/services/user-constants'
 import { TransactionRoutesApi } from '@/features/transactions/services/transaction-constants'
 import { OverviewUemoaRouteApi } from '@/features/overviewUemoa/services/overview-uemoa-constants'
@@ -62,25 +61,24 @@ export const getUemoaIdPermission = (payload: { v1: string; v2: string }): strin
 // ─── Permissions catalogue ────────────────────────────────────────────────────
 
 export const permissionsUemoa = ref<Permission[]>([
-
   // ── Module 1 : Tableau de bord ──────────────────────────────────────────────
-  {
-    id: generateUniqueUUID(),
-    name: 'Voir le tableau de bord',
-    description: 'Accès aux statistiques générales',
-    moduleId: 1,
-    v1_object: DashboardRouteApi.default,
-    v2_action: 'GET',
-    route_name: 'dashboard',
-  },
-  {
-    id: generateUniqueUUID(),
-    name: 'Voir les statistiques de remittance',
-    description: 'Accès aux données de remittance',
-    moduleId: 1,
-    v1_object: DashboardRouteApi.remittance,
-    v2_action: 'GET',
-  },
+  // {
+  //   id: generateUniqueUUID(),
+  //   name: 'Voir le tableau de bord',
+  //   description: 'Accès aux statistiques générales',
+  //   moduleId: 1,
+  //   v1_object: DashboardRouteApi.default,
+  //   v2_action: 'GET',
+  //   route_name: 'dashboard',
+  // },
+  // {
+  //   id: generateUniqueUUID(),
+  //   name: 'Voir les statistiques de remittance',
+  //   description: 'Accès aux données de remittance',
+  //   moduleId: 1,
+  //   v1_object: DashboardRouteApi.remittance,
+  //   v2_action: 'GET',
+  // },
 
   // ── Module 2 : Gestion des utilisateurs ────────────────────────────────────
   {
@@ -112,7 +110,7 @@ export const permissionsUemoa = ref<Permission[]>([
   },
   {
     id: generateUniqueUUID(),
-    name: "Bloquer / débloquer ou modifier un utilisateur",
+    name: 'Bloquer / débloquer ou modifier un utilisateur',
     description: "Modifier le statut ou les informations d'un utilisateur",
     moduleId: 2,
     v1_object: UserRouteApi.getOneName,
@@ -150,7 +148,7 @@ export const permissionsUemoa = ref<Permission[]>([
   {
     id: generateUniqueUUID(),
     name: "Voir l'aperçu UEMOA",
-    description: "Vue globale des indicateurs UEMOA",
+    description: 'Vue globale des indicateurs UEMOA',
     moduleId: 4,
     v1_object: OverviewUemoaRouteApi.default,
     v2_action: 'GET',
@@ -228,7 +226,7 @@ export const permissionsUemoa = ref<Permission[]>([
   {
     id: generateUniqueUUID(),
     name: 'Modifier la configuration du switch',
-    description: "Activer / désactiver un agrégateur pour un pays",
+    description: 'Activer / désactiver un agrégateur pour un pays',
     moduleId: 9,
     v1_object: '/admin/api/v1/aggregator-switch/*',
     v2_action: 'PUT',
@@ -255,7 +253,7 @@ export const permissionsUemoa = ref<Permission[]>([
   {
     id: generateUniqueUUID(),
     name: 'Modifier un corridor',
-    description: 'Éditer la configuration d\'un corridor (local, UEMOA ou externe)',
+    description: "Éditer la configuration d'un corridor (local, UEMOA ou externe)",
     moduleId: 10,
     v1_object: '/admin/api/v1/corridor/*/*',
     v2_action: 'PUT',
@@ -284,7 +282,7 @@ export const permissionsUemoa = ref<Permission[]>([
   {
     id: generateUniqueUUID(),
     name: 'Voir les vérifications KYC',
-    description: 'Accès aux dossiers de vérification d\'identité',
+    description: "Accès aux dossiers de vérification d'identité",
     moduleId: 12,
     v1_object: ConformityRouteApi.kyc,
     v2_action: 'GET',
@@ -301,7 +299,7 @@ export const permissionsUemoa = ref<Permission[]>([
   {
     id: generateUniqueUUID(),
     name: 'Mettre à jour un dossier AML',
-    description: 'Modifier le statut d\'un dossier anti-blanchiment',
+    description: "Modifier le statut d'un dossier anti-blanchiment",
     moduleId: 12,
     v1_object: '/admin/api/v1/conformity/aml/*',
     v2_action: 'PUT',
@@ -391,7 +389,7 @@ export const permissionsUemoa = ref<Permission[]>([
   {
     id: generateUniqueUUID(),
     name: 'Créer un export',
-    description: 'Générer un nouveau fichier d\'export',
+    description: "Générer un nouveau fichier d'export",
     moduleId: 15,
     v1_object: ExportRoutesApi.default,
     v2_action: 'POST',
@@ -409,7 +407,7 @@ export const permissionsUemoa = ref<Permission[]>([
   {
     id: generateUniqueUUID(),
     name: "Voir les détails d'un administrateur",
-    description: 'Accès au profil complet d\'un administrateur',
+    description: "Accès au profil complet d'un administrateur",
     moduleId: 16,
     v1_object: AdminsRouteApi.getOneName,
     v2_action: 'GET',
@@ -456,7 +454,7 @@ export const permissionsUemoa = ref<Permission[]>([
   {
     id: generateUniqueUUID(),
     name: 'Modifier un rôle',
-    description: 'Éditer le nom ou la description d\'un rôle',
+    description: "Éditer le nom ou la description d'un rôle",
     moduleId: 17,
     v1_object: AdminsRouteApi.getRoleName,
     v2_action: 'PUT',
@@ -475,7 +473,7 @@ export const permissionsUemoa = ref<Permission[]>([
   {
     id: generateUniqueUUID(),
     name: 'Voir toutes les politiques',
-    description: 'Accès à la liste des politiques d\'accès',
+    description: "Accès à la liste des politiques d'accès",
     moduleId: 18,
     v1_object: AdminsRouteApi.policy,
     v2_action: 'GET',
@@ -485,7 +483,7 @@ export const permissionsUemoa = ref<Permission[]>([
   {
     id: generateUniqueUUID(),
     name: "Voir les permissions d'un rôle",
-    description: "Consulter les permissions assignées à un rôle",
+    description: 'Consulter les permissions assignées à un rôle',
     moduleId: 18,
     v1_object: AdminsRouteApi.getPolicyName,
     v2_action: 'GET',
@@ -502,7 +500,7 @@ export const permissionsUemoa = ref<Permission[]>([
   {
     id: generateUniqueUUID(),
     name: 'Créer une politique',
-    description: 'Ajouter une nouvelle politique d\'accès',
+    description: "Ajouter une nouvelle politique d'accès",
     moduleId: 18,
     v1_object: AdminsRouteApi.policy,
     v2_action: 'POST',
@@ -510,15 +508,15 @@ export const permissionsUemoa = ref<Permission[]>([
   {
     id: generateUniqueUUID(),
     name: 'Ajouter des permissions à un rôle',
-    description: 'Étendre les permissions d\'un rôle existant',
+    description: "Étendre les permissions d'un rôle existant",
     moduleId: 18,
     v1_object: AdminsRouteApi.addNewPoliciesName,
     v2_action: 'POST',
   },
   {
     id: generateUniqueUUID(),
-    name: 'Supprimer une permission d\'un rôle',
-    description: 'Retirer une permission spécifique d\'un rôle',
+    name: "Supprimer une permission d'un rôle",
+    description: "Retirer une permission spécifique d'un rôle",
     moduleId: 18,
     v1_object: AdminsRouteApi.getPolicyName,
     v2_action: 'DELETE',
@@ -591,7 +589,7 @@ export const permissionsUemoa = ref<Permission[]>([
   {
     id: generateUniqueUUID(),
     name: 'Lecture API Mobile',
-    description: 'Accès en lecture à l\'API mobile',
+    description: "Accès en lecture à l'API mobile",
     moduleId: 21,
     v1_object: '/client/api/v1/*',
     v2_action: 'GET',
@@ -600,7 +598,7 @@ export const permissionsUemoa = ref<Permission[]>([
   {
     id: generateUniqueUUID(),
     name: 'Création API Mobile',
-    description: 'Accès en création via l\'API mobile',
+    description: "Accès en création via l'API mobile",
     moduleId: 21,
     v1_object: '/client/api/v1/*',
     v2_action: 'POST',

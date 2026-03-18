@@ -1,7 +1,6 @@
 import { adminsAppRoutes } from '@/features/admins/routes/admins-app.routes'
 import { authAppRoutes } from '@/features/auth/routes/auth-app.routes'
 import { countriesAppRoutes } from '@/features/countries/routes/countries-app.routes'
-import { dashboardAppRoutes } from '@/features/dashboard/routes/dashboard-app.routes'
 import { switchAggregatorsAppRoutes } from '@/features/switchAggregators/routes/switch-aggregators-app.routes'
 import { countriesUemoaAppRoutes } from '@/features/countriesUemoa/routes/countries-uemoa-app.routes'
 import { corridorsAppRoutes } from '@/features/corridors/routes/corridors-app.routes'
@@ -46,9 +45,6 @@ export interface RouteDetail {
 export const AppRoute = {
   // Auth (Note: assurez-vous que authAppRoutes respecte aussi la structure RouteDetail)
   ...authAppRoutes,
-
-  // Dashboard
-  ...dashboardAppRoutes,
 
   // Users Management
   ...usersManagementAppRoutes,

@@ -188,7 +188,7 @@ const countryModel = defineModel('currentCountry', {
         setCurrentCountry(firstCountry as any)
         setScope(groupMatch)
         router.push({
-          name: AppRoute.DASHBOARD.name,
+          name: AppRoute.OVERVIEW_UEMOA.name,
           params: { scope: groupMatch },
         })
       }
@@ -201,7 +201,7 @@ const countryModel = defineModel('currentCountry', {
       setCurrentCountry(country as any)
       setScope(country.region)
       router.push({
-        name: AppRoute.DASHBOARD.name,
+        name: AppRoute.OVERVIEW_UEMOA.name,
         params: { scope: country.region },
       })
     }
