@@ -1,4 +1,4 @@
-import type { ExternalCorridorFee, LocalFee, UemoaCorridorFee } from '../services/corridors-type'
+import type { CountrySetting, ExternalCorridorFee, LocalFee, UemoaCorridorFee } from '../services/corridors-type'
 
 const flagUrl = (iso: string) => `https://flagcdn.com/w80/${iso.toLowerCase()}.png`
 const logoUrl = (name: string) =>
@@ -52,6 +52,17 @@ export const uemoaCorridorsMock: UemoaCorridorFee[] = [
   { id: 'uc-8', from_country: CI, to_country: SN, fixed_fee: 200, variable_fee: 1.5, min_fee: 500, max_fee: 15000, status: 'active' },
   { id: 'uc-9', from_country: CI, to_country: ML, fixed_fee: 150, variable_fee: 1.4, min_fee: 450, max_fee: 12000, status: 'active' },
   { id: 'uc-10', from_country: CI, to_country: BF, fixed_fee: 200, variable_fee: 1.5, min_fee: 500, max_fee: 15000, status: 'active' },
+]
+
+// ─── Country Settings ─────────────────────────────────────────────────────────
+export const countrySettingsMock: CountrySetting[] = [
+  { id: 'cs-1', country: SN, fees_percent: 3.1, international_fees_percent: 3.5, daily_limit_unverified: 600000, monthly_limit_unverified: 1000000, daily_limit_verified: 2000000, monthly_limit_verified: 4000000, gift_cards_available: false },
+  { id: 'cs-2', country: CI, fees_percent: 3.0, international_fees_percent: 3.5, daily_limit_unverified: 500000, monthly_limit_unverified: 1000000, daily_limit_verified: 2000000, monthly_limit_verified: 4000000, gift_cards_available: true },
+  { id: 'cs-3', country: ML, fees_percent: 3.2, international_fees_percent: 3.8, daily_limit_unverified: 500000, monthly_limit_unverified: 1000000, daily_limit_verified: 1500000, monthly_limit_verified: 3000000, gift_cards_available: false },
+  { id: 'cs-4', country: BF, fees_percent: 3.2, international_fees_percent: 3.8, daily_limit_unverified: 500000, monthly_limit_unverified: 1000000, daily_limit_verified: 1500000, monthly_limit_verified: 3000000, gift_cards_available: false },
+  { id: 'cs-5', country: BJ, fees_percent: 3.3, international_fees_percent: 4.0, daily_limit_unverified: 400000, monthly_limit_unverified: 800000, daily_limit_verified: 1500000, monthly_limit_verified: 3000000, gift_cards_available: false },
+  { id: 'cs-6', country: TG, fees_percent: 3.3, international_fees_percent: 4.0, daily_limit_unverified: 400000, monthly_limit_unverified: 800000, daily_limit_verified: 1500000, monthly_limit_verified: 3000000, gift_cards_available: false },
+  { id: 'cs-7', country: NE, fees_percent: 3.4, international_fees_percent: 4.0, daily_limit_unverified: 400000, monthly_limit_unverified: 800000, daily_limit_verified: 1500000, monthly_limit_verified: 3000000, gift_cards_available: false },
 ]
 
 // ─── External Corridors (Hors UEMOA) ─────────────────────────────────────────

@@ -3,13 +3,16 @@ import {
   localFeesMock,
   uemoaCorridorsMock,
   externalCorridorsMock,
+  countrySettingsMock,
 } from '../mocks/corridors.mock'
 import { CorridorsRouteApi } from './corridors-constants'
 import type {
+  CountrySetting,
   ExternalCorridorFee,
   LocalFee,
   UemoaCorridorFee,
   UpdateFeePayload,
+  UpdateSettingPayload,
 } from './corridors-type'
 
 export async function fetchLocalFeesApi(): Promise<
@@ -62,6 +65,25 @@ export async function updateExternalCorridorApi(
 ): Promise<SuccessResponse<ExternalCorridorFee> | undefined> {
   return await Http.put<SuccessResponse<ExternalCorridorFee>>(
     CorridorsRouteApi.externalUpdate(id),
+    data,
+  )
+}
+
+export async function fetchCountrySettingsApi(): Promise<
+  SuccessResponse<CountrySetting[]> | undefined
+> {
+  if (import.meta.env.VITE_MOCK_API === 'true') {
+    return Promise.resolve({ data: countrySettingsMock })
+  }
+  return await Http.get<SuccessResponse<CountrySetting[]>>(CorridorsRouteApi.settings)
+}
+
+export async function updateCountrySettingApi(
+  id: string,
+  data: UpdateSettingPayload,
+): Promise<SuccessResponse<CountrySetting> | undefined> {
+  return await Http.put<SuccessResponse<CountrySetting>>(
+    CorridorsRouteApi.settingsUpdate(id),
     data,
   )
 }

@@ -29,17 +29,6 @@
         >
           <DropdownMenuItem @click="contentModalAction = 'DELETE'">Supprimer</DropdownMenuItem>
         </DialogTrigger>
-
-        <DialogTrigger
-          as-child
-       
-        >
-          <DropdownMenuItem
-        
-          >
-            Relancer la transaction
-          </DropdownMenuItem>
-        </DialogTrigger>
       </DropdownMenuContent>
     </DropdownMenu>
 
