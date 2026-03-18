@@ -22,6 +22,7 @@ import { exportRecordRoutes } from '@/features/export/routes/export-record.route
 import { overviewUemoaRecordRoutes } from '@/features/overviewUemoa/routes/overview-uemoa-record.routes'
 import { repartitionUemoaRecordRoutes } from '@/features/repartitionUemoa/routes/repartition-uemoa-record.routes'
 import { savingsAccountRecordRoutes } from '@/features/savingsAccount/routes/savings-account-record.routes'
+import { giftCardManagementRecordRoutes } from '@/features/giftCardManagement/routes/gift-card-record.routes'
 import { reportsUemoaRecordRoutes } from '@/features/reportsUemoa/routes/reports-uemoa-record.routes'
 import { walletUemoaRecordRoutes } from '@/features/walletUemoa/routes/wallet-uemoa-record.routes'
 import { notificationsUemoaRecordRoutes } from '@/features/notificationsUemoa/routes/notifications-uemoa-record.routes'
@@ -84,6 +85,7 @@ const router = createRouter({
         ...overviewUemoaRecordRoutes,
         ...repartitionUemoaRecordRoutes,
         ...savingsAccountRecordRoutes,
+        ...giftCardManagementRecordRoutes,
         ...reportsUemoaRecordRoutes,
         ...walletUemoaRecordRoutes,
         ...notificationsUemoaRecordRoutes,

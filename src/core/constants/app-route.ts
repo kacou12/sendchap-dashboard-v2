@@ -14,6 +14,7 @@ import { exportAppRoutes } from '@/features/export/routes/export-app.routes'
 import { overviewUemoaAppRoutes } from '@/features/overviewUemoa/routes/overview-uemoa-app.routes'
 import { repartitionUemoaAppRoutes } from '@/features/repartitionUemoa/routes/repartition-uemoa-app.routes'
 import { savingsAccountAppRoutes } from '@/features/savingsAccount/routes/savings-account-app.routes'
+import { giftCardManagementAppRoutes } from '@/features/giftCardManagement/routes/gift-card-app.routes'
 import { reportsUemoaAppRoutes } from '@/features/reportsUemoa/routes/reports-uemoa-app.routes'
 import { walletUemoaAppRoutes } from '@/features/walletUemoa/routes/wallet-uemoa-app.routes'
 import { notificationsUemoaAppRoutes } from '@/features/notificationsUemoa/routes/notifications-uemoa-app.routes'
@@ -91,6 +92,9 @@ export const AppRoute = {
 
   // Savings Account UEMOA
   ...savingsAccountAppRoutes,
+
+  // Gift Card Management
+  ...giftCardManagementAppRoutes,
 
   // Reports UEMOA
   ...reportsUemoaAppRoutes,
