@@ -85,7 +85,7 @@ const activeTab = ref<string>('regions')
 function selectRegion(_region: Region) {
   setScope(_region)
   router.push({
-    name: AppRoute.DASHBOARD.name,
+    name: AppRoute.OVERVIEW_UEMOA.name,
     params: { scope: _region },
   })
 }

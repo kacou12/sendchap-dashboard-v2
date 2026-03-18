@@ -130,8 +130,8 @@ import { ConformityRouteApi } from '@/features/conformity/services/conformity-co
 import { CorridorsRouteApi } from '@/features/corridors/services/corridors-constants'
 import { useCountryStore } from '@/features/countries/stores/useCountryStore'
 import { CountriesUemoaRouteApi } from '@/features/countriesUemoa/services/countries-uemoa-constants'
-import { DashboardRouteApi } from '@/features/dashboard/services/dashboard-constants'
 import { ExportRoutesApi } from '@/features/export/services/export-constants'
+import { GiftCardManagementRouteApi } from '@/features/giftCardManagement/services/gift-card-management-constants'
 import { HorsUemoaRouteApi } from '@/features/horsUemoa/services/hors-uemoa-constants'
 import { OverviewUemoaRouteApi } from '@/features/overviewUemoa/services/overview-uemoa-constants'
 import { RepartitionUemoaRouteApi } from '@/features/repartitionUemoa/services/repartition-uemoa-constants'
@@ -149,7 +149,6 @@ import {
   FileDown,
   Gift,
   Globe,
-  LayoutDashboard,
   LayoutGrid,
   MapPin,
   Network,
@@ -163,7 +162,6 @@ import {
   Wallet,
   type LucideProps,
 } from 'lucide-vue-next'
-import { GiftCardManagementRouteApi } from '@/features/giftCardManagement/services/gift-card-management-constants'
 import { storeToRefs } from 'pinia'
 import { computed, inject, ref, watch, type ComputedRef, type FunctionalComponent } from 'vue'
 import { useRoute } from 'vue-router'

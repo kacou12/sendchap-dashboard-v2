@@ -7,7 +7,6 @@ import DefaultLayout from '@/shared/layouts/DefaultLayout.vue'
 
 // Import des routes par feature
 import { authRecordRoutes } from '@/features/auth/routes/auth-record.routes'
-import { dashboardRecordRoutes } from '@/features/dashboard/routes/dashboard-record.routes'
 import { adminsRecordRoutes } from '@/features/admins/routes/admins-record.routes'
 import { countriesRecordRoutes } from '@/features/countries/routes/countries-record.routes'
 import { usersManagementRecordRoutes } from '@/features/usersManagement/routes/users-management-record.routes'
@@ -66,11 +65,10 @@ const router = createRouter({
       component: DefaultLayout,
       meta: { layout: 'DefaultLayout', requiresAuth: true, requiresScope: true },
       redirect: (to) => ({
-        name: AppRoute.DASHBOARD.name,
+        name: AppRoute.OVERVIEW_UEMOA.name,
         params: { scope: to.params.scope || DEFAULT_REGION },
       }),
       children: [
-        ...dashboardRecordRoutes,
         ...usersManagementRecordRoutes,
         ...adminsRecordRoutes,
         ...countriesRecordRoutes,

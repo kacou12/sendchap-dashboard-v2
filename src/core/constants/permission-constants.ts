@@ -1,5 +1,4 @@
 import { AdminsRouteApi } from '@/features/admins/services/admins-constants'
-import { DashboardRouteApi } from '@/features/dashboard/services/dashboard-constants'
 import { v4 as uuidv4 } from 'uuid'
 import { ref } from 'vue'
 
@@ -82,15 +81,15 @@ export const getIdPermission = (payload: { v1: string; v2: string }): string | u
 }
 
 export const permissions = ref<Permission[]>([
-  {
-    id: generateUniqueUUID(),
-    name: 'Voir tous les graphes',
-    description: 'Accès en lecture seule',
-    moduleId: 1,
-    v1_object: DashboardRouteApi.default,
-    v2_action: 'GET',
-    route_name: AppRoute.DASHBOARD.name,
-  },
+  // {
+  //   id: generateUniqueUUID(),
+  //   name: 'Voir tous les graphes',
+  //   description: 'Accès en lecture seule',
+  //   moduleId: 1,
+  //   v1_object: DashboardRouteApi.default,
+  //   v2_action: 'GET',
+  //   route_name: AppRoute.DASHBOARD.name,
+  // },
 
   // Module Utilisateurs
   // {

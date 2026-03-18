@@ -67,7 +67,7 @@ const enabledRegions = REGIONS_CONFIG.filter((r) => r.enabled)
 function selectRegion(region: Region) {
   setScope(region)
   router.push({
-    name: AppRoute.DASHBOARD.name,
+    name: AppRoute.OVERVIEW_UEMOA.name,
     params: { scope: region },
   })
 }
